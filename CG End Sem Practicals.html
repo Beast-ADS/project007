@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Computer Graphics Lab — Practicals 1 to 4 Study Guide</title>
+<style>
+  :root {
+    --bg-main: #090d16;
+    --bg-elev: #0f172a;
+    --bg-card: #111827;
+    --bg-code: #070b14;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-glow: rgba(56, 189, 248, 0.35);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-cyan: #38bdf8;
+    --accent-purple: #a855f7;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.08), transparent 42%),
+                var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.65;
+    padding-bottom: 80px;
+  }
+
+  /* Top Hero Header */
+  header.hero {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(17, 24, 39, 0.92) 60%, rgba(30, 27, 75, 0.75) 100%);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 40px 24px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header.hero::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent-cyan);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  h1.hero-title {
+    font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 55%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    max-width: 760px;
+  }
+
+  /* Sticky Navigation Bar */
+  nav.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 13, 22, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 12px 0;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-pill {
+    text-decoration: none;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .nav-pill:hover, .nav-pill.active {
+    color: #fff;
+    border-color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.14);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+  }
+
+  .expand-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-ghost {
+    background: rgba(168, 85, 247, 0.12);
+    color: #e9d5ff;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(168, 85, 247, 0.24);
+    border-color: #c084fc;
+  }
+
+  /* Practical Section */
+  section.practical-section {
+    margin-top: 42px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .practical-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .prac-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  .tag-cyan { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .tag-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+  .tag-purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
+  .tag-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+  h2.practical-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+
+  .practical-desc {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    margin-top: 4px;
+  }
+
+  h3.part-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    margin: 24px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  h3.part-heading::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple));
+  }
+
+  /* Algorithm Cards Grid */
+  .algo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .algo-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 17, 30, 0.96));
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 18px 20px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .algo-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+  }
+
+  .algo-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 6px;
+  }
+
+  .algo-fn-badge {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .algo-purpose {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    background: rgba(168, 85, 247, 0.08);
+    border-left: 3px solid var(--accent-purple);
+    padding: 8px 12px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 10px;
+  }
+
+  .algo-steps {
+    padding-left: 20px;
+    color: #e2e8f0;
+    font-size: 0.92rem;
+  }
+
+  .algo-steps li {
+    margin-bottom: 6px;
+  }
+
+  .algo-steps ul {
+    padding-left: 18px;
+    margin-top: 4px;
+    color: #cbd5e1;
+  }
+
+  .algo-steps ul li {
+    list-style-type: disc;
+    margin-bottom: 4px;
+  }
+
+  .formula-box {
+    margin: 6px 0;
+    padding: 8px 12px;
+    background: rgba(2, 6, 23, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86rem;
+    color: #fde68a;
+    overflow-x: auto;
+  }
+
+  /* Part B Functions Grid */
+  .func-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .func-panel {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .func-panel h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot-user { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-emerald); }
+  .dot-gl { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-amber); }
+
+  .func-list {
+    list-style: none;
+  }
+
+  .func-list li {
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.12);
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+
+  .func-list li:last-child {
+    border-bottom: none;
+  }
+
+  code.inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    color: #67e8f9;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(103, 232, 249, 0.2);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* Visual Diagrams Box */
+  .diagram-box {
+    margin-top: 18px;
+    background: rgba(7, 11, 20, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 14px;
+    padding: 16px 20px;
+  }
+
+  .diagram-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-purple);
+    margin-bottom: 10px;
+  }
+
+  .diagram-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  pre.ascii-art {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #a5f3fc;
+    background: #04070e;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    overflow-x: auto;
+  }
+
+  /* Collapsible Code Block */
+  details.code-details {
+    margin-top: 22px;
+    background: var(--bg-code);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  summary.code-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.7));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: #f8fafc;
+    user-select: none;
+  }
+
+  summary.code-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .code-lang-pill {
+    font-size: 0.74rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .summary-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .copy-btn {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    background: rgba(56, 189, 248, 0.3);
+    color: #fff;
+  }
+
+  .copy-btn.copied {
+    background: rgba(16, 185, 129, 0.25);
+    border-color: #34d399;
+    color: #6ee7b7;
+  }
+
+  pre.cpp-code {
+    padding: 20px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #e2e8f0;
+    overflow-x: auto;
+    tab-size: 4;
+  }
+
+  footer.page-footer {
+    max-width: 1120px;
+    margin: 36px auto 0;
+    padding: 18px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 640px) {
+    section.practical-section {
+      padding: 20px 16px;
+    }
+    pre.cpp-code {
+      padding: 14px;
+      font-size: 0.8rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">Computer Graphics Lab • Practicals 1 to 4</div>
+    <h1 class="hero-title">Algorithms, Key Functions &amp; OpenGL Reference</h1>
+    <p class="hero-subtitle">
+      Complete step-by-step algorithms, paper-ready user &amp; OpenGL/GLUT function summaries, visual diagrams, and full C++ source code organized in practical order.
+    </p>
+  </div>
+</header>
+
+<nav class="sticky-nav">
+  <div class="container nav-inner">
+    <div class="nav-pills">
+      <a class="nav-pill active" href="#prac-1">Practical 1: Line &amp; Circle</a>
+      <a class="nav-pill" href="#prac-2">Practical 2: Color Fill</a>
+      <a class="nav-pill" href="#prac-3">Practical 3: Transformations</a>
+      <a class="nav-pill" href="#prac-4">Practical 4: Line Clipping</a>
+    </div>
+    <div class="expand-controls">
+      <button class="btn-ghost" type="button" onclick="toggleAllCode(true)">Expand All Code</button>
+      <button class="btn-ghost" type="button" onclick="toggleAllCode(false)">Collapse All Code</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ========================================================= -->
+  <!-- PRACTICAL 1: LINE & CIRCLE DRAWING ALGORITHMS             -->
+  <!-- ========================================================= -->
+  <section id="prac-1" class="practical-section">
+    <div class="practical-header">
+      <div>
+        <span class="prac-tag tag-cyan">Practical 01</span>
+        <h2 class="practical-title">DDA Line &amp; Circle, Bresenham's Line &amp; Circle, Midpoint Circle</h2>
+        <p class="practical-desc">Incremental floating-point and integer decision-parameter rasterization algorithms using 8-way circle symmetry.</p>
+      </div>
+    </div>
+
+    <h3 class="part-heading">Part A: Algorithms (Write Step-by-Step)</h3>
+    <div class="algo-grid">
+
+      <div class="algo-card">
+        <div class="algo-title">1. DDA Line Drawing Algorithm</div>
+        <div class="algo-fn-badge">drawLineDDA(int x1, int y1, int x2, int y2)</div>
+        <ol class="algo-steps">
+          <li>Input endpoints (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>2</sub>, y<sub>2</sub>).</li>
+          <li>Calculate &Delta;x = x<sub>2</sub> &minus; x<sub>1</sub> and &Delta;y = y<sub>2</sub> &minus; y<sub>1</sub>.</li>
+          <li>Find steps = max(|&Delta;x|, |&Delta;y|). (If steps = 0, plot (x<sub>1</sub>, y<sub>1</sub>) and stop).</li>
+          <li>Compute increments: x<sub>Inc</sub> = &Delta;x / steps and y<sub>Inc</sub> = &Delta;y / steps.</li>
+          <li>Initialize x = x<sub>1</sub>, y = y<sub>1</sub>.</li>
+          <li>Repeat for i = 0 to steps:
+            <ul>
+              <li>Plot pixel (round(x), round(y)).</li>
+              <li>Update x = x + x<sub>Inc</sub> and y = y + y<sub>Inc</sub>.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">2. DDA Circle Drawing Algorithm</div>
+        <div class="algo-fn-badge">drawCircleDDA(int xc, int yc, int r)</div>
+        <ol class="algo-steps">
+          <li>Input center (x<sub>c</sub>, y<sub>c</sub>) and radius r.</li>
+          <li>Set angular step d&theta; = 1 / r and precompute cos(d&theta;) and sin(d&theta;).</li>
+          <li>Initialize starting point x = r, y = 0.</li>
+          <li>Repeat while x &ge; y:
+            <ul>
+              <li>Plot 8 symmetric points around (x<sub>c</sub>, y<sub>c</sub>) using (round(x), round(y)).</li>
+              <li>Compute next point using incremental rotation:</li>
+            </ul>
+          </li>
+        </ol>
+        <div class="formula-box">
+          x_next = x * cos(d&theta;) &minus; y * sin(d&theta;)<br/>
+          y = y * cos(d&theta;) + x * sin(d&theta;)<br/>
+          x = x_next
+        </div>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">3. Bresenham's Line Drawing Algorithm</div>
+        <div class="algo-fn-badge">drawLineBresenham(int x1, int y1, int x2, int y2)</div>
+        <ol class="algo-steps">
+          <li>Input endpoints (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>2</sub>, y<sub>2</sub>).</li>
+          <li>Compute &Delta;x = |x<sub>2</sub> &minus; x<sub>1</sub>|, &Delta;y = |y<sub>2</sub> &minus; y<sub>1</sub>|, and step signs s<sub>x</sub> = &plusmn;1, s<sub>y</sub> = &plusmn;1.</li>
+          <li>Initialize x = x<sub>1</sub>, y = y<sub>1</sub>.</li>
+          <li><strong>Case 1 (&Delta;x &ge; &Delta;y):</strong>
+            <ul>
+              <li>Initial decision parameter: p = 2&Delta;y &minus; &Delta;x.</li>
+              <li>Loop &Delta;x + 1 times: plot (x, y), set x = x + s<sub>x</sub>.</li>
+              <li>If p &lt; 0, update p = p + 2&Delta;y; else set y = y + s<sub>y</sub> and p = p + 2(&Delta;y &minus; &Delta;x).</li>
+            </ul>
+          </li>
+          <li><strong>Case 2 (&Delta;x &lt; &Delta;y):</strong>
+            <ul>
+              <li>Initial decision parameter: p = 2&Delta;x &minus; &Delta;y.</li>
+              <li>Loop &Delta;y + 1 times: plot (x, y), set y = y + s<sub>y</sub>.</li>
+              <li>If p &lt; 0, update p = p + 2&Delta;x; else set x = x + s<sub>x</sub> and p = p + 2(&Delta;x &minus; &Delta;y).</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">4. Bresenham's Circle Drawing Algorithm</div>
+        <div class="algo-fn-badge">drawCircleBresenham(int xc, int yc, int r)</div>
+        <ol class="algo-steps">
+          <li>Input center (x<sub>c</sub>, y<sub>c</sub>) and radius r.</li>
+          <li>Initialize x = 0, y = r, and decision parameter d = 3 &minus; 2r.</li>
+          <li>Repeat while x &le; y:
+            <ul>
+              <li>Plot 8 symmetric points around (x<sub>c</sub>, y<sub>c</sub>).</li>
+              <li>If d &lt; 0: d = d + 4x + 6.</li>
+              <li>Else: d = d + 4(x &minus; y) + 10 and y = y &minus; 1.</li>
+              <li>Increment x = x + 1.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">5. Midpoint Circle Drawing Algorithm</div>
+        <div class="algo-fn-badge">drawCircleMidpoint(int xc, int yc, int r)</div>
+        <ol class="algo-steps">
+          <li>Input center (x<sub>c</sub>, y<sub>c</sub>) and radius r.</li>
+          <li>Initialize x = 0, y = r, and decision parameter p = 1 &minus; r.</li>
+          <li>Repeat while x &le; y:
+            <ul>
+              <li>Plot 8 symmetric points around (x<sub>c</sub>, y<sub>c</sub>).</li>
+              <li>Increment x = x + 1.</li>
+              <li>If p &lt; 0: p = p + 2x + 1.</li>
+              <li>Else: y = y &minus; 1 and p = p + 2x &minus; 2y + 1.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">Illustrative Concept: 8-Way Circle Symmetry Around (x<sub>c</sub>, y<sub>c</sub>)</div>
+      <div class="diagram-grid">
+<pre class="ascii-art">        (-y+xc, x+yc)   |   (y+xc, x+yc)
+      (-x+xc, y+yc)     \ | /     (x+xc, y+yc)
+   -----------------------+-----------------------
+      (-x+xc, -y+yc)    / | \    (x+xc, -y+yc)
+        (-y+xc, -x+yc)  |   (y+xc, -x+yc)</pre>
+<pre class="ascii-art">Rasterization Advantage:
+Computing 1 octant (0 &le; x, y &le; r/sqrt(2))
+yields all 8 symmetric points per iteration:
+(xc &plusmn; x, yc &plusmn; y)  and  (xc &plusmn; y, yc &plusmn; x)</pre>
+      </div>
+    </div>
+
+    <h3 class="part-heading">Part B: Main Functions Used (Write on Paper)</h3>
+    <div class="func-grid">
+      <div class="func-panel">
+        <h4><span class="dot-user"></span>1. User-Defined Functions in the Code</h4>
+        <ul class="func-list">
+          <li><code class="inline-code">plotPixel(x, y)</code>: Plots a single pixel at integer coordinate (x, y) using <code class="inline-code">GL_POINTS</code>.</li>
+          <li><code class="inline-code">plot8Points(xc, yc, x, y)</code>: Uses 8-way circle symmetry to plot all 8 octant points (&plusmn;x, &plusmn;y) and (&plusmn;y, &plusmn;x) relative to center (x<sub>c</sub>, y<sub>c</sub>).</li>
+          <li><code class="inline-code">drawLineDDA()</code> / <code class="inline-code">drawCircleDDA()</code>: Implements floating-point incremental line and angular circle rasterization.</li>
+          <li><code class="inline-code">drawLineBresenham()</code> / <code class="inline-code">drawCircleBresenham()</code>: Implements integer-only decision-parameter rasterization for lines and circles.</li>
+          <li><code class="inline-code">drawCircleMidpoint()</code>: Implements midpoint decision-parameter circle generation.</li>
+          <li><code class="inline-code">display()</code>: Rendering callback that clears the screen, sets colors, invokes all 5 drawing functions, and flushes output.</li>
+          <li><code class="inline-code">init()</code>: Sets white background color, point size, and 2D orthographic projection.</li>
+        </ul>
+      </div>
+
+      <div class="func-panel">
+        <h4><span class="dot-gl"></span>2. Built-in OpenGL / GLUT Functions Used</h4>
+        <ul class="func-list">
+          <li><code class="inline-code">glutInit(&amp;argc, argv)</code>: Initializes the GLUT library.</li>
+          <li><code class="inline-code">glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)</code>: Sets single-buffered RGB color display mode.</li>
+          <li><code class="inline-code">glutInitWindowSize(w, h)</code> &amp; <code class="inline-code">glutInitWindowPosition(x, y)</code>: Sets window dimensions (500 &times; 550) and screen position.</li>
+          <li><code class="inline-code">glutCreateWindow(...)</code>: Creates the OpenGL display window with the given title.</li>
+          <li><code class="inline-code">glClearColor(...)</code> &amp; <code class="inline-code">glClear(GL_COLOR_BUFFER_BIT)</code>: Sets the background clear color and clears the color buffer.</li>
+          <li><code class="inline-code">glMatrixMode(GL_PROJECTION)</code> &amp; <code class="inline-code">glLoadIdentity()</code>: Selects and resets the projection matrix.</li>
+          <li><code class="inline-code">gluOrtho2D(0.0, 500.0, 0.0, 550.0)</code>: Defines the 2D orthographic clipping/coordinate range.</li>
+          <li><code class="inline-code">glColor3f(r, g, b)</code> &amp; <code class="inline-code">glPointSize(2.0f)</code>: Sets the active RGB drawing color and pixel diameter.</li>
+          <li><code class="inline-code">glBegin(GL_POINTS)</code> / <code class="inline-code">glVertex2i(x, y)</code> / <code class="inline-code">glEnd()</code>: Specifies individual 2D integer vertices to be drawn as points.</li>
+          <li><code class="inline-code">glFlush()</code>: Forces execution of buffered OpenGL commands to render immediately.</li>
+          <li><code class="inline-code">glutDisplayFunc(display)</code> &amp; <code class="inline-code">glutMainLoop()</code>: Registers the display callback and starts the event-processing loop.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="code-details" open>
+      <summary class="code-summary">
+        <span class="summary-left">
+          <span>Source Code — Practical 1 (Line &amp; Circle)</span>
+          <span class="code-lang-pill">C++ / OpenGL GLUT</span>
+        </span>
+        <span class="summary-actions">
+          <button class="copy-btn" type="button" onclick="copyCode(event, 'code-p1')">Copy Code</button>
+        </span>
+      </summary>
+      <pre id="code-p1" class="cpp-code">//line &amp; circle
+
+#include &lt;GL/glut.h&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+
+// Helper function to plot a single pixel
+void plotPixel(int x, int y) {
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+}
+
+// Helper function to plot 8 symmetric circle points around (xc, yc)
+void plot8Points(int xc, int yc, int x, int y) {
+    plotPixel(xc + x, yc + y);
+    plotPixel(xc - x, yc + y);
+    plotPixel(xc + x, yc - y);
+    plotPixel(xc - x, yc - y);
+    plotPixel(xc + y, yc + x);
+    plotPixel(xc - y, yc + x);
+    plotPixel(xc + y, yc - x);
+    plotPixel(xc - y, yc - x);
+}
+
+// ==========================================
+// 1. DDA LINE DRAWING ALGORITHM
+// ==========================================
+void drawLineDDA(int x1, int y1, int x2, int y2) {
+    int dx = x2 - x1;
+    int dy = y2 - y1;
+
+    int steps = (abs(dx) &gt; abs(dy)) ? abs(dx) : abs(dy);
+    if (steps == 0) {
+        plotPixel(x1, y1);
+        return;
+    }
+
+    float xInc = (float)dx / (float)steps;
+    float yInc = (float)dy / (float)steps;
+
+    float x = (float)x1;
+    float y = (float)y1;
+
+    for (int i = 0; i &lt;= steps; i++) {
+        plotPixel((int)round(x), (int)round(y));
+        x += xInc;
+        y += yInc;
+    }
+}
+
+// ==========================================
+// 2. DDA CIRCLE DRAWING ALGORITHM
+// ==========================================
+// Incremental angular/step DDA circle using dTheta = 1 / R
+void drawCircleDDA(int xc, int yc, int r) {
+    if (r &lt;= 0) return;
+
+    float dTheta = 1.0f / (float)r;
+    float cosD = cos(dTheta);
+    float sinD = sin(dTheta);
+
+    float x = (float)r;
+    float y = 0.0f;
+
+    while (x &gt;= y) {
+        plot8Points(xc, yc, (int)round(x), (int)round(y));
+        float xNext = x * cosD - y * sinD;
+        y = y * cosD + x * sinD;
+        x = xNext;
+    }
+}
+
+// ==========================================
+// 3. BRESENHAM'S LINE DRAWING ALGORITHM
+// ==========================================
+// Handles lines across all octants/slopes using integer arithmetic
+void drawLineBresenham(int x1, int y1, int x2, int y2) {
+    int dx = abs(x2 - x1);
+    int dy = abs(y2 - y1);
+
+    int sx = (x1 &lt; x2) ? 1 : -1;
+    int sy = (y1 &lt; y2) ? 1 : -1;
+
+    int x = x1;
+    int y = y1;
+
+    if (dx &gt;= dy) {
+        int p = 2 * dy - dx;
+        for (int i = 0; i &lt;= dx; i++) {
+            plotPixel(x, y);
+            x += sx;
+            if (p &lt; 0) {
+                p += 2 * dy;
+            } else {
+                y += sy;
+                p += 2 * (dy - dx);
+            }
+        }
+    } else {
+        int p = 2 * dx - dy;
+        for (int i = 0; i &lt;= dy; i++) {
+            plotPixel(x, y);
+            y += sy;
+            if (p &lt; 0) {
+                p += 2 * dx;
+            } else {
+                x += sx;
+                p += 2 * (dx - dy);
+            }
+        }
+    }
+}
+
+// ==========================================
+// 4. BRESENHAM'S CIRCLE DRAWING ALGORITHM
+// ==========================================
+void drawCircleBresenham(int xc, int yc, int r) {
+    int x = 0;
+    int y = r;
+    int d = 3 - 2 * r;
+
+    while (x &lt;= y) {
+        plot8Points(xc, yc, x, y);
+        if (d &lt; 0) {
+            d = d + 4 * x + 6;
+        } else {
+            d = d + 4 * (x - y) + 10;
+            y--;
+        }
+        x++;
+    }
+}
+
+// ==========================================
+// 5. MIDPOINT CIRCLE DRAWING ALGORITHM
+// ==========================================
+void drawCircleMidpoint(int xc, int yc, int r) {
+    int x = 0;
+    int y = r;
+    int p = 1 - r; // Integer decision parameter (1 - r)
+
+    while (x &lt;= y) {
+        plot8Points(xc, yc, x, y);
+        x++;
+        if (p &lt; 0) {
+            p = p + 2 * x + 1;
+        } else {
+            y--;
+            p = p + 2 * x - 2 * y + 1;
+        }
+    }
+}
+
+// Display callback to test each algorithm
+void display() {
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // 1. DDA Line (Red)
+    glColor3f(1.0f, 0.0f, 0.0f);
+    drawLineDDA(50, 420, 220, 480);
+
+    // 2. DDA Circle (Green)
+    glColor3f(0.0f, 0.8f, 0.0f);
+    drawCircleDDA(350, 440, 55);
+
+    // 3. Bresenham's Line (Blue)
+    glColor3f(0.0f, 0.0f, 1.0f);
+    drawLineBresenham(50, 260, 220, 330);
+
+    // 4. Bresenham's Circle (Magenta)
+    glColor3f(0.8f, 0.0f, 0.8f);
+    drawCircleBresenham(350, 280, 55);
+
+    // 5. Midpoint Circle (Orange)
+    glColor3f(1.0f, 0.5f, 0.0f);
+    drawCircleMidpoint(200, 120, 65);
+
+    glFlush();
+}
+
+void init() {
+    glClearColor(1.0f, 1.0f, 1.0f, 1.0f); // White background
+    glPointSize(2.0f);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0.0, 500.0, 0.0, 550.0);
+}
+
+int main(int argc, char** argv) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 550);
+    glutInitWindowPosition(100, 100);
+    glutCreateWindow("DDA &amp; Bresenham Line/Circle + Midpoint Circle");
+
+    init();
+    glutDisplayFunc(display);
+    glutMainLoop();
+    return 0;
+}</pre>
+    </details>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PRACTICAL 2: FLOOD FILL & BOUNDARY FILL ALGORITHMS        -->
+  <!-- ========================================================= -->
+  <section id="prac-2" class="practical-section">
+    <div class="practical-header">
+      <div>
+        <span class="prac-tag tag-emerald">Practical 02</span>
+        <h2 class="practical-title">Flood Fill &amp; Boundary Fill Algorithms (4-Connected &amp; 8-Connected)</h2>
+        <p class="practical-desc">Seed-fill region coloring using framebuffer pixel reads, color tolerance checks, and 4-way or 8-way neighborhood recursion.</p>
+      </div>
+    </div>
+
+    <h3 class="part-heading">Part A: Algorithms (Write Step-by-Step)</h3>
+    <div class="algo-grid">
+
+      <div class="algo-card">
+        <div class="algo-title">1. Flood Fill Algorithm (4-Connected &amp; 8-Connected)</div>
+        <div class="algo-fn-badge">floodFill4(...) / floodFill8(...)</div>
+        <div class="algo-purpose"><strong>Purpose:</strong> Replaces a connected interior region of a specific old color (oldColor) with a new color (fillColor).</div>
+        <ol class="algo-steps">
+          <li>Input seed point (x, y), bounding box (x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>), oldColor, and fillColor.</li>
+          <li><strong>Bounds Check:</strong> If (x, y) is outside (x<sub>1</sub>, y<sub>1</sub>) to (x<sub>2</sub>, y<sub>2</sub>), return.</li>
+          <li>Read current pixel color c at (x, y) using <code class="inline-code">getPixel(x, y, c)</code>.</li>
+          <li><strong>Color Check:</strong> If c &ne; oldColor, return.</li>
+          <li><strong>Fill Pixel:</strong> Set pixel (x, y) to fillColor using <code class="inline-code">setPixel(x, y, fillColor)</code>.</li>
+          <li><strong>Recursive Neighbor Calls:</strong>
+            <ul>
+              <li><strong>For 4-Connected (floodFill4):</strong> Recursively call for (x+1, y), (x&minus;1, y), (x, y+1), and (x, y&minus;1).</li>
+              <li><strong>For 8-Connected (floodFill8):</strong> Recursively call for all 4 cardinal neighbors above plus the 4 diagonal neighbors: (x+1, y+1), (x&minus;1, y&minus;1), (x+1, y&minus;1), and (x&minus;1, y+1).</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">2. Boundary Fill Algorithm (4-Connected &amp; 8-Connected)</div>
+        <div class="algo-fn-badge">boundaryFill4(...) / boundaryFill8(...)</div>
+        <div class="algo-purpose"><strong>Purpose:</strong> Fills an enclosed region outward from an interior seed point until it reaches a specified border color (boundaryColor).</div>
+        <ol class="algo-steps">
+          <li>Input seed point (x, y), bounding box (x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>), boundaryColor, and fillColor.</li>
+          <li><strong>Bounds Check:</strong> If (x, y) is outside (x<sub>1</sub>, y<sub>1</sub>) to (x<sub>2</sub>, y<sub>2</sub>), return.</li>
+          <li>Read current pixel color c at (x, y) using <code class="inline-code">getPixel(x, y, c)</code>.</li>
+          <li><strong>Boundary &amp; Filled Check:</strong> If c &ne; boundaryColor and c &ne; fillColor:
+            <ul>
+              <li>Set pixel (x, y) to fillColor using <code class="inline-code">setPixel(x, y, fillColor)</code>.</li>
+              <li><strong>For 4-Connected (boundaryFill4):</strong> Recursively call for (x+1, y), (x&minus;1, y), (x, y+1), and (x, y&minus;1).</li>
+              <li><strong>For 8-Connected (boundaryFill8):</strong> Recursively call for all 4 cardinal neighbors plus the 4 diagonal neighbors: (x+1, y+1), (x&minus;1, y&minus;1), (x+1, y&minus;1), and (x&minus;1, y+1).</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">Illustrative Concept: 4-Connected vs. 8-Connected Neighborhoods</div>
+      <div class="diagram-grid">
+<pre class="ascii-art">4-Connected (Cardinal Only):
+      [x, y+1]
+[x-1, y] (x, y) [x+1, y]
+      [x, y-1]</pre>
+<pre class="ascii-art">8-Connected (Cardinal + Diagonal):
+[x-1, y+1] [x, y+1] [x+1, y+1]
+[x-1, y]   (x, y)   [x+1, y]
+[x-1, y-1] [x, y-1] [x+1, y-1]</pre>
+      </div>
+    </div>
+
+    <h3 class="part-heading">Part B: Main Functions Used (Write on Paper)</h3>
+    <div class="func-grid">
+      <div class="func-panel">
+        <h4><span class="dot-user"></span>1. User-Defined Functions in the Code</h4>
+        <ul class="func-list">
+          <li><code class="inline-code">getPixel(x, y, c)</code>: Reads the RGB float color values of the pixel at (x, y) from the framebuffer into array c[3].</li>
+          <li><code class="inline-code">setPixel(x, y, c)</code>: Sets the active color to c and plots a single point at (x, y), flushing immediately so recursive reads see updated colors.</li>
+          <li><code class="inline-code">equalColor(a, b)</code>: Compares two RGB float color arrays using a small tolerance (<code class="inline-code">fabs(a[i] - b[i]) &lt; 0.01</code>) to avoid floating-point precision mismatches.</li>
+          <li><code class="inline-code">inside(x, y, x1, y1, x2, y2)</code>: Checks whether pixel (x, y) lies strictly inside the square boundary limits.</li>
+          <li><code class="inline-code">floodFill4()</code> / <code class="inline-code">floodFill8()</code>: Recursively fills connected pixels matching oldColor (black) with fillColor (red) using 4 or 8 neighbors.</li>
+          <li><code class="inline-code">boundaryFill4()</code> / <code class="inline-code">boundaryFill8()</code>: Recursively fills pixels until hitting boundaryColor (white) or already-filled pixels (fillColor) using 4 or 8 neighbors.</li>
+          <li><code class="inline-code">drawSquare(x1, y1, x2, y2)</code>: Draws a closed white square boundary of line width 3 using <code class="inline-code">GL_LINE_LOOP</code>.</li>
+          <li><code class="inline-code">display()</code>: Clears the buffer, draws four test squares, calls <code class="inline-code">glFinish()</code> to ensure borders are rendered before pixel reads, and runs all 4 fill functions.</li>
+        </ul>
+      </div>
+
+      <div class="func-panel">
+        <h4><span class="dot-gl"></span>2. Built-in OpenGL / GLUT Functions Used</h4>
+        <ul class="func-list">
+          <li><code class="inline-code">glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, c)</code>: Reads pixel color data directly from the framebuffer at (x, y).</li>
+          <li><code class="inline-code">glColor3fv(c)</code> / <code class="inline-code">glColor3f(r, g, b)</code>: Sets the current drawing color using a float array or 3 float RGB values.</li>
+          <li><code class="inline-code">glBegin(GL_POINTS)</code> / <code class="inline-code">glBegin(GL_LINE_LOOP)</code> / <code class="inline-code">glVertex2i(x, y)</code> / <code class="inline-code">glEnd()</code>: Draws individual pixels or closed polygon outlines.</li>
+          <li><code class="inline-code">glLineWidth(3)</code>: Sets the stroke thickness of the square border to 3 pixels.</li>
+          <li><code class="inline-code">glFinish()</code>: Blocks until all previous OpenGL drawing commands (the square borders) complete execution so <code class="inline-code">glReadPixels()</code> reads accurate border colors.</li>
+          <li><code class="inline-code">glFlush()</code>: Forces buffered OpenGL commands to execute and update the display.</li>
+          <li><code class="inline-code">glutInit()</code>, <code class="inline-code">glutInitDisplayMode()</code>, <code class="inline-code">glutInitWindowSize()</code>, <code class="inline-code">glutCreateWindow()</code>: Initializes GLUT and creates the 600 &times; 600 RGB window.</li>
+          <li><code class="inline-code">glClearColor()</code>, <code class="inline-code">glClear(GL_COLOR_BUFFER_BIT)</code>, <code class="inline-code">gluOrtho2D()</code>: Sets black background, clears the screen, and defines 2D orthographic coordinates.</li>
+          <li><code class="inline-code">glutDisplayFunc(display)</code> &amp; <code class="inline-code">glutMainLoop()</code>: Registers the display callback and enters the GLUT event loop.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="code-details">
+      <summary class="code-summary">
+        <span class="summary-left">
+          <span>Source Code — Practical 2 (Flood Fill &amp; Boundary Fill)</span>
+          <span class="code-lang-pill">C++ / OpenGL GLUT</span>
+        </span>
+        <span class="summary-actions">
+          <button class="copy-btn" type="button" onclick="copyCode(event, 'code-p2')">Copy Code</button>
+        </span>
+      </summary>
+      <pre id="code-p2" class="cpp-code">//color fill
+
+#include &lt;GL/glut.h&gt;
+#include &lt;cmath&gt;
+
+#define WIDTH 600
+#define HEIGHT 600
+
+float fillColor[3] = {1, 0, 0};
+float boundaryColor[3] = {1, 1, 1};
+float oldColor[3] = {0, 0, 0};
+
+// Read pixel
+void getPixel(int x, int y, float c[3])
+{
+    glReadPixels(x, y, 1, 1, GL_RGB, GL_FLOAT, c);
+}
+
+// Set pixel
+void setPixel(int x, int y, float c[3])
+{
+    glColor3fv(c);
+    glBegin(GL_POINTS);
+    glVertex2i(x, y);
+    glEnd();
+    glFlush();
+}
+
+// Compare colours
+bool equalColor(float a[3], float b[3])
+{
+    return fabs(a[0]-b[0]) &lt; 0.01 &amp;&amp;
+           fabs(a[1]-b[1]) &lt; 0.01 &amp;&amp;
+           fabs(a[2]-b[2]) &lt; 0.01;
+}
+
+// Check square limits
+bool inside(int x, int y, int x1, int y1, int x2, int y2)
+{
+    return x &gt; x1 &amp;&amp; x &lt; x2 &amp;&amp; y &gt; y1 &amp;&amp; y &lt; y2;
+}
+
+// FLOOD FILL - 4 CONNECTED
+void floodFill4(int x, int y, int x1, int y1, int x2, int y2)
+{
+    if (!inside(x,y,x1,y1,x2,y2)) return;
+
+    float c[3];
+    getPixel(x,y,c);
+
+    if (!equalColor(c,oldColor)) return;
+
+    setPixel(x,y,fillColor);
+
+    floodFill4(x+1,y,x1,y1,x2,y2);
+    floodFill4(x-1,y,x1,y1,x2,y2);
+    floodFill4(x,y+1,x1,y1,x2,y2);
+    floodFill4(x,y-1,x1,y1,x2,y2);
+}
+
+// FLOOD FILL - 8 CONNECTED
+void floodFill8(int x, int y, int x1, int y1, int x2, int y2)
+{
+    if (!inside(x,y,x1,y1,x2,y2)) return;
+
+    float c[3];
+    getPixel(x,y,c);
+
+    if (!equalColor(c,oldColor)) return;
+
+    setPixel(x,y,fillColor);
+
+    floodFill8(x+1,y,x1,y1,x2,y2);
+    floodFill8(x-1,y,x1,y1,x2,y2);
+    floodFill8(x,y+1,x1,y1,x2,y2);
+    floodFill8(x,y-1,x1,y1,x2,y2);
+
+    floodFill8(x+1,y+1,x1,y1,x2,y2);
+    floodFill8(x-1,y-1,x1,y1,x2,y2);
+    floodFill8(x+1,y-1,x1,y1,x2,y2);
+    floodFill8(x-1,y+1,x1,y1,x2,y2);
+}
+
+// BOUNDARY FILL - 4 CONNECTED
+void boundaryFill4(int x, int y, int x1, int y1, int x2, int y2)
+{
+    if (!inside(x,y,x1,y1,x2,y2)) return;
+
+    float c[3];
+    getPixel(x,y,c);
+
+    if (!equalColor(c,boundaryColor) &amp;&amp;
+        !equalColor(c,fillColor))
+    {
+        setPixel(x,y,fillColor);
+
+        boundaryFill4(x+1,y,x1,y1,x2,y2);
+        boundaryFill4(x-1,y,x1,y1,x2,y2);
+        boundaryFill4(x,y+1,x1,y1,x2,y2);
+        boundaryFill4(x,y-1,x1,y1,x2,y2);
+    }
+}
+
+// BOUNDARY FILL - 8 CONNECTED
+void boundaryFill8(int x, int y, int x1, int y1, int x2, int y2)
+{
+    if (!inside(x,y,x1,y1,x2,y2)) return;
+
+    float c[3];
+    getPixel(x,y,c);
+
+    if (!equalColor(c,boundaryColor) &amp;&amp;
+        !equalColor(c,fillColor))
+    {
+        setPixel(x,y,fillColor);
+
+        boundaryFill8(x+1,y,x1,y1,x2,y2);
+        boundaryFill8(x-1,y,x1,y1,x2,y2);
+        boundaryFill8(x,y+1,x1,y1,x2,y2);
+        boundaryFill8(x,y-1,x1,y1,x2,y2);
+
+        boundaryFill8(x+1,y+1,x1,y1,x2,y2);
+        boundaryFill8(x-1,y-1,x1,y1,x2,y2);
+        boundaryFill8(x+1,y-1,x1,y1,x2,y2);
+        boundaryFill8(x-1,y+1,x1,y1,x2,y2);
+    }
+}
+
+// DRAW SQUARE
+void drawSquare(int x1,int y1,int x2,int y2)
+{
+    glColor3f(1,1,1);
+    glLineWidth(3);
+
+    glBegin(GL_LINE_LOOP);
+    glVertex2i(x1,y1);
+    glVertex2i(x2,y1);
+    glVertex2i(x2,y2);
+    glVertex2i(x1,y2);
+    glEnd();
+}
+
+// DISPLAY
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    drawSquare(50,350,250,550);
+    drawSquare(350,350,550,550);
+    drawSquare(50,50,250,250);
+    drawSquare(350,50,550,250);
+
+    glFinish();
+
+    // FLOOD FILL 4 CONNECTED
+    floodFill4(150,450,50,350,250,550);
+
+    // FLOOD FILL 8 CONNECTED
+    floodFill8(450,450,350,350,550,550);
+
+    // BOUNDARY FILL 4 CONNECTED
+    boundaryFill4(150,150,50,50,250,250);
+
+    // BOUNDARY FILL 8 CONNECTED
+    boundaryFill8(450,150,350,50,550,250);
+
+    glFlush();
+}
+
+// MAIN
+int main(int argc,char** argv)
+{
+    glutInit(&amp;argc,argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(WIDTH,HEIGHT);
+    glutCreateWindow("Flood Fill and Boundary Fill");
+
+    glClearColor(0,0,0,1);
+    gluOrtho2D(0,WIDTH,0,HEIGHT);
+
+    glutDisplayFunc(display);
+    glutMainLoop();
+
+    return 0;
+}</pre>
+    </details>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PRACTICAL 3: 2D TRANSFORMATIONS                           -->
+  <!-- ========================================================= -->
+  <section id="prac-3" class="practical-section">
+    <div class="practical-header">
+      <div>
+        <span class="prac-tag tag-purple">Practical 03</span>
+        <h2 class="practical-title">2D Transformations: Translation, Scaling, Rotation &amp; Composite</h2>
+        <p class="practical-desc">Point-wise and pivot-relative geometric transformations applied sequentially to triangle vertices.</p>
+      </div>
+    </div>
+
+    <h3 class="part-heading">Part A: Algorithms (Write Step-by-Step)</h3>
+    <div class="algo-grid">
+
+      <div class="algo-card">
+        <div class="algo-title">1. 2D Translation Algorithm</div>
+        <div class="algo-fn-badge">translatePoint(Point2D p, float tx, float ty)</div>
+        <ol class="algo-steps">
+          <li>Input point P(x, y) and translation offsets (t<sub>x</sub>, t<sub>y</sub>).</li>
+          <li>Compute translated coordinates:</li>
+        </ol>
+        <div class="formula-box">
+          x' = x + t<sub>x</sub><br/>
+          y' = y + t<sub>y</sub>
+        </div>
+        <ol class="algo-steps" start="3">
+          <li>Return transformed point P'(x', y').</li>
+        </ol>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">2. 2D Scaling About a Pivot Algorithm</div>
+        <div class="algo-fn-badge">scalePoint(Point2D p, float sx, float sy, float px, float py)</div>
+        <ol class="algo-steps">
+          <li>Input point P(x, y), scaling factors (s<sub>x</sub>, s<sub>y</sub>), and pivot point (p<sub>x</sub>, p<sub>y</sub>) (default (0, 0) for scaling about origin).</li>
+          <li>Shift point relative to pivot: d<sub>x</sub> = x &minus; p<sub>x</sub>, d<sub>y</sub> = y &minus; p<sub>y</sub>.</li>
+          <li>Scale relative offsets and shift back to pivot:</li>
+        </ol>
+        <div class="formula-box">
+          x' = p<sub>x</sub> + d<sub>x</sub> &middot; s<sub>x</sub><br/>
+          y' = p<sub>y</sub> + d<sub>y</sub> &middot; s<sub>y</sub>
+        </div>
+        <ol class="algo-steps" start="4">
+          <li>Return transformed point P'(x', y').</li>
+        </ol>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">3. 2D Rotation About a Pivot Algorithm</div>
+        <div class="algo-fn-badge">rotatePoint(Point2D p, float angleDeg, float px, float py)</div>
+        <ol class="algo-steps">
+          <li>Input point P(x, y), rotation angle in degrees &theta;, and pivot point (p<sub>x</sub>, p<sub>y</sub>) (default (0, 0) for rotation about origin).</li>
+          <li>Convert angle from degrees to radians: rad = &theta; &times; (&pi; / 180), and compute cos(rad) and sin(rad).</li>
+          <li>Shift point relative to pivot: d<sub>x</sub> = x &minus; p<sub>x</sub>, d<sub>y</sub> = y &minus; p<sub>y</sub>.</li>
+          <li>Apply 2D counter-clockwise rotation equations and shift back:</li>
+        </ol>
+        <div class="formula-box">
+          x' = p<sub>x</sub> + d<sub>x</sub> cos(rad) &minus; d<sub>y</sub> sin(rad)<br/>
+          y' = p<sub>y</sub> + d<sub>x</sub> sin(rad) + d<sub>y</sub> cos(rad)
+        </div>
+        <ol class="algo-steps" start="5">
+          <li>Return transformed point P'(x', y').</li>
+        </ol>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">4. Composite Transformation Algorithm</div>
+        <div class="algo-fn-badge">drawCompositeTriangle(...)</div>
+        <ol class="algo-steps">
+          <li>Input triangle vertices A, B, C, rotation angle &theta;, scaling factors (s<sub>x</sub>, s<sub>y</sub>), and translation offsets (t<sub>x</sub>, t<sub>y</sub>).</li>
+          <li>For each vertex of the triangle, apply transformations sequentially in the specified order:
+            <ul>
+              <li><strong>Step A (Rotate):</strong> P<sub>1</sub> = <code class="inline-code">rotatePoint</code>(P, &theta;, 0, 0)</li>
+              <li><strong>Step B (Scale):</strong> P<sub>2</sub> = <code class="inline-code">scalePoint</code>(P<sub>1</sub>, s<sub>x</sub>, s<sub>y</sub>, 0, 0)</li>
+              <li><strong>Step C (Translate):</strong> P<sub>3</sub> = <code class="inline-code">translatePoint</code>(P<sub>2</sub>, t<sub>x</sub>, t<sub>y</sub>)</li>
+            </ul>
+          </li>
+          <li>Draw the resulting transformed triangle using the computed output vertices.</li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">Illustrative Concept: Pivot Shift &amp; Sequential Composite Pipeline</div>
+      <div class="diagram-grid">
+<pre class="ascii-art">Pivot-Relative Transform (about px, py):
+  P(x, y) ──▶ Shift by (-px, -py)
+          ──▶ Scale / Rotate
+          ──▶ Shift back by (+px, +py) ──▶ P'(x', y')</pre>
+<pre class="ascii-art">Composite Pipeline (in code):
+  Vertex P ──▶ Rotate(&theta;) ──▶ Scale(sx, sy) ──▶ Translate(tx, ty) ──▶ Draw</pre>
+      </div>
+    </div>
+
+    <h3 class="part-heading">Part B: Main Functions Used (Write on Paper)</h3>
+    <div class="func-grid">
+      <div class="func-panel">
+        <h4><span class="dot-user"></span>1. User-Defined Functions in the Code</h4>
+        <ul class="func-list">
+          <li><code class="inline-code">drawTriangle(a, b, c, r, g, bCol, filled)</code>: Draws a triangle from three <code class="inline-code">Point2D</code> vertices using <code class="inline-code">GL_LINE_LOOP</code> (outline) or <code class="inline-code">GL_TRIANGLES</code> (filled) with the given RGB color.</li>
+          <li><code class="inline-code">translatePoint(p, tx, ty)</code>: Shifts a 2D point by (t<sub>x</sub>, t<sub>y</sub>) and returns the new <code class="inline-code">Point2D</code>.</li>
+          <li><code class="inline-code">drawTranslatedTriangle(...)</code>: Translates all three vertices of the base triangle and renders it in red.</li>
+          <li><code class="inline-code">scalePoint(p, sx, sy, px, py)</code>: Scales a 2D point by (s<sub>x</sub>, s<sub>y</sub>) around pivot (p<sub>x</sub>, p<sub>y</sub>) and returns the new <code class="inline-code">Point2D</code>.</li>
+          <li><code class="inline-code">drawScaledTriangle(...)</code>: Scales all three vertices around the given pivot and renders the triangle in green.</li>
+          <li><code class="inline-code">rotatePoint(p, angleDeg, px, py)</code>: Converts degrees to radians and rotates a 2D point counter-clockwise around pivot (p<sub>x</sub>, p<sub>y</sub>).</li>
+          <li><code class="inline-code">drawRotatedTriangle(...)</code>: Rotates all three vertices by <code class="inline-code">angleDeg</code> around the pivot and renders the triangle in blue.</li>
+          <li><code class="inline-code">drawCompositeTriangle(...)</code>: Sequentially applies rotation, scaling, and translation to each vertex and renders the final triangle in orange.</li>
+          <li><code class="inline-code">display()</code>: Clears the display buffer, draws the original gray triangle, and calls the translation, scaling, rotation, and composite transformation functions.</li>
+          <li><code class="inline-code">init()</code>: Sets white background color, line width of <code class="inline-code">2.0f</code>, and 2D orthographic coordinate limits (0 to <code class="inline-code">WIN_W</code> and 0 to <code class="inline-code">WIN_H</code>).</li>
+        </ul>
+      </div>
+
+      <div class="func-panel">
+        <h4><span class="dot-gl"></span>2. Built-in OpenGL / GLUT &amp; Standard Math Functions Used</h4>
+        <ul class="func-list">
+          <li><code class="inline-code">glutInit(&amp;argc, argv)</code>: Initializes the GLUT toolkit.</li>
+          <li><code class="inline-code">glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)</code>: Configures single-buffered RGB mode.</li>
+          <li><code class="inline-code">glutInitWindowSize(WIN_W, WIN_H)</code> &amp; <code class="inline-code">glutInitWindowPosition(100, 100)</code>: Sets window dimensions (700 &times; 550) and position.</li>
+          <li><code class="inline-code">glutCreateWindow(...)</code>: Creates the display window with title.</li>
+          <li><code class="inline-code">glClearColor(1.0f, 1.0f, 1.0f, 1.0f)</code> &amp; <code class="inline-code">glClear(GL_COLOR_BUFFER_BIT)</code>: Sets white background and clears the color buffer.</li>
+          <li><code class="inline-code">glLineWidth(2.0f)</code>: Sets line thickness to 2 pixels.</li>
+          <li><code class="inline-code">glMatrixMode(GL_PROJECTION)</code>, <code class="inline-code">glLoadIdentity()</code>, <code class="inline-code">gluOrtho2D(...)</code>: Sets up the 2D orthographic projection matrix.</li>
+          <li><code class="inline-code">glColor3f(r, g, b)</code>: Sets the active RGB drawing color.</li>
+          <li><code class="inline-code">glBegin(GL_LINE_LOOP)</code> / <code class="inline-code">glVertex2f(x, y)</code> / <code class="inline-code">glEnd()</code>: Specifies floating-point 2D vertices for the closed triangle loop.</li>
+          <li><code class="inline-code">glFlush()</code>: Flushes buffered OpenGL commands so all triangles appear immediately.</li>
+          <li><code class="inline-code">glutDisplayFunc(display)</code> &amp; <code class="inline-code">glutMainLoop()</code>: Registers the display callback and starts the GLUT event loop.</li>
+          <li><code class="inline-code">cos(rad)</code> &amp; <code class="inline-code">sin(rad)</code> (from <code class="inline-code">&lt;cmath&gt;</code>): Computes trigonometric values for rotation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="code-details">
+      <summary class="code-summary">
+        <span class="summary-left">
+          <span>Source Code — Practical 3 (2D Transformations)</span>
+          <span class="code-lang-pill">C++ / OpenGL GLUT</span>
+        </span>
+        <span class="summary-actions">
+          <button class="copy-btn" type="button" onclick="copyCode(event, 'code-p3')">Copy Code</button>
+        </span>
+      </summary>
+      <pre id="code-p3" class="cpp-code">//transformation
+
+#include &lt;GL/glut.h&gt;
+#include &lt;cmath&gt;
+#include &lt;vector&gt;
+
+struct Point2D {
+    float x, y;
+};
+
+const int WIN_W = 700;
+const int WIN_H = 550;
+const float PI = 3.14159265f;
+
+// Helper to draw a triangle given 3 vertices and RGB color
+void drawTriangle(Point2D a, Point2D b, Point2D c, float r, float g, float bCol, bool filled = false) {
+    glColor3f(r, g, bCol);
+    glBegin(filled ? GL_TRIANGLES : GL_LINE_LOOP);
+    glVertex2f(a.x, a.y);
+    glVertex2f(b.x, b.y);
+    glVertex2f(c.x, c.y);
+    glEnd();
+}
+
+// ==========================================
+// 1. TRANSLATION TRANSFORMATION (2D)
+// ==========================================
+// Shifts every point (x, y) by (tx, ty):
+// x' = x + tx,  y' = y + ty
+Point2D translatePoint(Point2D p, float tx, float ty) {
+    Point2D res;
+    res.x = p.x + tx;
+    res.y = p.y + ty;
+    return res;
+}
+
+void drawTranslatedTriangle(Point2D a, Point2D b, Point2D c, float tx, float ty) {
+    drawTriangle(
+        translatePoint(a, tx, ty),
+        translatePoint(b, tx, ty),
+        translatePoint(c, tx, ty),
+        0.9f, 0.1f, 0.1f // Red
+    );
+}
+
+// ==========================================
+// 2. SCALING TRANSFORMATION (2D)
+// ==========================================
+// Scales point (x, y) by (sx, sy) about a reference/pivot point (px, py):
+// x' = px + (x - px) * sx,  y' = py + (y - py) * sy
+// (Set px = 0, py = 0 for scaling about origin)
+Point2D scalePoint(Point2D p, float sx, float sy, float px = 0.0f, float py = 0.0f) {
+    Point2D res;
+    res.x = px + (p.x - px) * sx;
+    res.y = py + (p.y - py) * sy;
+    return res;
+}
+
+void drawScaledTriangle(Point2D a, Point2D b, Point2D c, float sx, float sy, float px, float py) {
+    drawTriangle(
+        scalePoint(a, sx, sy, px, py),
+        scalePoint(b, sx, sy, px, py),
+        scalePoint(c, sx, sy, px, py),
+        0.0f, 0.65f, 0.2f // Green
+    );
+}
+
+// ==========================================
+// 3. ROTATION TRANSFORMATION (2D)
+// ==========================================
+// Rotates point (x, y) by angleDeg (counter-clockwise) about pivot (px, py):
+// x' = px + (x - px)*cos(theta) - (y - py)*sin(theta)
+// y' = py + (x - px)*sin(theta) + (y - py)*cos(theta)
+Point2D rotatePoint(Point2D p, float angleDeg, float px = 0.0f, float py = 0.0f) {
+    float rad = angleDeg * PI / 180.0f;
+    float cosA = cos(rad);
+    float sinA = sin(rad);
+
+    float dx = p.x - px;
+    float dy = p.y - py;
+
+    Point2D res;
+    res.x = px + dx * cosA - dy * sinA;
+    res.y = py + dx * sinA + dy * cosA;
+    return res;
+}
+
+void drawRotatedTriangle(Point2D a, Point2D b, Point2D c, float angleDeg, float px, float py) {
+    drawTriangle(
+        rotatePoint(a, angleDeg, px, py),
+        rotatePoint(b, angleDeg, px, py),
+        rotatePoint(c, angleDeg, px, py),
+        0.1f, 0.2f, 0.85f // Blue
+    );
+}
+
+// ==========================================
+// 4. COMBINED / COMPOSITE TRANSFORMATION
+// ==========================================
+// Applies transformations sequentially in the exact order given:
+// Rotate first, then Scale, then Translate
+void drawCompositeTriangle(Point2D a, Point2D b, Point2D c,
+                           float angleDeg, float sx, float sy, float tx, float ty) {
+    Point2D pts[3] = {a, b, c};
+    Point2D out[3];
+
+    for (int i = 0; i &lt; 3; i++) {
+        Point2D t = rotatePoint(pts[i], angleDeg, 0.0f, 0.0f);
+        t = scalePoint(t, sx, sy, 0.0f, 0.0f);
+        t = translatePoint(t, tx, ty);
+        out[i] = t;
+    }
+
+    drawTriangle(out[0], out[1], out[2], 0.75f, 0.35f, 0.0f); // Orange
+}
+
+void display() {
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Base triangle
+    Point2D A = {100.0f, 120.0f};
+    Point2D B = {180.0f, 120.0f};
+    Point2D C = {140.0f, 190.0f};
+
+    // Original triangle (Gray)
+    drawTriangle(A, B, C, 0.45f, 0.45f, 0.45f);
+
+    // 1. Translation by (+180, +40) -&gt; Red
+    drawTranslatedTriangle(A, B, C, 180.0f, 40.0f);
+
+    // 2. Scaling by (1.4, 1.4) about centroid/pivot (140, 143.3) -&gt; Green
+    drawScaledTriangle(A, B, C, 1.4f, 1.4f, 140.0f, 143.33f);
+
+    // 3. Rotation by 45 degrees CCW about pivot (140, 143.3) -&gt; Blue
+    drawRotatedTriangle(A, B, C, 45.0f, 140.0f, 143.33f);
+
+    // 4. Composite: Rotate 30 deg -&gt; Scale (1.2, 1.2) -&gt; Translate (+320, +180) -&gt; Orange
+    drawCompositeTriangle(A, B, C, 30.0f, 1.2f, 1.2f, 320.0f, 180.0f);
+
+    glFlush();
+}
+
+void init() {
+    glClearColor(1.0f, 1.0f, 1.0f, 1.0f); // White background
+    glLineWidth(2.0f);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0.0, WIN_W, 0.0, WIN_H);
+}
+
+int main(int argc, char** argv) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(WIN_W, WIN_H);
+    glutInitWindowPosition(100, 100);
+    glutCreateWindow("2D Transformations: Translation, Scaling, Rotation");
+
+    init();
+    glutDisplayFunc(display);
+    glutMainLoop();
+    return 0;
+}</pre>
+    </details>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PRACTICAL 4: COHEN-SUTHERLAND LINE CLIPPING               -->
+  <!-- ========================================================= -->
+  <section id="prac-4" class="practical-section">
+    <div class="practical-header">
+      <div>
+        <span class="prac-tag tag-amber">Practical 04</span>
+        <h2 class="practical-title">Cohen–Sutherland Line Clipping Algorithm</h2>
+        <p class="practical-desc">4-bit TBRL outcode region classification, trivial accept/reject bitwise checks, and boundary intersection clipping.</p>
+      </div>
+    </div>
+
+    <h3 class="part-heading">Part A: Algorithms (Write Step-by-Step)</h3>
+    <div class="algo-grid">
+
+      <div class="algo-card">
+        <div class="algo-title">1. Region Outcode Generation</div>
+        <div class="algo-fn-badge">computeOutCode(float x, float y)</div>
+        <ol class="algo-steps">
+          <li>Input point coordinates (x, y) and clipping window boundaries [X<sub>min</sub>, X<sub>max</sub>] &times; [Y<sub>min</sub>, Y<sub>max</sub>].</li>
+          <li>Initialize 4-bit region code <code class="inline-code">code = 0</code> (<code class="inline-code">INSIDE = 0000</code>).</li>
+          <li>Check horizontal bounds:
+            <ul>
+              <li>If x &lt; X<sub>min</sub>, set Left bit (<code class="inline-code">code |= 1</code>, i.e., <code class="inline-code">0001</code>).</li>
+              <li>Else if x &gt; X<sub>max</sub>, set Right bit (<code class="inline-code">code |= 2</code>, i.e., <code class="inline-code">0010</code>).</li>
+            </ul>
+          </li>
+          <li>Check vertical bounds:
+            <ul>
+              <li>If y &lt; Y<sub>min</sub>, set Bottom bit (<code class="inline-code">code |= 4</code>, i.e., <code class="inline-code">0100</code>).</li>
+              <li>Else if y &gt; Y<sub>max</sub>, set Top bit (<code class="inline-code">code |= 8</code>, i.e., <code class="inline-code">1000</code>).</li>
+            </ul>
+          </li>
+          <li>Return <code class="inline-code">code</code>.</li>
+        </ol>
+      </div>
+
+      <div class="algo-card">
+        <div class="algo-title">2. Cohen–Sutherland Line Clipping</div>
+        <div class="algo-fn-badge">clipCohenSutherland(float&amp; x1, float&amp; y1, float&amp; x2, float&amp; y2)</div>
+        <ol class="algo-steps">
+          <li>Input line endpoints P<sub>1</sub>(x<sub>1</sub>, y<sub>1</sub>) and P<sub>2</sub>(x<sub>2</sub>, y<sub>2</sub>).</li>
+          <li>Compute 4-bit region codes code<sub>1</sub> = <code class="inline-code">computeOutCode</code>(x<sub>1</sub>, y<sub>1</sub>) and code<sub>2</sub> = <code class="inline-code">computeOutCode</code>(x<sub>2</sub>, y<sub>2</sub>).</li>
+          <li>Repeat until line is accepted or rejected:
+            <ul>
+              <li><strong>Case 1 (Trivial Accept):</strong> If code<sub>1</sub> == 0 and code<sub>2</sub> == 0, both endpoints lie inside the window. Set <code class="inline-code">accept = true</code> and exit loop.</li>
+              <li><strong>Case 2 (Trivial Reject):</strong> Else if (code<sub>1</sub> &amp; code<sub>2</sub>) &ne; 0, both endpoints share an outside region (e.g., both left or both above). Set <code class="inline-code">accept = false</code> and exit loop.</li>
+              <li><strong>Case 3 (Partial Visibility / Clipping):</strong>
+                <ul>
+                  <li>Select an endpoint outside the window (<code class="inline-code">outCodeOut</code> &ne; 0).</li>
+                  <li>Calculate intersection point (x, y) with the violated window edge:</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ol>
+        <div class="formula-box">
+          Top (<code class="inline-code">outCodeOut &amp; TOP</code>):    x = x<sub>1</sub> + (x<sub>2</sub> &minus; x<sub>1</sub>)(Y<sub>max</sub> &minus; y<sub>1</sub>)/(y<sub>2</sub> &minus; y<sub>1</sub>), y = Y<sub>max</sub><br/>
+          Bottom (<code class="inline-code">outCodeOut &amp; BOTTOM</code>): x = x<sub>1</sub> + (x<sub>2</sub> &minus; x<sub>1</sub>)(Y<sub>min</sub> &minus; y<sub>1</sub>)/(y<sub>2</sub> &minus; y<sub>1</sub>), y = Y<sub>min</sub><br/>
+          Right (<code class="inline-code">outCodeOut &amp; RIGHT</code>):  y = y<sub>1</sub> + (y<sub>2</sub> &minus; y<sub>1</sub>)(X<sub>max</sub> &minus; x<sub>1</sub>)/(x<sub>2</sub> &minus; x<sub>1</sub>), x = X<sub>max</sub><br/>
+          Left (<code class="inline-code">outCodeOut &amp; LEFT</code>):    y = y<sub>1</sub> + (y<sub>2</sub> &minus; y<sub>1</sub>)(X<sub>min</sub> &minus; x<sub>1</sub>)/(x<sub>2</sub> &minus; x<sub>1</sub>), x = X<sub>min</sub>
+        </div>
+        <ol class="algo-steps" start="4">
+          <li>Replace the outside endpoint with (x, y) and recompute its region code.</li>
+          <li>If <code class="inline-code">accept</code> is true, draw the clipped visible line segment (x<sub>1</sub>, y<sub>1</sub>) to (x<sub>2</sub>, y<sub>2</sub>).</li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">Illustrative Concept: 9-Region Outcode Map (TBRL: Top=8, Bottom=4, Right=2, Left=1)</div>
+      <div class="diagram-grid">
+<pre class="ascii-art">   1001 (TL)  |   1000 (T)    |  1010 (TR)
+  ------------+---------------+------------ y = Y_MAX
+   0001 (L)   |   0000 (IN)   |  0010 (R)
+  ------------+---------------+------------ y = Y_MIN
+   0101 (BL)  |   0100 (B)    |  0110 (BR)
+            x = X_MIN       x = X_MAX</pre>
+<pre class="ascii-art">Decision Logic:
+  code1 == 0 &amp;&amp; code2 == 0  ──▶ Trivial Accept
+  (code1 &amp; code2) != 0      ──▶ Trivial Reject
+  Otherwise                 ──▶ Clip &amp; Recompute</pre>
+      </div>
+    </div>
+
+    <h3 class="part-heading">Part B: Main Functions Used (Write on Paper)</h3>
+    <div class="func-grid">
+      <div class="func-panel">
+        <h4><span class="dot-user"></span>1. User-Defined Functions in the Code</h4>
+        <ul class="func-list">
+          <li><code class="inline-code">computeOutCode(x, y)</code>: Computes and returns the 4-bit TBRL (Top, Bottom, Right, Left) region code for point (x, y) relative to the clipping window.</li>
+          <li><code class="inline-code">clipCohenSutherland(x1, y1, x2, y2)</code>: Performs trivial accept/reject checks and iteratively clips line endpoints against window boundaries, returning <code class="inline-code">true</code> if a visible segment remains.</li>
+          <li><code class="inline-code">drawSegment(x1, y1, x2, y2)</code>: Draws a line segment between (x<sub>1</sub>, y<sub>1</sub>) and (x<sub>2</sub>, y<sub>2</sub>) using <code class="inline-code">GL_LINES</code>.</li>
+          <li><code class="inline-code">drawClipWindow()</code>: Draws the rectangular clipping window [X<sub>min</sub>, X<sub>max</sub>] &times; [Y<sub>min</sub>, Y<sub>max</sub>] in black using <code class="inline-code">GL_LINE_LOOP</code>.</li>
+          <li><code class="inline-code">display()</code>: Clears the screen, draws the clipping window, draws original test lines in light gray, runs <code class="inline-code">clipCohenSutherland()</code> on each line, and draws the clipped visible segments in solid green.</li>
+          <li><code class="inline-code">init()</code>: Sets a white background color (<code class="inline-code">glClearColor</code>) and defines the 2D orthographic projection (<code class="inline-code">gluOrtho2D</code>).</li>
+        </ul>
+      </div>
+
+      <div class="func-panel">
+        <h4><span class="dot-gl"></span>2. Built-in OpenGL / GLUT Functions Used</h4>
+        <ul class="func-list">
+          <li><code class="inline-code">glutInit(&amp;argc, argv)</code>: Initializes the GLUT library.</li>
+          <li><code class="inline-code">glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)</code>: Configures single-buffered RGB display mode.</li>
+          <li><code class="inline-code">glutInitWindowSize(WIN_W, WIN_H)</code> &amp; <code class="inline-code">glutInitWindowPosition(100, 100)</code>: Sets window dimensions (650 &times; 500) and position on screen.</li>
+          <li><code class="inline-code">glutCreateWindow(...)</code>: Creates the OpenGL display window with the specified title.</li>
+          <li><code class="inline-code">glClearColor(1.0f, 1.0f, 1.0f, 1.0f)</code> &amp; <code class="inline-code">glClear(GL_COLOR_BUFFER_BIT)</code>: Sets white background color and clears the color buffer.</li>
+          <li><code class="inline-code">glMatrixMode(GL_PROJECTION)</code>, <code class="inline-code">glLoadIdentity()</code>, <code class="inline-code">gluOrtho2D(...)</code>: Sets up the 2D orthographic projection coordinate system.</li>
+          <li><code class="inline-code">glColor3f(r, g, b)</code> &amp; <code class="inline-code">glLineWidth(...)</code>: Sets the active RGB color and line thickness (<code class="inline-code">1.0f</code> for original lines, <code class="inline-code">2.5f</code> for clipped segments).</li>
+          <li><code class="inline-code">glBegin(GL_LINES)</code> / <code class="inline-code">glBegin(GL_LINE_LOOP)</code> / <code class="inline-code">glVertex2f(x, y)</code> / <code class="inline-code">glEnd()</code>: Defines 2D floating-point vertices to render lines and closed window borders.</li>
+          <li><code class="inline-code">glFlush()</code>: Forces buffered OpenGL commands to execute immediately.</li>
+          <li><code class="inline-code">glutDisplayFunc(display)</code> &amp; <code class="inline-code">glutMainLoop()</code>: Registers the display callback function and enters the GLUT event-processing loop.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="code-details">
+      <summary class="code-summary">
+        <span class="summary-left">
+          <span>Source Code — Practical 4 (Cohen–Sutherland Line Clipping)</span>
+          <span class="code-lang-pill">C++ / OpenGL GLUT</span>
+        </span>
+        <span class="summary-actions">
+          <button class="copy-btn" type="button" onclick="copyCode(event, 'code-p4')">Copy Code</button>
+        </span>
+      </summary>
+      <pre id="code-p4" class="cpp-code">//line clipping
+
+#include &lt;GL/glut.h&gt;
+
+const int WIN_W = 650;
+const int WIN_H = 500;
+
+// Clipping window boundaries
+const float X_MIN = 150.0f;
+const float Y_MIN = 120.0f;
+const float X_MAX = 480.0f;
+const float Y_MAX = 380.0f;
+
+// Region outcode bit masks (TBRL: Top, Bottom, Right, Left)
+const int INSIDE = 0; // 0000
+const int LEFT   = 1; // 0001
+const int RIGHT  = 2; // 0010
+const int BOTTOM = 4; // 0100
+const int TOP    = 8; // 1000
+
+struct LineSeg {
+    float x1, y1, x2, y2;
+};
+
+// Helper to draw a line segment
+void drawSegment(float x1, float y1, float x2, float y2) {
+    glBegin(GL_LINES);
+    glVertex2f(x1, y1);
+    glVertex2f(x2, y2);
+    glEnd();
+}
+
+// Helper to draw the clipping window
+void drawClipWindow() {
+    glColor3f(0.0f, 0.0f, 0.0f); // Black border
+    glLineWidth(2.0f);
+    glBegin(GL_LINE_LOOP);
+    glVertex2f(X_MIN, Y_MIN);
+    glVertex2f(X_MAX, Y_MIN);
+    glVertex2f(X_MAX, Y_MAX);
+    glVertex2f(X_MIN, Y_MAX);
+    glEnd();
+}
+
+// ==========================================
+// COHEN-SUTHERLAND LINE CLIPPING ALGORITHM
+// ==========================================
+// Step 1: Compute 4-bit region code for point (x, y)
+int computeOutCode(float x, float y) {
+    int code = INSIDE;
+
+    if (x &lt; X_MIN)      code |= LEFT;
+    else if (x &gt; X_MAX) code |= RIGHT;
+
+    if (y &lt; Y_MIN)      code |= BOTTOM;
+    else if (y &gt; Y_MAX) code |= TOP;
+
+    return code;
+}
+
+// Step 2: Clip line (x1, y1)-(x2, y2) against [X_MIN, X_MAX] x [Y_MIN, Y_MAX]
+bool clipCohenSutherland(float&amp; x1, float&amp; y1, float&amp; x2, float&amp; y2) {
+    int code1 = computeOutCode(x1, y1);
+    int code2 = computeOutCode(x2, y2);
+    bool accept = false;
+
+    while (true) {
+        // Case 1: Both endpoints inside window -&gt; Trivial Accept
+        if ((code1 == INSIDE) &amp;&amp; (code2 == INSIDE)) {
+            accept = true;
+            break;
+        }
+        // Case 2: Bitwise AND non-zero -&gt; Both share an outside zone -&gt; Trivial Reject
+        else if (code1 &amp; code2) {
+            break;
+        }
+        // Case 3: Partial visibility -&gt; Clip against one window boundary
+        else {
+            int outCodeOut = (code1 != INSIDE) ? code1 : code2;
+            float x = 0.0f, y = 0.0f;
+
+            if (outCodeOut &amp; TOP) {
+                x = x1 + (x2 - x1) * (Y_MAX - y1) / (y2 - y1);
+                y = Y_MAX;
+            } else if (outCodeOut &amp; BOTTOM) {
+                x = x1 + (x2 - x1) * (Y_MIN - y1) / (y2 - y1);
+                y = Y_MIN;
+            } else if (outCodeOut &amp; RIGHT) {
+                y = y1 + (y2 - y1) * (X_MAX - x1) / (x2 - x1);
+                x = X_MAX;
+            } else if (outCodeOut &amp; LEFT) {
+                y = y1 + (y2 - y1) * (X_MIN - x1) / (x2 - x1);
+                x = X_MIN;
+            }
+
+            // Replace outside endpoint with intersection and recompute its outcode
+            if (outCodeOut == code1) {
+                x1 = x;
+                y1 = y;
+                code1 = computeOutCode(x1, y1);
+            } else {
+                x2 = x;
+                y2 = y;
+                code2 = computeOutCode(x2, y2);
+            }
+        }
+    }
+
+    return accept;
+}
+
+void display() {
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    drawClipWindow();
+
+    // Test lines covering all 3 cases
+    LineSeg testLines[] = {
+        {60.0f,  60.0f,  560.0f, 440.0f}, // Partial (crosses diagonally)
+        {200.0f, 180.0f, 400.0f, 300.0f}, // Trivial accept (completely inside)
+        {50.0f,  420.0f, 130.0f, 470.0f}, // Trivial reject (completely outside)
+        {90.0f,  250.0f, 540.0f, 220.0f}  // Partial (crosses left &amp; right edges)
+    };
+    int numLines = sizeof(testLines) / sizeof(testLines[0]);
+
+    // Draw original lines in light gray
+    glLineWidth(1.0f);
+    glColor3f(0.75f, 0.75f, 0.75f);
+    for (int i = 0; i &lt; numLines; i++) {
+        drawSegment(testLines[i].x1, testLines[i].y1, testLines[i].x2, testLines[i].y2);
+    }
+
+    // Draw clipped visible segments in solid green
+    glLineWidth(2.5f);
+    glColor3f(0.05f, 0.65f, 0.15f);
+    for (int i = 0; i &lt; numLines; i++) {
+        float cx1 = testLines[i].x1;
+        float cy1 = testLines[i].y1;
+        float cx2 = testLines[i].x2;
+        float cy2 = testLines[i].y2;
+
+        if (clipCohenSutherland(cx1, cy1, cx2, cy2)) {
+            drawSegment(cx1, cy1, cx2, cy2);
+        }
+    }
+
+    glFlush();
+}
+
+void init() {
+    glClearColor(1.0f, 1.0f, 1.0f, 1.0f); // White background
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0.0, WIN_W, 0.0, WIN_H);
+}
+
+int main(int argc, char** argv) {
+    glutInit(&amp;argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(WIN_W, WIN_H);
+    glutInitWindowPosition(100, 100);
+    glutCreateWindow("Cohen-Sutherland Line Clipping");
+
+    init();
+    glutDisplayFunc(display);
+    glutMainLoop();
+    return 0;
+}</pre>
+    </details>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  Computer Graphics Lab Revision Guide • Practicals 1–4 (Algorithms, Functions &amp; OpenGL C++ Code)
+</footer>
+
+<script>
+  function toggleAllCode(openState) {
+    document.querySelectorAll('details.code-details').forEach(el => {
+      el.open = openState;
+    });
+  }
+
+  function copyCode(event, elementId) {
+    event.preventDefault();
+    event.stopPropagation();
+    const preEl = document.getElementById(elementId);
+    if (!preEl) return;
+    const text = preEl.innerText;
+    const btn = event.currentTarget;
+
+    navigator.clipboard.writeText(text).then(() => {
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove("copied");
+      }, 1500);
+    }).catch(() => {});
+  }
+
+  // Highlight active nav pill on scroll
+  const sections = document.querySelectorAll("section.practical-section");
+  const navPills = document.querySelectorAll(".nav-pill");
+
+  window.addEventListener("scroll", () => {
+    let currentId = "";
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 130;
+      if (window.scrollY >= top) {
+        currentId = sec.getAttribute("id");
+      }
+    });
+    if (currentId) {
+      navPills.forEach(pill => {
+        pill.classList.toggle("active", pill.getAttribute("href") === "#" + currentId);
+      });
+    }
+  });
+</script>
+</body>
+</html>
