@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applied Mathematics (2301257T) — Units 3–6 Exam Cheat Sheet</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090d16',
+            card: '#111827',
+            cardElevated: '#162032',
+            borderDark: '#1f2d44',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX CSS & JS for crisp LaTeX Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* Base Obsidian Dark Styling & Scrollbar */
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(52, 211, 153, 0.05) 0%, transparent 35%),
+        radial-gradient(circle at 20% 70%, rgba(167, 139, 250, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.05) 0%, transparent 35%);
+      background-attachment: fixed;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2d44;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Glassmorphic Cards */
+    .study-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.92), rgba(22, 32, 50, 0.88));
+      border: 1px solid #1f2d44;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .study-card:hover {
+      border-color: #33486b;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Formula Highlight Boxes */
+    .formula-box {
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid #1f2d44;
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+    }
+
+    /* Unit Glow Accents */
+    .glow-u3 { box-shadow: 0 0 25px -8px rgba(56, 189, 248, 0.25); }
+    .glow-u4 { box-shadow: 0 0 25px -8px rgba(52, 211, 153, 0.25); }
+    .glow-u5 { box-shadow: 0 0 25px -8px rgba(167, 139, 250, 0.25); }
+    .glow-u6 { box-shadow: 0 0 25px -8px rgba(251, 191, 36, 0.25); }
+
+    /* Formulas-Only Compact Mode */
+    body.formulas-only .narrative-text {
+      display: none !important;
+    }
+    body.formulas-only .study-card {
+      padding: 1rem !important;
+    }
+
+    /* KaTeX Tweaks for Dark Mode */
+    .katex {
+      font-size: 1.05em;
+      color: #f8fafc;
+    }
+    .katex-display {
+      margin: 0.5rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Print Styling */
+    @media print {
+      body {
+        background: #090d16 !important;
+        color: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      header, .no-print {
+        position: static !important;
+      }
+      .study-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Sticky Navigation & Utility Header -->
+  <header class="sticky top-0 z-50 border-b border-[#1f2d44] bg-[#090d16]/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        
+        <!-- Title & Course Metadata -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 via-emerald-500/20 to-amber-500/20 border border-sky-400/30 flex items-center justify-center shadow-lg">
+              <span class="font-mono font-bold text-lg text-sky-400">∑∫</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100">
+                  Applied Mathematics <span class="text-sky-400 font-mono text-sm">(2301257T)</span>
+                </h1>
+                <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                  ESE Cheat Sheet • Units 3–6
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 hidden sm:block">
+                Hypothesis Testing • Markov Chains • Correlation &amp; Regression • Numerical Methods &amp; Calculus
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Toggles -->
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <!-- Live Search Input -->
+          <div class="relative flex-1 sm:flex-initial sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M16.65 10.5a6.15 6.15 0 11-12.3 0 6.15 6.15 0 0112.3 0z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search formula, test, rule..."
+              class="w-full pl-9 pr-8 py-1.5 text-sm rounded-xl bg-[#111827] border border-[#1f2d44] text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 transition"
+            />
+            <button id="clearSearchBtn" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-xs font-bold">
+              ✕
+            </button>
+          </div>
+
+          <!-- Formulas Only Toggle -->
+          <button
+            id="formulasOnlyBtn"
+            type="button"
+            class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#162032] border border-[#1f2d44] text-slate-300 hover:border-amber-400/50 hover:text-amber-300 transition flex items-center gap-1.5"
+          >
+            <span id="formulasOnlyDot" class="w-2 h-2 rounded-full bg-slate-500 transition"></span>
+            Formulas Only
+          </button>
+
+          <!-- Print / Save PDF Button -->
+          <button
+            onclick="window.print()"
+            type="button"
+            class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#162032] border border-[#1f2d44] text-slate-300 hover:border-sky-400/50 hover:text-sky-300 transition flex items-center gap-1.5"
+            title="Print or Save as PDF"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Unit Filter Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto pt-3 pb-1 no-scrollbar no-print" aria-label="Unit Filters">
+        <button data-unit="all" class="unit-tab active-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-900 shadow transition">
+          All Units (3–6)
+        </button>
+        <button data-unit="unit3" class="unit-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#111827] text-sky-300 border border-[#1f2d44] hover:border-sky-400/50 transition">
+          Unit 3: Hypothesis Testing
+        </button>
+        <button data-unit="unit4" class="unit-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#111827] text-emerald-300 border border-[#1f2d44] hover:border-emerald-400/50 transition">
+          Unit 4: Markov Chains
+        </button>
+        <button data-unit="unit5" class="unit-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#111827] text-violet-300 border border-[#1f2d44] hover:border-violet-400/50 transition">
+          Unit 5: Correlation &amp; Regression
+        </button>
+        <button data-unit="unit6" class="unit-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#111827] text-amber-300 border border-[#1f2d44] hover:border-amber-400/50 transition">
+          Unit 6: Numerical Methods &amp; Calculus
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Empty Search Alert -->
+  <div id="noResultsBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+    <div class="rounded-2xl bg-[#111827] border border-rose-500/30 p-6 text-center">
+      <p class="text-slate-200 font-semibold">No matching formulas or concepts found.</p>
+      <p class="text-xs text-slate-400 mt-1">Try searching for keywords like <span class="text-sky-400">Z-test</span>, <span class="text-emerald-400">steady state</span>, <span class="text-violet-400">Spearman</span>, or <span class="text-amber-400">Simpson</span>.</p>
+    </div>
+  </div>
+
+  <!-- Main Study Guide Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 3: HYPOTHESIS TESTING (Accent: Sky Blue #38bdf8)                 -->
+    <!-- ===================================================================== -->
+    <section id="unit3" class="unit-section space-y-6" data-unit="unit3">
+      <!-- Unit Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-sky-500/30">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 font-mono font-bold text-sm">UNIT 03</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-100">Hypothesis Testing</h2>
+            <p class="text-xs text-slate-400 narrative-text">Statistical inference, critical regions, Type I/II errors, p-value, large sample Z-tests, small sample t-tests &amp; F-test</p>
+          </div>
+        </div>
+        <span class="text-xs font-mono text-sky-400/80">Accent: Cyan / Sky • 07 Hrs</span>
+      </div>
+
+      <!-- Grid: Interactive Normal Curve + Core Definitions & Error Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Card 3.1: Interactive SVG Normal Distribution Curve -->
+        <div class="study-card glow-u3 rounded-2xl p-5 lg:col-span-7 flex flex-col justify-between searchable-card" data-keywords="normal curve critical region acceptance rejection two tailed right left alpha 1.96 1.645 2.576 2.33">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-sky-300 flex items-center gap-2">
+                  <span>Interactive Acceptance &amp; Rejection Regions</span>
+                </h3>
+                <p class="text-xs text-slate-400 narrative-text">Toggle tail type &amp; significance level ($\alpha$) to visualize critical $Z$ boundaries.</p>
+              </div>
+              
+              <!-- Interactive Controls -->
+              <div class="flex flex-wrap items-center gap-1.5 no-print">
+                <div class="inline-flex rounded-xl bg-[#090d16] p-1 border border-[#1f2d44]">
+                  <button type="button" data-tail="two" class="z-tail-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition">Two-Tailed</button>
+                  <button type="button" data-tail="right" class="z-tail-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Right ($>$)</button>
+                  <button type="button" data-tail="left" class="z-tail-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Left ($<$)</button>
+                </div>
+                <div class="inline-flex rounded-xl bg-[#090d16] p-1 border border-[#1f2d44]">
+                  <button type="button" data-alpha="0.05" class="z-alpha-btn px-2 py-1 rounded-lg text-xs font-mono font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition">$\alpha=0.05$</button>
+                  <button type="button" data-alpha="0.01" class="z-alpha-btn px-2 py-1 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition">$\alpha=0.01$</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic SVG Bell Curve -->
+            <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-3">
+              <svg id="normalCurveSvg" viewBox="0 0 600 245" class="w-full h-auto select-none" role="img" aria-label="Standard Normal Distribution Curve">
+                <defs>
+                  <linearGradient id="acceptGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.04" />
+                  </linearGradient>
+                  <linearGradient id="rejectGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.18" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Subtle Grid Lines -->
+                <line x1="40" y1="195" x2="560" y2="195" stroke="#334155" stroke-width="1.5" />
+                <line x1="300" y1="25" x2="300" y2="195" stroke="#334155" stroke-dasharray="4 4" stroke-width="1" />
+
+                <!-- Shaded Regions (populated by JS) -->
+                <path id="acceptAreaPath" fill="url(#acceptGrad)" />
+                <path id="leftRejectPath" fill="url(#rejectGrad)" />
+                <path id="rightRejectPath" fill="url(#rejectGrad)" />
+
+                <!-- Bell Curve Outline -->
+                <path id="bellOutlinePath" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+
+                <!-- Critical Threshold Vertical Lines -->
+                <line id="leftCritLine" x1="168" y1="45" x2="168" y2="195" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 3" />
+                <line id="rightCritLine" x1="432" y1="45" x2="432" y2="195" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 3" />
+
+                <!-- Labels -->
+                <text x="300" y="125" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="700">Acceptance Region</text>
+                <text id="acceptProbLabel" x="300" y="143" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="JetBrains Mono, monospace">1 - α = 0.95 (95%)</text>
+
+                <text id="leftRejectLabel" x="105" y="162" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="600">Reject H₀ (α/2)</text>
+                <text id="rightRejectLabel" x="495" y="162" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="600">Reject H₀ (α/2)</text>
+
+                <!-- Axis Ticks -->
+                <text x="300" y="213" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">0</text>
+                <text id="leftCritText" x="168" y="215" text-anchor="middle" fill="#fb7185" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">-1.96</text>
+                <text id="rightCritText" x="432" y="215" text-anchor="middle" fill="#fb7185" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">+1.96</text>
+                <text x="552" y="213" text-anchor="end" fill="#64748b" font-size="11" font-style="italic">Z</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Dynamic Decision Rule Banner -->
+          <div id="zRuleSummary" class="mt-3 rounded-xl bg-sky-950/40 border border-sky-500/30 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-sky-200">Two-Tailed Test ($H_1: \mu \neq \mu_0$) at $\alpha = 0.05$:</span>
+            <span class="font-mono text-rose-300">Reject $H_0$ if $Z &lt; -1.96$ or $Z &gt; +1.96$</span>
+          </div>
+        </div>
+
+        <!-- Card 3.2: Core Concepts, Error Matrix & p-value -->
+        <div class="study-card rounded-2xl p-5 lg:col-span-5 space-y-4 searchable-card" data-keywords="parameter statistic null alternative type 1 type 2 error alpha beta power p-value">
+          <h3 class="text-base font-bold text-sky-300">Core Concepts, Error Matrix &amp; p-value</h3>
+
+          <!-- Parameter vs Statistic Mini Grid -->
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-3">
+              <div class="font-bold text-sky-300 mb-1">Parameter (Population)</div>
+              <p class="text-slate-400 narrative-text mb-1.5">Describes entire population; usually unknown.</p>
+              <div class="font-mono text-slate-200">$\mu, \;\sigma^2, \;P$</div>
+            </div>
+            <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-3">
+              <div class="font-bold text-emerald-300 mb-1">Statistic (Sample)</div>
+              <p class="text-slate-400 narrative-text mb-1.5">Computed from sample data; known.</p>
+              <div class="font-mono text-slate-200">$\bar{x}, \;s^2, \;p$</div>
+            </div>
+          </div>
+
+          <!-- 2x2 Type I & Type II Error Truth Table -->
+          <div>
+            <div class="text-xs font-semibold text-slate-300 mb-1.5">Decision Error Matrix (Type I vs. Type II)</div>
+            <div class="overflow-x-auto rounded-xl border border-[#1f2d44]">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-[#090d16] text-slate-300 border-b border-[#1f2d44]">
+                  <tr>
+                    <th class="p-2.5">Decision</th>
+                    <th class="p-2.5 text-emerald-300">$H_0$ is True</th>
+                    <th class="p-2.5 text-rose-300">$H_0$ is False</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#1f2d44]">
+                  <tr>
+                    <td class="p-2.5 font-semibold text-slate-200">Reject $H_0$</td>
+                    <td class="p-2.5 bg-rose-500/10 text-rose-200">
+                      <span class="font-bold block">Type I Error ($\alpha$)</span>
+                      <span class="text-[11px] text-rose-300/80 narrative-text">False Positive / False Alarm</span>
+                    </td>
+                    <td class="p-2.5 bg-emerald-500/10 text-emerald-200">
+                      <span class="font-bold block">Correct (Power $= 1-\beta$)</span>
+                      <span class="text-[11px] text-emerald-300/80 narrative-text">Detects real effect</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-semibold text-slate-200">Fail to Reject $H_0$</td>
+                    <td class="p-2.5 bg-sky-500/10 text-sky-200">
+                      <span class="font-bold block">Correct Decision ($1-\alpha$)</span>
+                      <span class="text-[11px] text-sky-300/80 narrative-text">Confidence level</span>
+                    </td>
+                    <td class="p-2.5 bg-amber-500/10 text-amber-200">
+                      <span class="font-bold block">Type II Error ($\beta$)</span>
+                      <span class="text-[11px] text-amber-300/80 narrative-text">False Negative / Missed</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- p-value Decision Rule -->
+          <div class="formula-box text-xs space-y-1.5">
+            <div class="font-bold text-sky-300">p-value Decision Rule &amp; Z-Test Formulas:</div>
+            <div class="flex flex-wrap gap-3 text-slate-200">
+              <span>• $p \le \alpha \implies \mathbf{Reject\; H_0}$</span>
+              <span>• $p &gt; \alpha \implies \mathbf{Fail\; to\; reject\; H_0}$</span>
+            </div>
+            <div class="text-slate-300 pt-1 border-t border-[#1f2d44]">
+              Right: $p = P(Z &gt; z)$ &nbsp;|&nbsp; Left: $p = P(Z &lt; z)$ &nbsp;|&nbsp; Two-tailed: $p = 2P(Z &gt; |z|)$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3.3: Standard Z Critical Values Table -->
+      <div class="study-card rounded-2xl p-5 searchable-card" data-keywords="z critical values table 0.10 0.05 0.01 1.645 1.96 2.576 1.28 2.33">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-sky-300">Standard Z Critical Values Quick Reference</h3>
+          <span class="text-xs text-slate-400 narrative-text">$H_0$ always contains equality ($=, \le, \ge$); $H_1$ sets tail direction ($\neq, &gt;, &lt;$)</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#1f2d44]">
+          <table class="w-full text-xs sm:text-sm text-center">
+            <thead class="bg-[#090d16] text-slate-300 border-b border-[#1f2d44]">
+              <tr>
+                <th class="p-3 text-left">Significance Level ($\alpha$)</th>
+                <th class="p-3 text-sky-300">Two-Tailed ($H_1: \mu \neq \mu_0$)</th>
+                <th class="p-3 text-emerald-300">Right-Tailed ($H_1: \mu &gt; \mu_0$)</th>
+                <th class="p-3 text-amber-300">Left-Tailed ($H_1: \mu &lt; \mu_0$)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#1f2d44] font-mono">
+              <tr class="hover:bg-slate-800/40">
+                <td class="p-3 text-left font-sans font-semibold text-slate-200">10% ($\alpha = 0.10$)</td>
+                <td class="p-3 text-sky-200">$\pm 1.645$</td>
+                <td class="p-3 text-emerald-200">$+1.28$</td>
+                <td class="p-3 text-amber-200">$-1.28$</td>
+              </tr>
+              <tr class="bg-sky-500/5 hover:bg-sky-500/10">
+                <td class="p-3 text-left font-sans font-semibold text-sky-300">5% ($\alpha = 0.05$) <span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 ml-1">Most Common</span></td>
+                <td class="p-3 font-bold text-sky-300">$\pm 1.96$</td>
+                <td class="p-3 font-bold text-emerald-300">$+1.645$</td>
+                <td class="p-3 font-bold text-amber-300">$-1.645$</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40">
+                <td class="p-3 text-left font-sans font-semibold text-slate-200">1% ($\alpha = 0.01$)</td>
+                <td class="p-3 text-sky-200">$\pm 2.576$</td>
+                <td class="p-3 text-emerald-200">$+2.33$</td>
+                <td class="p-3 text-amber-200">$-2.33$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Card 3.4: Complete Hypothesis Test Formulas Table -->
+      <div class="study-card rounded-2xl p-5 searchable-card" data-keywords="z-test t-test f-test single mean difference means proportion proportions pooled variance degrees of freedom multinomial">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-sky-300">Complete Hypothesis Test Formulas (Large &amp; Small Samples)</h3>
+          <span class="text-xs font-mono text-slate-400">Large: $n \ge 30$ (Z) &nbsp;|&nbsp; Small: $n &lt; 30$ (t, F)</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-[#1f2d44]">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-[#090d16] text-slate-300 border-b border-[#1f2d44]">
+              <tr>
+                <th class="p-3">Test Type</th>
+                <th class="p-3">When to Use</th>
+                <th class="p-3">Test Statistic Formula</th>
+                <th class="p-3 text-center">Degrees of Freedom ($df$)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#1f2d44]">
+              <tr class="hover:bg-slate-800/30">
+                <td class="p-3 font-semibold text-sky-300">Z-test: Single Mean</td>
+                <td class="p-3 text-slate-300">$n \ge 30$ or $\sigma$ known</td>
+                <td class="p-3">$$Z = \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}}$$</td>
+                <td class="p-3 text-center font-mono text-slate-400">—</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30">
+                <td class="p-3 font-semibold text-sky-300">Z-test: Diff. of Means</td>
+                <td class="p-3 text-slate-300">$n_1, n_2 \ge 30$, independent</td>
+                <td class="p-3">$$Z = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}$$</td>
+                <td class="p-3 text-center font-mono text-slate-400">—</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30">
+                <td class="p-3 font-semibold text-sky-300">Z-test: Single Proportion</td>
+                <td class="p-3 text-slate-300">Large $n$, $q_0 = 1 - p_0$</td>
+                <td class="p-3">$$Z = \frac{\hat{p} - p_0}{\sqrt{\frac{p_0 q_0}{n}}}$$</td>
+                <td class="p-3 text-center font-mono text-slate-400">—</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30">
+                <td class="p-3 font-semibold text-sky-300">Z-test: Diff. of Proportions</td>
+                <td class="p-3 text-slate-300">Pooled $p = \frac{x_1 + x_2}{n_1 + n_2}$, $q = 1 - p$</td>
+                <td class="p-3">$$Z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{pq\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$$</td>
+                <td class="p-3 text-center font-mono text-slate-400">—</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30">
+                <td class="p-3 font-semibold text-cyan-300">t-test: Single Mean</td>
+                <td class="p-3 text-slate-300">$n &lt; 30$, $\sigma$ unknown ($s$ given)</td>
+                <td class="p-3">$$t = \frac{\bar{X} - \mu_0}{s / \sqrt{n}}$$</td>
+                <td class="p-3 text-center font-mono text-cyan-200">$n - 1$</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30">
+                <td class="p-3 font-semibold text-cyan-300">t-test: Diff. of Means</td>
+                <td class="p-3 text-slate-300">$n_1, n_2 &lt; 30$, independent, equal variances</td>
+                <td class="p-3">
+                  $$t = \frac{\bar{X}_1 - \bar{X}_2}{s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}$$
+                  <div class="text-xs text-slate-400 mt-1">Pooled variance: $s_p^2 = \frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1 + n_2 - 2}$</div>
+                </td>
+                <td class="p-3 text-center font-mono text-cyan-200">$n_1 + n_2 - 2$</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30">
+                <td class="p-3 font-semibold text-indigo-300">F-test: Variance Ratio</td>
+                <td class="p-3 text-slate-300">Compare $\sigma_1^2 = \sigma_2^2$ (put $s_1^2 &gt; s_2^2$)</td>
+                <td class="p-3">$$F = \frac{s_1^2}{s_2^2} \quad (F \ge 1)$$</td>
+                <td class="p-3 text-center font-mono text-indigo-200">$(n_1 - 1, n_2 - 1)$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Syllabus Self-Study Note -->
+        <div class="mt-3 rounded-xl bg-[#090d16] border border-sky-500/20 px-4 py-2.5 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span><strong class="text-sky-300">Syllabus Self-Study (Multinomial Distribution):</strong> Generalizes binomial to $k$ mutually exclusive outcomes per trial with $\sum p_i = 1$:</span>
+          <span class="font-mono text-sky-200">$P(X_1=x_1,\dots,X_k=x_k) = \frac{n!}{x_1!\cdots x_k!} p_1^{x_1}\cdots p_k^{x_k}$</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 4: STOCHASTIC PROCESSES & MARKOV CHAINS (Accent: Emerald #34d399)-->
+    <!-- ===================================================================== -->
+    <section id="unit4" class="unit-section space-y-6" data-unit="unit4">
+      <!-- Unit Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-emerald-500/30">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-mono font-bold text-sm">UNIT 04</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-100">Stochastic Processes &amp; Markov Chains</h2>
+            <p class="text-xs text-slate-400 narrative-text">Markov property, Transition Probability Matrices (TPM), regularity, n-step transitions &amp; steady-state equilibrium</p>
+          </div>
+        </div>
+        <span class="text-xs font-mono text-emerald-400/80">Accent: Emerald • 05 Hrs</span>
+      </div>
+
+      <!-- Grid: SVG State Diagram + Interactive 2x2 Markov Steady-State Calculator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Card 4.1: SVG State Transition Diagram & Matrix Mapping -->
+        <div class="study-card glow-u4 rounded-2xl p-5 lg:col-span-6 flex flex-col justify-between searchable-card" data-keywords="state transition diagram weather sunny rainy markov chain matrix p">
+          <div>
+            <h3 class="text-base font-bold text-emerald-300 mb-1">Markov State Transition Diagram &amp; TPM Mapping</h3>
+            <p class="text-xs text-slate-400 narrative-text mb-3">Rows represent the <strong>current state ($i$)</strong>; columns represent the <strong>next state ($j$)</strong>. Every row sums to $1$.</p>
+
+            <!-- Custom SVG Directed Graph -->
+            <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-3">
+              <svg viewBox="0 0 540 215" class="w-full h-auto select-none" role="img" aria-label="Markov Chain Two-State Transition Diagram">
+                <defs>
+                  <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+                  </marker>
+                  <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                  </marker>
+                </defs>
+
+                <!-- Self Loop Sunny (S -> S = 0.8) -->
+                <path d="M 122 82 C 70 25, 195 25, 152 80" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+                <rect x="108" y="18" width="44" height="20" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+                <text x="130" y="32" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">0.8</text>
+
+                <!-- Self Loop Rainy (R -> R = 0.6) -->
+                <path d="M 388 80 C 345 25, 470 25, 418 82" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+                <rect x="388" y="18" width="44" height="20" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+                <text x="410" y="32" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">0.6</text>
+
+                <!-- Top Arc S -> R (0.2) -->
+                <path d="M 178 96 Q 270 52 362 96" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)" />
+                <rect x="248" y="54" width="44" height="20" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+                <text x="270" y="68" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">0.2</text>
+
+                <!-- Bottom Arc R -> S (0.4) -->
+                <path d="M 362 142 Q 270 186 178 142" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowCyan)" />
+                <rect x="248" y="162" width="44" height="20" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+                <text x="270" y="176" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">0.4</text>
+
+                <!-- State S Circle -->
+                <circle cx="140" cy="118" r="42" fill="#111827" stroke="#fbbf24" stroke-width="2.5" />
+                <text x="140" y="114" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="800">State S</text>
+                <text x="140" y="131" text-anchor="middle" fill="#94a3b8" font-size="11">(Sunny)</text>
+
+                <!-- State R Circle -->
+                <circle cx="400" cy="118" r="42" fill="#111827" stroke="#38bdf8" stroke-width="2.5" />
+                <text x="400" y="114" text-anchor="middle" fill="#bae6fd" font-size="14" font-weight="800">State R</text>
+                <text x="400" y="131" text-anchor="middle" fill="#94a3b8" font-size="11">(Rainy)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Resulting Matrix Representation -->
+          <div class="mt-3 formula-box flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <span class="text-emerald-300 font-semibold block">Transition Matrix $P$:</span>
+              <span class="text-slate-400">Row 1: $0.8 + 0.2 = 1$ &nbsp;|&nbsp; Row 2: $0.4 + 0.6 = 1$</span>
+            </div>
+            <div class="text-sm">
+              $$P = \begin{bmatrix} 0.8 & 0.2 \\ 0.4 & 0.6 \end{bmatrix} \implies \pi = \left[\frac{2}{3},\; \frac{1}{3}\right]$$
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4.2: Interactive 2x2 Markov Steady-State & Regularity Calculator -->
+        <div class="study-card glow-u4 rounded-2xl p-5 lg:col-span-6 flex flex-col justify-between searchable-card" data-keywords="calculator steady state regular matrix solver p2 fixed probability vector">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-emerald-300">Interactive $2 \times 2$ Markov Analyzer</h3>
+              <button id="resetMarkovBtn" type="button" class="no-print text-[11px] font-mono px-2.5 py-1 rounded-lg bg-[#090d16] border border-[#1f2d44] text-slate-400 hover:text-emerald-300 transition">
+                Reset Default
+              </button>
+            </div>
+            <p class="text-xs text-slate-400 narrative-text mb-3">Enter transition probabilities $p_{ij}$ to check stochasticity, regularity ($P, P^2 &gt; 0$), and solve $\pi P = \pi$.</p>
+
+            <!-- 2x2 Matrix Input Grid -->
+            <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-4">
+              <div class="grid grid-cols-3 gap-2.5 items-center text-center text-xs">
+                <div></div>
+                <div class="font-semibold text-emerald-300">Next: State 1</div>
+                <div class="font-semibold text-emerald-300">Next: State 2</div>
+
+                <div class="font-semibold text-slate-300 text-right pr-2">Curr: State 1</div>
+                <input id="m_p11" type="number" step="0.05" min="0" max="1" value="0.8" class="markov-input w-full px-3 py-2 rounded-lg bg-[#111827] border border-[#1f2d44] text-center font-mono text-sm text-slate-100 focus:outline-none focus:border-emerald-400" />
+                <input id="m_p12" type="number" step="0.05" min="0" max="1" value="0.2" class="markov-input w-full px-3 py-2 rounded-lg bg-[#111827] border border-[#1f2d44] text-center font-mono text-sm text-slate-100 focus:outline-none focus:border-emerald-400" />
+
+                <div class="font-semibold text-slate-300 text-right pr-2">Curr: State 2</div>
+                <input id="m_p21" type="number" step="0.05" min="0" max="1" value="0.4" class="markov-input w-full px-3 py-2 rounded-lg bg-[#111827] border border-[#1f2d44] text-center font-mono text-sm text-slate-100 focus:outline-none focus:border-emerald-400" />
+                <input id="m_p22" type="number" step="0.05" min="0" max="1" value="0.6" class="markov-input w-full px-3 py-2 rounded-lg bg-[#111827] border border-[#1f2d44] text-center font-mono text-sm text-slate-100 focus:outline-none focus:border-emerald-400" />
+              </div>
+
+              <!-- Live Computed Results -->
+              <div id="markovOutput" class="mt-4 pt-3 border-t border-[#1f2d44] space-y-2 text-xs font-mono">
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-400">Row-Stochastic Check:</span>
+                  <span id="markovValidStatus" class="text-emerald-300 font-semibold">Valid (Row 1 = 1.00, Row 2 = 1.00)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-400">Regularity Check:</span>
+                  <span id="markovRegStatus" class="text-emerald-300 font-semibold">Regular (P¹ &gt; 0)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-400">2-Step Matrix P²:</span>
+                  <span id="markovP2Output" class="text-slate-200">[[0.72, 0.28], [0.56, 0.44]]</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex justify-between items-center">
+                  <span class="text-emerald-200 font-sans font-semibold">Steady-State Vector π:</span>
+                  <span id="markovSteadyOutput" class="text-emerald-300 font-bold text-sm">[0.6667, 0.3333]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 text-[11px] text-slate-400 narrative-text">
+            <strong>Exam Shortcut for $2 \times 2$ Steady State:</strong> $\pi_1 = \frac{p_{21}}{p_{12} + p_{21}}, \quad \pi_2 = \frac{p_{12}}{p_{12} + p_{21}}$
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4.3: Unit 4 Definitions, Regularity Trap & All Formulas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="study-card rounded-2xl p-5 space-y-3 searchable-card" data-keywords="stochastic process probability vector markov property first order higher order regular matrix absorbing irreducible">
+          <h3 class="text-base font-bold text-emerald-300">Definitions, Matrix Conditions &amp; Exam Traps</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+            <li>
+              <strong class="text-slate-100">Stochastic Process:</strong> Collection of random variables indexed by time $\{X(t) : t \in T\}$, classified by <em>time</em> (discrete $t=0,1,2,\dots$ vs. continuous $t \ge 0$) and <em>state</em> (discrete countable vs. continuous interval).
+            </li>
+            <li>
+              <strong class="text-slate-100">Probability Vector ($\pi$):</strong> Row vector $\pi = [\pi_1, \dots, \pi_n]$ where $\pi_i \ge 0$ and $\sum_{i=1}^n \pi_i = 1$.
+            </li>
+            <li>
+              <strong class="text-slate-100">Row-Stochastic Matrix ($P$):</strong> All entries $0 \le p_{ij} \le 1$ and every row sums to $1$: $\sum_j p_{ij} = 1$.
+            </li>
+            <li>
+              <strong class="text-slate-100">Regular Matrix:</strong> A stochastic matrix $P$ is <strong>regular</strong> if there exists an integer $n \ge 1$ such that <strong>every entry of $P^n$ is strictly positive ($P^n &gt; 0$)</strong>.
+              <div class="mt-1 p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200">
+                <strong>Exam Trap:</strong> $P$ may contain $0$s and still be regular (e.g., if $P^2 &gt; 0$ or $P^3 &gt; 0$). However, if $P$ has an absorbing state ($p_{ii} = 1$) or $P = I$, zeros never disappear $\implies$ <strong>NOT regular</strong>.
+              </div>
+            </li>
+            <li>
+              <strong class="text-slate-100">Irreducible Chain (Self-Study):</strong> Every state is reachable from every other state in a finite number of steps.
+            </li>
+          </ul>
+        </div>
+
+        <div class="study-card rounded-2xl p-5 space-y-3 searchable-card" data-keywords="markov property formula n-step transition probability vector steady state equilibrium">
+          <h3 class="text-base font-bold text-emerald-300">Core Markov Chain Equations</h3>
+          
+          <div class="formula-box text-xs">
+            <div class="font-semibold text-emerald-300 mb-1">1. First-Order Markov Property (Memoryless)</div>
+            $$P(X_{n+1} = j \mid X_n = i, X_{n-1}, \dots, X_0) = P(X_{n+1} = j \mid X_n = i)$$
+            <p class="text-slate-400 narrative-text mt-1">In a $k$-th order Markov process, the next state depends on the $k$ most recent states.</p>
+          </div>
+
+          <div class="formula-box text-xs">
+            <div class="font-semibold text-emerald-300 mb-1">2. $n$-Step Transition Matrix &amp; State Distribution</div>
+            $$P^{(n)} = P^n = \underbrace{P \times P \times \cdots \times P}_{n\text{ times}}, \qquad P_{ij}^{(2)} = \sum_k P_{ik} P_{kj}$$
+            $$X_n = X_0 P^n$$
+          </div>
+
+          <div class="formula-box text-xs">
+            <div class="font-semibold text-emerald-300 mb-1">3. Steady-State (Fixed Probability) Vector $\pi$</div>
+            $$\pi P = \pi \quad \text{subject to} \quad \sum_{i=1}^n \pi_i = 1, \quad \pi_i \ge 0$$
+            <p class="text-slate-400 narrative-text mt-1">Replace any one redundant equation from $\pi P = \pi$ with $\pi_1 + \dots + \pi_n = 1$ to solve uniquely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 5: CORRELATION AND REGRESSION ANALYSIS (Accent: Violet #a78bfa)  -->
+    <!-- ===================================================================== -->
+    <section id="unit5" class="unit-section space-y-6" data-unit="unit5">
+      <!-- Unit Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-violet-500/30">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-xl bg-violet-500/15 border border-violet-400/40 text-violet-300 font-mono font-bold text-sm">UNIT 05</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-100">Correlation &amp; Regression Analysis</h2>
+            <p class="text-xs text-slate-400 narrative-text">Karl Pearson $r$, Spearman rank $\rho$, partial correlation, least squares lines, residuals, multiple regression &amp; ARIMA/SARIMA</p>
+          </div>
+        </div>
+        <span class="text-xs font-mono text-violet-400/80">Accent: Violet • 06 Hrs</span>
+      </div>
+
+      <!-- Card 5.1: Visual Scatter & Residual Plots Gallery -->
+      <div class="study-card glow-u5 rounded-2xl p-5 searchable-card" data-keywords="scatter plot positive negative zero correlation least squares regression line residuals curved funnel">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-bold text-violet-300">Visual Guide: Correlation Patterns, Least Squares Fit &amp; Residual Diagnostics</h3>
+          <span class="text-xs font-mono text-violet-200">Range: $-1 \le r \le +1$</span>
+        </div>
+
+        <!-- 4 SVG Scatter & Regression Plots -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- Plot 1: Positive Correlation -->
+          <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-3">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="font-bold text-emerald-300">Positive ($r &gt; 0$)</span>
+              <span class="font-mono text-slate-400">$X\uparrow \Rightarrow Y\uparrow$</span>
+            </div>
+            <svg viewBox="0 0 180 120" class="w-full h-auto">
+              <line x1="20" y1="100" x2="165" y2="100" stroke="#334155" stroke-width="1.5" />
+              <line x1="20" y1="15" x2="20" y2="100" stroke="#334155" stroke-width="1.5" />
+              <line x1="28" y1="92" x2="155" y2="24" stroke="#34d399" stroke-width="2" />
+              <circle cx="35" cy="86" r="3.5" fill="#a78bfa" />
+              <circle cx="55" cy="79" r="3.5" fill="#a78bfa" />
+              <circle cx="72" cy="64" r="3.5" fill="#a78bfa" />
+              <circle cx="95" cy="58" r="3.5" fill="#a78bfa" />
+              <circle cx="115" cy="42" r="3.5" fill="#a78bfa" />
+              <circle cx="135" cy="36" r="3.5" fill="#a78bfa" />
+              <circle cx="150" cy="25" r="3.5" fill="#a78bfa" />
+            </svg>
+          </div>
+
+          <!-- Plot 2: Negative Correlation -->
+          <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-3">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="font-bold text-rose-300">Negative ($r &lt; 0$)</span>
+              <span class="font-mono text-slate-400">$X\uparrow \Rightarrow Y\downarrow$</span>
+            </div>
+            <svg viewBox="0 0 180 120" class="w-full h-auto">
+              <line x1="20" y1="100" x2="165" y2="100" stroke="#334155" stroke-width="1.5" />
+              <line x1="20" y1="15" x2="20" y2="100" stroke="#334155" stroke-width="1.5" />
+              <line x1="28" y1="24" x2="155" y2="92" stroke="#fb7185" stroke-width="2" />
+              <circle cx="35" cy="26" r="3.5" fill="#a78bfa" />
+              <circle cx="54" cy="40" r="3.5" fill="#a78bfa" />
+              <circle cx="75" cy="48" r="3.5" fill="#a78bfa" />
+              <circle cx="94" cy="62" r="3.5" fill="#a78bfa" />
+              <circle cx="116" cy="70" r="3.5" fill="#a78bfa" />
+              <circle cx="136" cy="84" r="3.5" fill="#a78bfa" />
+              <circle cx="152" cy="89" r="3.5" fill="#a78bfa" />
+            </svg>
+          </div>
+
+          <!-- Plot 3: Zero Correlation -->
+          <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-3">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="font-bold text-slate-300">Zero ($r \approx 0$)</span>
+              <span class="font-mono text-slate-400">No Linear Trend</span>
+            </div>
+            <svg viewBox="0 0 180 120" class="w-full h-auto">
+              <line x1="20" y1="100" x2="165" y2="100" stroke="#334155" stroke-width="1.5" />
+              <line x1="20" y1="15" x2="20" y2="100" stroke="#334155" stroke-width="1.5" />
+              <circle cx="38" cy="34" r="3.5" fill="#94a3b8" />
+              <circle cx="48" cy="82" r="3.5" fill="#94a3b8" />
+              <circle cx="70" cy="52" r="3.5" fill="#94a3b8" />
+              <circle cx="88" cy="28" r="3.5" fill="#94a3b8" />
+              <circle cx="96" cy="86" r="3.5" fill="#94a3b8" />
+              <circle cx="122" cy="45" r="3.5" fill="#94a3b8" />
+              <circle cx="144" cy="74" r="3.5" fill="#94a3b8" />
+              <circle cx="148" cy="30" r="3.5" fill="#94a3b8" />
+            </svg>
+          </div>
+
+          <!-- Plot 4: Least Squares Line & Residuals -->
+          <div class="rounded-xl bg-[#090d16] border border-violet-500/30 p-3">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="font-bold text-violet-300">OLS Fit &amp; Residuals</span>
+              <span class="font-mono text-slate-400">$e_i = y_i - \hat{y}_i$</span>
+            </div>
+            <svg viewBox="0 0 180 120" class="w-full h-auto">
+              <line x1="20" y1="100" x2="165" y2="100" stroke="#334155" stroke-width="1.5" />
+              <line x1="20" y1="15" x2="20" y2="100" stroke="#334155" stroke-width="1.5" />
+              <!-- Fitted Line -->
+              <line x1="28" y1="90" x2="155" y2="25" stroke="#a78bfa" stroke-width="2" />
+              <!-- Vertical Residual Lines -->
+              <line x1="45" y1="64" x2="45" y2="81" stroke="#fb7185" stroke-dasharray="2 2" stroke-width="1.5" />
+              <line x1="72" y1="84" x2="72" y2="67" stroke="#fb7185" stroke-dasharray="2 2" stroke-width="1.5" />
+              <line x1="118" y1="30" x2="118" y2="44" stroke="#fb7185" stroke-dasharray="2 2" stroke-width="1.5" />
+              <line x1="142" y1="50" x2="142" y2="32" stroke="#fb7185" stroke-dasharray="2 2" stroke-width="1.5" />
+              <!-- Data Points -->
+              <circle cx="45" cy="64" r="3.5" fill="#38bdf8" />
+              <circle cx="72" cy="84" r="3.5" fill="#38bdf8" />
+              <circle cx="118" cy="30" r="3.5" fill="#38bdf8" />
+              <circle cx="142" cy="50" r="3.5" fill="#38bdf8" />
+              <!-- Centroid Mean Point -->
+              <circle cx="92" cy="57" r="4.5" fill="#fbbf24" stroke="#090d16" stroke-width="1" />
+              <text x="98" y="68" fill="#fde68a" font-size="9" font-weight="700">(X̄, Ȳ)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Residual Plot Diagnostic Bar -->
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="rounded-xl bg-[#090d16] border border-emerald-500/30 p-2.5">
+            <span class="font-bold text-emerald-300">Random Scatter around $e=0$:</span>
+            <span class="text-slate-300"> Linear regression model is appropriate.</span>
+          </div>
+          <div class="rounded-xl bg-[#090d16] border border-amber-500/30 p-2.5">
+            <span class="font-bold text-amber-300">Curved (U-Shape) Pattern:</span>
+            <span class="text-slate-300"> Indicates non-linearity in the relationship.</span>
+          </div>
+          <div class="rounded-xl bg-[#090d16] border border-rose-500/30 p-2.5">
+            <span class="font-bold text-rose-300">Funnel / Fan Shape:</span>
+            <span class="text-slate-300"> Unequal error variance (heteroscedasticity).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid: Correlation Formulas + Regression & Time Series -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Card 5.2: Correlation Coefficient Formulas -->
+        <div class="study-card rounded-2xl p-5 space-y-4 searchable-card" data-keywords="karl pearson spearman rank tie correction partial correlation rxy">
+          <h3 class="text-base font-bold text-violet-300">Correlation Formulas ($-1 \le r \le +1$)</h3>
+
+          <!-- Karl Pearson -->
+          <div class="formula-box text-xs space-y-2">
+            <div class="font-bold text-violet-300">1. Karl Pearson's Correlation Coefficient ($r$) — Actual Values</div>
+            <div>
+              $$r = \frac{n\sum XY - (\sum X)(\sum Y)}{\sqrt{\left[n\sum X^2 - (\sum X)^2\right]\left[n\sum Y^2 - (\sum Y)^2\right]}}$$
+            </div>
+            <div class="pt-1 border-t border-[#1f2d44]">
+              <span class="text-slate-400">Deviation from Mean Form:</span>
+              $$r = \frac{\sum (X - \bar{X})(Y - \bar{Y})}{\sqrt{\sum (X - \bar{X})^2 \sum (Y - \bar{Y})^2}}$$
+            </div>
+          </div>
+
+          <!-- Spearman Rank -->
+          <div class="formula-box text-xs space-y-2">
+            <div class="font-bold text-violet-300">2. Spearman's Rank Correlation ($r_s$ or $\rho$) — Ranks ($d = R_X - R_Y$)</div>
+            <div>
+              <span class="text-slate-400">Without Ties:</span>
+              $$r_s = 1 - \frac{6\sum d^2}{n(n^2 - 1)}$$
+            </div>
+            <div class="pt-1 border-t border-[#1f2d44]">
+              <span class="text-slate-400">With Ties (assign average ranks; $m$ = repeated rank count):</span>
+              $$\rho = 1 - \frac{6\left[\sum d^2 + \sum \left(\frac{m^3 - m}{12}\right)\right]}{n(n^2 - 1)}$$
+            </div>
+          </div>
+
+          <!-- Partial Correlation -->
+          <div class="formula-box text-xs space-y-1">
+            <div class="font-bold text-violet-300">3. Partial Correlation (Between $X$ &amp; $Y$, Controlling $Z$)</div>
+            $$r_{XY.Z} = \frac{r_{XY} - r_{XZ}r_{YZ}}{\sqrt{(1 - r_{XZ}^2)(1 - r_{YZ}^2)}}$$
+          </div>
+        </div>
+
+        <!-- Card 5.3: Linear Regression, Multiple Regression & Time Series -->
+        <div class="study-card rounded-2xl p-5 space-y-4 searchable-card" data-keywords="simple linear regression y on x x on y slope intercept multiple regression normal equations gauss markov arima sarima">
+          <h3 class="text-base font-bold text-violet-300">Linear, Multiple Regression &amp; Time Series</h3>
+
+          <!-- Simple Linear Regression -->
+          <div class="formula-box text-xs space-y-2">
+            <div class="font-bold text-violet-300">1. Simple Linear Regression Lines</div>
+            <div>
+              <span class="text-emerald-300 font-semibold">$Y$ on $X$ (Predict $Y$):</span> $\hat{Y} = a + bX$, $\quad a = \bar{Y} - b\bar{X}$
+              $$b = b_{YX} = \frac{n\sum XY - (\sum X)(\sum Y)}{n\sum X^2 - (\sum X)^2} = \frac{\sum(X-\bar{X})(Y-\bar{Y})}{\sum(X-\bar{X})^2}$$
+            </div>
+            <div class="pt-1 border-t border-[#1f2d44]">
+              <span class="text-sky-300 font-semibold">$X$ on $Y$ (Predict $X$):</span> $\hat{X} = a' + b'Y$, $\quad a' = \bar{X} - b'\bar{Y}$
+              $$b' = b_{XY} = \frac{n\sum XY - (\sum X)(\sum Y)}{n\sum Y^2 - (\sum Y)^2}, \qquad r = \pm\sqrt{b_{YX} \cdot b_{XY}}$$
+            </div>
+            <div class="text-slate-400 narrative-text pt-1">
+              • Minimizes $\text{SSE} = \sum(y_i - \hat{y}_i)^2$, passes through $(\bar{X}, \bar{Y})$, $\sum e_i = 0$, BLUE (Gauss-Markov).
+            </div>
+          </div>
+
+          <!-- Multiple Linear Regression -->
+          <div class="formula-box text-xs space-y-1.5">
+            <div class="font-bold text-violet-300">2. Multiple Linear Regression ($\hat{Y} = b_0 + b_1 X_1 + b_2 X_2$)</div>
+            <div class="text-slate-300">Solve the 3 Normal Equations for $b_0, b_1, b_2$:</div>
+            <div class="font-mono text-[11px] sm:text-xs space-y-1 text-slate-200 pl-2 border-l-2 border-violet-500/50">
+              <div>(1) $n b_0 + b_1 \sum X_1 + b_2 \sum X_2 = \sum Y$</div>
+              <div>(2) $b_0 \sum X_1 + b_1 \sum X_1^2 + b_2 \sum X_1 X_2 = \sum X_1 Y$</div>
+              <div>(3) $b_0 \sum X_2 + b_1 \sum X_1 X_2 + b_2 \sum X_2^2 = \sum X_2 Y$</div>
+            </div>
+          </div>
+
+          <!-- Slope Inference & ARIMA/SARIMA -->
+          <div class="formula-box text-xs space-y-1.5">
+            <div class="font-bold text-violet-300">3. Slope Inference &amp; Time-Series Models (Syllabus)</div>
+            <div>• <strong>Slope Significance ($H_0: \beta_1 = 0$):</strong> $t = \frac{b_1}{SE(b_1)}$ with $df = n - 2$, $s_e = \sqrt{\frac{\sum e_i^2}{n-2}}$.</div>
+            <div>• <strong>ARIMA $(p,d,q)$:</strong> <strong>AR($p$)</strong> Autoregressive lags, <strong>I($d$)</strong> Differencing for stationarity, <strong>MA($q$)</strong> Moving-average error lags.</div>
+            <div>• <strong>SARIMA $(p,d,q)(P,D,Q)_s$:</strong> Adds seasonal AR, differencing, and MA terms with period $s$.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 6: NUMERICAL METHODS AND CALCULUS APPLICATIONS (Amber #fbbf24)   -->
+    <!-- ===================================================================== -->
+    <section id="unit6" class="unit-section space-y-6" data-unit="unit6">
+      <!-- Unit Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-amber-500/30">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono font-bold text-sm">UNIT 06</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-100">Numerical Methods &amp; Calculus Applications</h2>
+            <p class="text-xs text-slate-400 narrative-text">Newton &amp; Lagrange interpolation, Taylor series, numerical integration/differentiation, Gauss/LU linear solvers &amp; optimization</p>
+          </div>
+        </div>
+        <span class="text-xs font-mono text-amber-400/80">Accent: Amber / Gold • 07 Hrs</span>
+      </div>
+
+      <!-- Card 6.1: Visual Diagrams for Interpolation Selector, Integration & Optimization -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 searchable-card" data-keywords="interpolation selector trapezoidal simpson integration maxima minima second derivative test">
+        <!-- SVG 1: Interpolation Method Selector -->
+        <div class="study-card glow-u6 rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-amber-300 mb-1">Interpolation Method Selector</h3>
+          <p class="text-[11px] text-slate-400 narrative-text mb-2">Choose based on spacing $h$ and target position $x$.</p>
+          <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-2.5">
+            <svg viewBox="0 0 260 115" class="w-full h-auto">
+              <!-- Number Line -->
+              <line x1="20" y1="55" x2="240" y2="55" stroke="#475569" stroke-width="2" />
+              <circle cx="35" cy="55" r="4" fill="#fbbf24" />
+              <circle cx="85" cy="55" r="4" fill="#fbbf24" />
+              <circle cx="135" cy="55" r="4" fill="#fbbf24" />
+              <circle cx="185" cy="55" r="4" fill="#fbbf24" />
+              <circle cx="225" cy="55" r="4" fill="#fbbf24" />
+              <text x="35" y="72" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono">x₀</text>
+              <text x="85" y="72" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono">x₁</text>
+              <text x="135" y="72" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono">x₂</text>
+              <text x="185" y="72" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono">x₃</text>
+              <text x="225" y="72" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="JetBrains Mono">xₙ</text>
+
+              <!-- Forward Bracket -->
+              <rect x="24" y="12" width="84" height="24" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1" />
+              <text x="66" y="27" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="700">Newton Forward</text>
+
+              <!-- Backward Bracket -->
+              <rect x="150" y="12" width="88" height="24" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1" />
+              <text x="194" y="27" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="700">Newton Backward</text>
+
+              <!-- Unequal Spacing Bottom -->
+              <rect x="24" y="84" width="214" height="22" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1" />
+              <text x="131" y="98" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">Unequal h → Divided Diff. / Lagrange</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- SVG 2: Numerical Integration Strips -->
+        <div class="study-card glow-u6 rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-amber-300 mb-1">Numerical Integration Strips</h3>
+          <p class="text-[11px] text-slate-400 narrative-text mb-2">Subdivide $[a, b]$ into $n$ strips of width $h = \frac{b-a}{n}$.</p>
+          <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-2.5">
+            <svg viewBox="0 0 260 115" class="w-full h-auto">
+              <!-- Axes -->
+              <line x1="22" y1="95" x2="242" y2="95" stroke="#475569" stroke-width="1.5" />
+              <line x1="22" y1="15" x2="22" y2="95" stroke="#475569" stroke-width="1.5" />
+              <!-- Shaded Area -->
+              <path d="M 40 95 L 40 68 Q 130 15 220 45 L 220 95 Z" fill="#fbbf24" fill-opacity="0.16" />
+              <!-- Vertical Strip Dividers -->
+              <line x1="40" y1="68" x2="40" y2="95" stroke="#fbbf24" stroke-width="1.5" />
+              <line x1="100" y1="42" x2="100" y2="95" stroke="#fbbf24" stroke-dasharray="3 2" stroke-width="1.2" />
+              <line x1="160" y1="35" x2="160" y2="95" stroke="#fbbf24" stroke-dasharray="3 2" stroke-width="1.2" />
+              <line x1="220" y1="45" x2="220" y2="95" stroke="#fbbf24" stroke-width="1.5" />
+              <!-- Smooth Curve vs Linear Chord -->
+              <path d="M 40 68 Q 130 15 220 45" fill="none" stroke="#fbbf24" stroke-width="2.2" />
+              <polyline points="40,68 100,42 160,35 220,45" fill="none" stroke="#38bdf8" stroke-dasharray="3 2" stroke-width="1.5" />
+              <!-- Labels -->
+              <text x="40" y="107" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="JetBrains Mono">a=x₀</text>
+              <text x="130" y="75" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">Width h</text>
+              <text x="220" y="107" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="JetBrains Mono">b=xₙ</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- SVG 3: Single-Variable Optimization -->
+        <div class="study-card glow-u6 rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-amber-300 mb-1">Maxima &amp; Minima ($f'(c) = 0$)</h3>
+          <p class="text-[11px] text-slate-400 narrative-text mb-2">Second derivative test determines concavity at $x=c$.</p>
+          <div class="rounded-xl bg-[#090d16] border border-[#1f2d44] p-2.5">
+            <svg viewBox="0 0 260 115" class="w-full h-auto">
+              <!-- Local Max Curve -->
+              <path d="M 20 82 Q 68 12 116 82" fill="none" stroke="#fb7185" stroke-width="2.2" />
+              <line x1="42" y1="47" x2="94" y2="47" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1.2" />
+              <circle cx="68" cy="47" r="4" fill="#fb7185" />
+              <text x="68" y="24" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="700">Local Max</text>
+              <text x="68" y="102" text-anchor="middle" fill="#fda4af" font-size="10" font-family="JetBrains Mono">f''(c) &lt; 0</text>
+
+              <!-- Divider -->
+              <line x1="130" y1="12" x2="130" y2="105" stroke="#1f2d44" stroke-width="1.5" />
+
+              <!-- Local Min Curve -->
+              <path d="M 144 25 Q 192 95 240 25" fill="none" stroke="#34d399" stroke-width="2.2" />
+              <line x1="166" y1="60" x2="218" y2="60" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1.2" />
+              <circle cx="192" cy="60" r="4" fill="#34d399" />
+              <text x="192" y="24" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="700">Local Min</text>
+              <text x="192" y="102" text-anchor="middle" fill="#6ee7b7" font-size="10" font-family="JetBrains Mono">f''(c) &gt; 0</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid: Interpolation & Taylor Series + Integration, Differentiation, Linear Systems & Optimization -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Card 6.2: Finite Differences, Interpolation & Taylor Series -->
+        <div class="study-card rounded-2xl p-5 space-y-4 searchable-card" data-keywords="finite difference forward backward newton gregory divided difference lagrange taylor maclaurin sin x">
+          <h3 class="text-base font-bold text-amber-300">Finite Differences, Interpolation &amp; Taylor Series</h3>
+
+          <!-- Finite Differences -->
+          <div class="formula-box text-xs space-y-1.5">
+            <div class="font-bold text-amber-300">1. Finite Difference Operators (Step size $h = x_{i+1} - x_i$)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><strong>Forward ($\Delta$):</strong> $\Delta y_i = y_{i+1} - y_i$</div>
+              <div><strong>Backward ($\nabla$):</strong> $\nabla y_i = y_i - y_{i-1}$</div>
+            </div>
+          </div>
+
+          <!-- Newton Forward & Backward -->
+          <div class="formula-box text-xs space-y-2">
+            <div class="font-bold text-amber-300">2. Newton-Gregory Forward &amp; Backward (Equally Spaced $x$)</div>
+            <div>
+              <span class="text-emerald-300 font-semibold">Forward (near $x_0$):</span> $\quad u = \frac{x - x_0}{h}$
+              $$y(x) = y_0 + u\Delta y_0 + \frac{u(u-1)}{2!}\Delta^2 y_0 + \frac{u(u-1)(u-2)}{3!}\Delta^3 y_0 + \cdots$$
+            </div>
+            <div class="pt-1 border-t border-[#1f2d44]">
+              <span class="text-sky-300 font-semibold">Backward (near $x_n$):</span> $\quad u = \frac{x - x_n}{h}$
+              $$y(x) = y_n + u\nabla y_n + \frac{u(u+1)}{2!}\nabla^2 y_n + \frac{u(u+1)(u+2)}{3!}\nabla^3 y_n + \cdots$$
+            </div>
+          </div>
+
+          <!-- Divided Difference & Lagrange -->
+          <div class="formula-box text-xs space-y-2">
+            <div class="font-bold text-amber-300">3. Unequally Spaced $x$-Values (Divided Difference &amp; Lagrange)</div>
+            <div>
+              <span class="text-amber-200 font-semibold">Newton's Divided Difference:</span>
+              $$P(x) = f(x_0) + (x-x_0)f[x_0,x_1] + (x-x_0)(x-x_1)f[x_0,x_1,x_2] + \cdots$$
+              <span class="text-slate-400">where $f[x_0,x_1] = \frac{f(x_1)-f(x_0)}{x_1-x_0}$ and $f[x_0,x_1,x_2] = \frac{f[x_1,x_2]-f[x_0,x_1]}{x_2-x_0}$.</span>
+            </div>
+            <div class="pt-1 border-t border-[#1f2d44]">
+              <span class="text-amber-200 font-semibold">Lagrange's Interpolation:</span>
+              $$f(x) = \sum_{i=0}^{n} y_i L_i(x), \qquad L_i(x) = \prod_{\substack{j=0 \\ j \neq i}}^{n} \frac{x - x_j}{x_i - x_j}$$
+            </div>
+          </div>
+
+          <!-- Taylor & Maclaurin Series -->
+          <div class="formula-box text-xs space-y-1.5">
+            <div class="font-bold text-amber-300">4. Taylor &amp; Maclaurin Series</div>
+            $$f(x) = f(a) + (x-a)f'(a) + \frac{(x-a)^2}{2!}f''(a) + \frac{(x-a)^3}{3!}f'''(a) + \cdots$$
+            <div class="text-slate-300">
+              <strong>Maclaurin ($a=0$):</strong> $\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots$ <span class="text-slate-400">($x$ in radians)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6.3: Numerical Integration, Differentiation, Linear Systems & Optimization -->
+        <div class="study-card rounded-2xl p-5 space-y-4 searchable-card" data-keywords="numerical integration trapezoidal simpson 1/3 3/8 differentiation gauss elimination lu decomposition optimization">
+          <h3 class="text-base font-bold text-amber-300">Numerical Integration, Differentiation, Linear Solvers &amp; Optimization</h3>
+
+          <!-- Numerical Integration -->
+          <div class="formula-box text-xs space-y-2">
+            <div class="font-bold text-amber-300">1. Numerical Integration ($h = \frac{b-a}{n}$)</div>
+            <div>
+              <span class="text-amber-200 font-semibold">Trapezoidal Rule (any $n$):</span>
+              $$\int_a^b y\,dx \approx \frac{h}{2}\left[(y_0 + y_n) + 2(y_1 + y_2 + \dots + y_{n-1})\right]$$
+            </div>
+            <div class="pt-1 border-t border-[#1f2d44]">
+              <span class="text-emerald-300 font-semibold">Simpson's $\frac{1}{3}$ Rule ($n$ must be EVEN):</span>
+              $$\int_a^b y\,dx \approx \frac{h}{3}\left[(y_0 + y_n) + 4(y_1 + y_3 + y_5 + \dots) + 2(y_2 + y_4 + \dots)\right]$$
+            </div>
+            <div class="pt-1 border-t border-[#1f2d44]">
+              <span class="text-sky-300 font-semibold">Simpson's $\frac{3}{8}$ Rule ($n$ must be MULTIPLE OF 3):</span>
+              $$\int_a^b y\,dx \approx \frac{3h}{8}\left[(y_0 + y_n) + 3(y_1 + y_2 + y_4 + y_5 + \dots) + 2(y_3 + y_6 + \dots)\right]$$
+            </div>
+          </div>
+
+          <!-- Numerical Differentiation -->
+          <div class="formula-box text-xs space-y-1">
+            <div class="font-bold text-amber-300">2. Numerical Differentiation (at $x = x_0$)</div>
+            $$\left(\frac{dy}{dx}\right)_{x_0} = \frac{1}{h}\left(\Delta y_0 - \frac{1}{2}\Delta^2 y_0 + \frac{1}{3}\Delta^3 y_0 - \frac{1}{4}\Delta^4 y_0 + \cdots\right)$$
+          </div>
+
+          <!-- Linear Systems & Optimization -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="formula-box text-xs space-y-1.5">
+              <div class="font-bold text-amber-300">3. Linear Systems ($AX = B$)</div>
+              <p class="text-slate-300"><strong>Gauss Elimination:</strong> Augment $[A \mid B] \to$ row-reduce $A$ to upper triangular $\to$ back-substitute.</p>
+              <p class="text-slate-300"><strong>LU Decomposition:</strong> Factor $A = LU$ ($L$ unit lower, $U$ upper) $\to$ solve $LY = B$ (forward), then $UX = Y$ (backward).</p>
+            </div>
+
+            <div class="formula-box text-xs space-y-1.5">
+              <div class="font-bold text-amber-300">4. Single-Variable Optimization</div>
+              <p class="text-slate-300"><strong>Step 1:</strong> Solve $f'(x) = 0$ for critical points $x = c$.</p>
+              <p class="text-slate-300"><strong>Step 2:</strong> Evaluate $f''(c)$:</p>
+              <ul class="text-slate-200 space-y-0.5 pl-3 list-disc">
+                <li>$f''(c) &gt; 0 \implies$ <strong>Local Minimum</strong></li>
+                <li>$f''(c) &lt; 0 \implies$ <strong>Local Maximum</strong></li>
+                <li>$f''(c) = 0 \implies$ Higher derivative test</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#1f2d44] bg-[#090d16] py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Applied Mathematics (2301257T) • End Semester Exam Revision Guide (Units 3, 4, 5 &amp; 6)</span>
+      <span class="font-mono text-slate-400">Ready for PYQ Practice</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Render KaTeX Math Formulas safely
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      // 2. Unit Filter Tabs
+      const unitTabs = document.querySelectorAll('.unit-tab');
+      const unitSections = document.querySelectorAll('.unit-section');
+      let currentUnit = 'all';
+
+      function applyFilters() {
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        let anyVisible = false;
+
+        unitSections.forEach(section => {
+          const unitId = section.getAttribute('data-unit');
+          const matchesUnit = (currentUnit === 'all' || currentUnit === unitId);
+
+          if (!matchesUnit) {
+            section.classList.add('hidden');
+            return;
+          }
+
+          const cards = section.querySelectorAll('.searchable-card');
+          let sectionHasVisibleCard = false;
+
+          cards.forEach(card => {
+            const textContent = (card.innerText + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+            if (!query || textContent.includes(query)) {
+              card.classList.remove('hidden');
+              sectionHasVisibleCard = true;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          if (sectionHasVisibleCard) {
+            section.classList.remove('hidden');
+            anyVisible = true;
+          } else {
+            section.classList.add('hidden');
+          }
+        });
+
+        const noResultsBanner = document.getElementById('noResultsBanner');
+        if (anyVisible) {
+          noResultsBanner.classList.add('hidden');
+        } else {
+          noResultsBanner.classList.remove('hidden');
+        }
+      }
+
+      unitTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentUnit = tab.getAttribute('data-unit');
+
+          // Reset all tabs styling
+          unitTabs.forEach(t => {
+            t.classList.remove('active-tab', 'bg-slate-100', 'text-slate-900', 'shadow');
+            t.classList.add('bg-[#111827]', 'border', 'border-[#1f2d44]');
+            const u = t.getAttribute('data-unit');
+            if (u === 'all') t.classList.add('text-slate-200');
+            if (u === 'unit3') t.classList.add('text-sky-300');
+            if (u === 'unit4') t.classList.add('text-emerald-300');
+            if (u === 'unit5') t.classList.add('text-violet-300');
+            if (u === 'unit6') t.classList.add('text-amber-300');
+          });
+
+          // Highlight active tab
+          tab.classList.remove('bg-[#111827]', 'border', 'border-[#1f2d44]', 'text-slate-200', 'text-sky-300', 'text-emerald-300', 'text-violet-300', 'text-amber-300');
+          tab.classList.add('active-tab', 'bg-slate-100', 'text-slate-900', 'shadow');
+
+          applyFilters();
+        });
+      });
+
+      // 3. Live Search Bar
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', () => {
+        clearSearchBtn.classList.toggle('hidden', searchInput.value.length === 0);
+        applyFilters();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        applyFilters();
+      });
+
+      // 4. Formulas-Only Compact Mode Toggle
+      const formulasOnlyBtn = document.getElementById('formulasOnlyBtn');
+      const formulasOnlyDot = document.getElementById('formulasOnlyDot');
+
+      formulasOnlyBtn.addEventListener('click', () => {
+        const isCompact = document.body.classList.toggle('formulas-only');
+        if (isCompact) {
+          formulasOnlyBtn.classList.add('border-amber-400', 'text-amber-300', 'bg-amber-500/10');
+          formulasOnlyDot.classList.remove('bg-slate-500');
+          formulasOnlyDot.classList.add('bg-amber-400');
+        } else {
+          formulasOnlyBtn.classList.remove('border-amber-400', 'text-amber-300', 'bg-amber-500/10');
+          formulasOnlyDot.classList.remove('bg-amber-400');
+          formulasOnlyDot.classList.add('bg-slate-500');
+        }
+      });
+
+      // 5. Interactive Normal Curve (Unit 3)
+      let selectedTail = 'two';
+      let selectedAlpha = '0.05';
+
+      function normalPDF(z) {
+        return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+      }
+
+      // Map z in [-3.6, +3.6] to SVG X in [40, 560], and PDF to Y in [35, 195]
+      function zToX(z) {
+        return 300 + (z / 3.6) * 260;
+      }
+      function pdfToY(p) {
+        return 195 - (p / 0.3989) * 155;
+      }
+
+      function buildAreaPath(zStart, zEnd) {
+        const step = 0.05;
+        let d = `M ${zToX(zStart).toFixed(1)} 195 `;
+        for (let z = zStart; z <= zEnd + 0.001; z += step) {
+          const clampedZ = Math.min(z, zEnd);
+          d += `L ${zToX(clampedZ).toFixed(1)} ${pdfToY(normalPDF(clampedZ)).toFixed(1)} `;
+        }
+        d += `L ${zToX(zEnd).toFixed(1)} 195 Z`;
+        return d;
+      }
+
+      function buildCurveOutline() {
+        let d = '';
+        for (let z = -3.6; z <= 3.601; z += 0.05) {
+          const cmd = (z === -3.6) ? 'M' : 'L';
+          d += `${cmd} ${zToX(z).toFixed(1)} ${pdfToY(normalPDF(z)).toFixed(1)} `;
+        }
+        return d;
+      }
+
+      document.getElementById('bellOutlinePath').setAttribute('d', buildCurveOutline());
+
+      function updateNormalCurve() {
+        const configs = {
+          'two_0.05': {
+            leftZ: -1.96, rightZ: 1.96,
+            leftText: '-1.96', rightText: '+1.96',
+            leftLabel: 'Reject H₀ (α/2)', rightLabel: 'Reject H₀ (α/2)',
+            acceptProb: '1 - α = 0.95 (95%)',
+            summaryTitle: 'Two-Tailed Test (H₁: μ ≠ μ₀) at α = 0.05:',
+            summaryRule: 'Reject H₀ if Z < -1.96 or Z > +1.96'
+          },
+          'two_0.01': {
+            leftZ: -2.576, rightZ: 2.576,
+            leftText: '-2.576', rightText: '+2.576',
+            leftLabel: 'Reject H₀ (α/2)', rightLabel: 'Reject H₀ (α/2)',
+            acceptProb: '1 - α = 0.99 (99%)',
+            summaryTitle: 'Two-Tailed Test (H₁: μ ≠ μ₀) at α = 0.01:',
+            summaryRule: 'Reject H₀ if Z < -2.576 or Z > +2.576'
+          },
+          'right_0.05': {
+            leftZ: null, rightZ: 1.645,
+            leftText: '', rightText: '+1.645',
+            leftLabel: '', rightLabel: 'Reject H₀ (α)',
+            acceptProb: '1 - α = 0.95 (95%)',
+            summaryTitle: 'Right-Tailed Test (H₁: μ > μ₀) at α = 0.05:',
+            summaryRule: 'Reject H₀ if Z > +1.645'
+          },
+          'right_0.01': {
+            leftZ: null, rightZ: 2.33,
+            leftText: '', rightText: '+2.33',
+            leftLabel: '', rightLabel: 'Reject H₀ (α)',
+            acceptProb: '1 - α = 0.99 (99%)',
+            summaryTitle: 'Right-Tailed Test (H₁: μ > μ₀) at α = 0.01:',
+            summaryRule: 'Reject H₀ if Z > +2.33'
+          },
+          'left_0.05': {
+            leftZ: -1.645, rightZ: null,
+            leftText: '-1.645', rightText: '',
+            leftLabel: 'Reject H₀ (α)', rightLabel: '',
+            acceptProb: '1 - α = 0.95 (95%)',
+            summaryTitle: 'Left-Tailed Test (H₁: μ < μ₀) at α = 0.05:',
+            summaryRule: 'Reject H₀ if Z < -1.645'
+          },
+          'left_0.01': {
+            leftZ: -2.33, rightZ: null,
+            leftText: '-2.33', rightText: '',
+            leftLabel: 'Reject H₀ (α)', rightLabel: '',
+            acceptProb: '1 - α = 0.99 (99%)',
+            summaryTitle: 'Left-Tailed Test (H₁: μ < μ₀) at α = 0.01:',
+            summaryRule: 'Reject H₀ if Z < -2.33'
+          }
+        };
+
+        const cfg = configs[`${selectedTail}_${selectedAlpha}`];
+        const acceptStart = cfg.leftZ !== null ? cfg.leftZ : -3.6;
+        const acceptEnd = cfg.rightZ !== null ? cfg.rightZ : 3.6;
+
+        document.getElementById('acceptAreaPath').setAttribute('d', buildAreaPath(acceptStart, acceptEnd));
+        document.getElementById('leftRejectPath').setAttribute('d', cfg.leftZ !== null ? buildAreaPath(-3.6, cfg.leftZ) : '');
+        document.getElementById('rightRejectPath').setAttribute('d', cfg.rightZ !== null ? buildAreaPath(cfg.rightZ, 3.6) : '');
+
+        const leftCritLine = document.getElementById('leftCritLine');
+        const rightCritLine = document.getElementById('rightCritLine');
+        const leftCritText = document.getElementById('leftCritText');
+        const rightCritText = document.getElementById('rightCritText');
+
+        if (cfg.leftZ !== null) {
+          const lx = zToX(cfg.leftZ);
+          leftCritLine.setAttribute('x1', lx);
+          leftCritLine.setAttribute('x2', lx);
+          leftCritLine.classList.remove('hidden');
+          leftCritText.setAttribute('x', lx);
+          leftCritText.textContent = cfg.leftText;
+        } else {
+          leftCritLine.classList.add('hidden');
+          leftCritText.textContent = '';
+        }
+
+        if (cfg.rightZ !== null) {
+          const rx = zToX(cfg.rightZ);
+          rightCritLine.setAttribute('x1', rx);
+          rightCritLine.setAttribute('x2', rx);
+          rightCritLine.classList.remove('hidden');
+          rightCritText.setAttribute('x', rx);
+          rightCritText.textContent = cfg.rightText;
+        } else {
+          rightCritLine.classList.add('hidden');
+          rightCritText.textContent = '';
+        }
+
+        document.getElementById('leftRejectLabel').textContent = cfg.leftLabel;
+        document.getElementById('rightRejectLabel').textContent = cfg.rightLabel;
+        document.getElementById('acceptProbLabel').textContent = cfg.acceptProb;
+
+        document.getElementById('zRuleSummary').innerHTML = `
+          <span class="font-semibold text-sky-200">${cfg.summaryTitle}</span>
+          <span class="font-mono text-rose-300 font-semibold">${cfg.summaryRule}</span>
+        `;
+      }
+
+      document.querySelectorAll('.z-tail-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedTail = btn.getAttribute('data-tail');
+          document.querySelectorAll('.z-tail-btn').forEach(b => {
+            b.classList.remove('bg-sky-500', 'text-slate-950');
+            b.classList.add('text-slate-300');
+          });
+          btn.classList.remove('text-slate-300');
+          btn.classList.add('bg-sky-500', 'text-slate-950');
+          updateNormalCurve();
+        });
+      });
+
+      document.querySelectorAll('.z-alpha-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedAlpha = btn.getAttribute('data-alpha');
+          document.querySelectorAll('.z-alpha-btn').forEach(b => {
+            b.classList.remove('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/40');
+            b.classList.add('text-slate-400');
+          });
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-400/40');
+          updateNormalCurve();
+        });
+      });
+
+      updateNormalCurve();
+
+      // 6. Interactive 2x2 Markov Steady-State & Regularity Solver (Unit 4)
+      const p11Input = document.getElementById('m_p11');
+      const p12Input = document.getElementById('m_p12');
+      const p21Input = document.getElementById('m_p21');
+      const p22Input = document.getElementById('m_p22');
+
+      function updateMarkovCalculator() {
+        const p11 = parseFloat(p11Input.value) || 0;
+        const p12 = parseFloat(p12Input.value) || 0;
+        const p21 = parseFloat(p21Input.value) || 0;
+        const p22 = parseFloat(p22Input.value) || 0;
+
+        const r1 = p11 + p12;
+        const r2 = p21 + p22;
+        const isNonNeg = (p11 >= 0 && p12 >= 0 && p21 >= 0 && p22 >= 0);
+        const isStochastic = isNonNeg && Math.abs(r1 - 1) < 1e-6 && Math.abs(r2 - 1) < 1e-6;
+
+        const validEl = document.getElementById('markovValidStatus');
+        const regEl = document.getElementById('markovRegStatus');
+        const p2El = document.getElementById('markovP2Output');
+        const steadyEl = document.getElementById('markovSteadyOutput');
+
+        if (!isStochastic) {
+          validEl.textContent = `Invalid (Row 1 = ${r1.toFixed(2)}, Row 2 = ${r2.toFixed(2)} — must sum to 1)`;
+          validEl.className = 'text-rose-400 font-semibold';
+          regEl.textContent = '—';
+          p2El.textContent = '—';
+          steadyEl.textContent = 'Fix row sums to 1';
+          steadyEl.className = 'text-rose-300 font-bold text-xs';
+          return;
+        }
+
+        validEl.textContent = `Valid (Row 1 = ${r1.toFixed(2)}, Row 2 = ${r2.toFixed(2)})`;
+        validEl.className = 'text-emerald-300 font-semibold';
+
+        // Compute P^2
+        const q11 = p11 * p11 + p12 * p21;
+        const q12 = p11 * p12 + p12 * p22;
+        const q21 = p21 * p11 + p22 * p21;
+        const q22 = p21 * p12 + p22 * p22;
+
+        p2El.textContent = `[[${q11.toFixed(3)}, ${q12.toFixed(3)}], [${q21.toFixed(3)}, ${q22.toFixed(3)}]]`;
+
+        const p1Pos = (p11 > 0 && p12 > 0 && p21 > 0 && p22 > 0);
+        const p2Pos = (q11 > 0 && q12 > 0 && q21 > 0 && q22 > 0);
+
+        if (p1Pos) {
+          regEl.textContent = 'Regular (P¹ > 0)';
+          regEl.className = 'text-emerald-300 font-semibold';
+        } else if (p2Pos) {
+          regEl.textContent = 'Regular (P² > 0)';
+          regEl.className = 'text-emerald-300 font-semibold';
+        } else {
+          regEl.textContent = 'NOT Regular (Absorbing / Periodic)';
+          regEl.className = 'text-amber-300 font-semibold';
+        }
+
+        // Steady state: pi1 * p12 = pi2 * p21 and pi1 + pi2 = 1
+        const denom = p12 + p21;
+        if (denom === 0) {
+          steadyEl.textContent = 'Infinitely many (Identity Matrix)';
+          steadyEl.className = 'text-amber-300 font-bold text-xs';
+        } else {
+          const pi1 = p21 / denom;
+          const pi2 = p12 / denom;
+          steadyEl.textContent = `[${pi1.toFixed(4)}, ${pi2.toFixed(4)}]`;
+          steadyEl.className = 'text-emerald-300 font-bold text-sm';
+        }
+      }
+
+      document.querySelectorAll('.markov-input').forEach(inp => {
+        inp.addEventListener('input', updateMarkovCalculator);
+      });
+
+      document.getElementById('resetMarkovBtn').addEventListener('click', () => {
+        p11Input.value = '0.8';
+        p12Input.value = '0.2';
+        p21Input.value = '0.4';
+        p22Input.value = '0.6';
+        updateMarkovCalculator();
+      });
+
+      updateMarkovCalculator();
+    });
+  </script>
+</body>
+</html>

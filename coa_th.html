@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COA (2304221T) — Complete Exam Revision Sheet</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #111622;
+    --surface-2: #161d2e;
+    --border: #232d42;
+    --text: #e2e8f0;
+    --muted: #8b9bb4;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-3: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+    font-size: 15px;
+    padding-bottom: 5rem;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 14, 20, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: 0.15s ease;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+    border-color: var(--border);
+    text-decoration: none;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 0;
+  }
+  header.hero {
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, var(--surface) 0%, #0e131f 100%);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+  .badge.u1 { color: #38bdf8; }
+  .badge.u2 { color: #34d399; }
+  .badge.u3 { color: #a78bfa; }
+  .badge.extra { color: #fbbf24; }
+  h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .subtitle {
+    color: var(--muted);
+    max-width: 760px;
+    font-size: 0.95rem;
+  }
+
+  /* Search / Filter */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    align-items: center;
+  }
+  .search-box {
+    flex: 1 1 260px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: var(--mono);
+  }
+  .filter-btn.active, .filter-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+
+  /* Section Headings */
+  .section-header {
+    margin: 2.75rem 0 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .section-header h2 {
+    font-size: 1.35rem;
+    color: #f8fafc;
+  }
+  .section-meta {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.25rem;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+  .q-title {
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+  .q-num {
+    font-family: var(--mono);
+    color: var(--accent);
+    margin-right: 0.45rem;
+  }
+  .card p { margin-bottom: 0.7rem; color: #cbd5e1; }
+  .card ul, .card ol { margin: 0.5rem 0 0.8rem 1.35rem; color: #cbd5e1; }
+  .card li { margin-bottom: 0.38rem; }
+  strong { color: #f8fafc; }
+  code {
+    font-family: var(--mono);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    font-size: 0.85em;
+    color: #7dd3fc;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 0.85rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: #0d121c;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  td.mono, th.mono { font-family: var(--mono); }
+
+  /* Diagrams & Math Blocks */
+  .diagram-box {
+    background: #090c12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 0.9rem 0;
+    overflow-x: auto;
+  }
+  .diagram-caption {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+  svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+  }
+  .math-box {
+    background: #0d131f;
+    border-left: 3px solid var(--accent-2);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    border-radius: 0 8px 8px 0;
+    overflow-x: auto;
+  }
+  .note-box {
+    background: rgba(251, 191, 36, 0.07);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    color: #fde68a;
+    padding: 0.65rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    margin-bottom: 0.85rem;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+    margin: 0.75rem 0;
+  }
+  .mini-panel {
+    background: #0d121c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .mini-panel h4 {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    color: var(--accent-3);
+    margin-bottom: 0.45rem;
+  }
+
+  /* Quiz Interactive */
+  .quiz-opt {
+    display: inline-block;
+    margin: 0.25rem 0.4rem 0.25rem 0;
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .quiz-opt.correct { border-color: var(--accent-3); background: rgba(52, 211, 153, 0.15); color: #6ee7b7; }
+  .quiz-opt.wrong { border-color: var(--danger); background: rgba(248, 113, 113, 0.15); color: #fca5a5; }
+
+  @media print {
+    nav, .toolbar { display: none; }
+    body { background: #0b0e14; color: #e2e8f0; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">COA // 2304221T REVISION SHEET</div>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#sec-a">Sec A (2M)</a>
+      <a href="#sec-b">Sec B (4M)</a>
+      <a href="#sec-c">Sec C (6M)</a>
+      <a href="#notes-compendium">Lecture Compendium</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <header class="hero" id="overview">
+    <div class="badge-row">
+      <span class="badge">Course: 2304221T</span>
+      <span class="badge">SY B.Tech Computer Engineering — Sem III</span>
+      <span class="badge u1">Unit 1: 80386 &amp; RISC</span>
+      <span class="badge u2">Unit 2: Computer Arithmetic</span>
+      <span class="badge u3">Unit 3: Control &amp; Pipelining</span>
+    </div>
+    <h1>Computer Organization &amp; Architecture — Master Revision Sheet</h1>
+    <p class="subtitle">
+      Complete, exam-ready reference covering all 35 Question Bank items (Sections A, B &amp; C) with SVG architectural diagrams, step-by-step binary traces, and a full Lecture Compendium (80386DX vs SX, 132-pin signals, Restoring &amp; Non-Restoring Division, Three-Bus/Pipelined Datapaths, and Superscalar Execution).
+    </p>
+  </header>
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" class="search-box" placeholder="Filter by keyword, question, register, or algorithm (e.g., Booth, CLA, 80386, hazard, paging)...">
+    <button class="filter-btn active" data-unit="all">All Units</button>
+    <button class="filter-btn" data-unit="u1">Unit 1</button>
+    <button class="filter-btn" data-unit="u2">Unit 2</button>
+    <button class="filter-btn" data-unit="u3">Unit 3</button>
+  </div>
+
+  <!-- QB OVERVIEW TABLE -->
+  <div class="card" data-unit="all">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">00</span>Question Bank Distribution &amp; Exam Strategy</div>
+      <span class="badge">35 Listed / 33 Unique</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Marks / Q</th>
+            <th>Unit 1</th>
+            <th>Unit 2</th>
+            <th>Unit 3</th>
+            <th>Exam Writing Strategy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Section A</strong> (Short Answer)</td>
+            <td class="mono">2 Marks (10 Qs)</td>
+            <td>A.1 – A.2</td>
+            <td>A.3 – A.7</td>
+            <td>A.8 – A.10</td>
+            <td>3–4 crisp bullet points or 2-row comparison table + core formula.</td>
+          </tr>
+          <tr>
+            <td><strong>Section B</strong> (Descriptive)</td>
+            <td class="mono">4 Marks (14 Qs)</td>
+            <td>B.1 – B.4 <em>(B.1=B.3, B.2=B.4)</em></td>
+            <td>B.5 – B.9</td>
+            <td>B.10 – B.14</td>
+            <td>Neat labeled block/logic diagram + 4–5 explanation points or step-by-step trace.</td>
+          </tr>
+          <tr>
+            <td><strong>Section C</strong> (Long Answer)</td>
+            <td class="mono">6 Marks (11 Qs)</td>
+            <td>C.1</td>
+            <td>C.2 – C.6</td>
+            <td>C.7 – C.11</td>
+            <td>Full architectural walkthrough, complete algorithm/equations, worked numerical &amp; pros/cons.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION A                                                 -->
+  <!-- ========================================================= -->
+  <div class="section-header" id="sec-a">
+    <h2>Section A — Short Answer Questions</h2>
+    <span class="section-meta">2 Marks Each • 10 Questions</span>
+  </div>
+
+  <div class="card" data-unit="u1">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.1</span>Explain the salient features of the 80386 microprocessor.</div>
+      <span class="badge u1">Unit 1 • 2M</span>
+    </div>
+    <ul>
+      <li><strong>Full 32-Bit Architecture:</strong> First 32-bit x86 processor featuring a 32-bit ALU, 32-bit registers, 32-bit data bus, and 32-bit memory address bus (16-bit I/O address bus).</li>
+      <li><strong>Memory &amp; I/O Capacity:</strong> Addresses up to <strong>4 GB</strong> of physical memory (64 TB virtual memory) and <strong>64K (65,536)</strong> 8-bit I/O ports.</li>
+      <li><strong>Integrated MMU &amp; Multitasking:</strong> Built-in Memory Management Unit supporting segmentation, paging, virtual memory, 4-level protection (Rings 0–3), and hardware task switching.</li>
+      <li><strong>Compatibility &amp; Prefetching:</strong> Backward-compatible with 8086/80286 (supports 8-, 16-, and 32-bit operands) with a 16-byte instruction prefetch queue and 3-stage pipeline.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u1">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.2</span>Differentiate between Real Mode and Protected Mode of the 80386 microprocessor.</div>
+      <span class="badge u1">Unit 1 • 2M</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Real Mode (8086 Compatible)</th><th>Protected Mode (Native 80386)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Addressable Memory</strong></td><td><strong>1 MB max</strong> (20-bit physical address: <code>Segment × 16 + Offset</code>).</td><td><strong>4 GB physical</strong> (32-bit address) &amp; <strong>64 TB virtual</strong> memory.</td></tr>
+          <tr><td><strong>Protection &amp; Paging</strong></td><td>No memory protection, privilege levels, or paging.</td><td>Supports privilege Rings 0–3, descriptor limit checks, and paging.</td></tr>
+          <tr><td><strong>Operand / Offset Size</strong></td><td>Default 16-bit offsets (64 KB max segment size).</td><td>Supports both 16-bit and 32-bit segments (up to 4 GB each).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.3</span>What is floating-point representation?</div>
+      <span class="badge u2">Unit 2 • 2M</span>
+    </div>
+    <p>Floating-point representation encodes very large, very small, or fractional real numbers in a fixed bit width by separating a number into three fields: <strong>Sign (S)</strong>, <strong>Biased Exponent (E)</strong>, and <strong>Mantissa / Significand (M)</strong>.</p>
+    <div class="math-box">Value = (-1)^S × (1.M) × 2^(E - Bias)</div>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.4</span>Explain how a carry look-ahead adder reduces addition time.</div>
+      <span class="badge u2">Unit 2 • 2M</span>
+    </div>
+    <ul>
+      <li>Unlike a ripple-carry adder where each bit waits sequentially for the previous carry (<code>O(n)</code> delay), a CLA computes <strong>Carry Generate</strong> (<code>G_i = X_i · Y_i</code>) and <strong>Carry Propagate</strong> (<code>P_i = X_i ⊕ Y_i</code>) for all bits simultaneously.</li>
+      <li>Using two-level AND-OR logic, every carry bit (<code>C_1, C_2, ..., C_n</code>) is derived directly from primary inputs and <code>C_0</code> in parallel, reducing carry delay to constant gate levels per block.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.5</span>Explain the need for 2's complement representation in signed binary arithmetic.</div>
+      <span class="badge u2">Unit 2 • 2M</span>
+    </div>
+    <ul>
+      <li><strong>Unified Adder Hardware:</strong> Subtraction <code>A - B</code> is executed as <code>A + (-B)_2</code> using the exact same binary adder circuit without needing a separate subtractor.</li>
+      <li><strong>Unique Zero &amp; No End-Around Carry:</strong> Eliminates the dual-zero ambiguity (<code>+0</code> and <code>-0</code>) of sign-magnitude and 1's complement, requires no end-around carry correction, and covers <code>[-2^(n-1), +2^(n-1) - 1]</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.6</span>Explain the concept of overflow in signed binary arithmetic.</div>
+      <span class="badge u2">Unit 2 • 2M</span>
+    </div>
+    <ul>
+      <li><strong>Definition:</strong> Overflow occurs when the true arithmetic result of adding or subtracting two signed <code>n</code>-bit numbers falls outside the representable range <code>[-2^(n-1), +2^(n-1) - 1]</code>.</li>
+      <li><strong>Detection Rule:</strong> Occurs when adding two same-sign numbers produces a result of the opposite sign—detected in hardware by <code>Overflow = C_n ⊕ C_(n-1)</code> (carry-out of MSB XOR carry-into MSB).</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.7</span>Explain how the add-and-shift method is used in binary multiplication.</div>
+      <span class="badge u2">Unit 2 • 2M</span>
+    </div>
+    <ul>
+      <li>Each bit of the <strong>Multiplier (Q)</strong> is examined sequentially from LSB (<code>Q_0</code>) to MSB: if <code>Q_0 = 1</code>, the <strong>Multiplicand (M)</strong> is added to the partial product accumulator <code>A</code>; if <code>Q_0 = 0</code>, <code>0</code> is added.</li>
+      <li>After each bit test, the combined partial-product and multiplier register pair <code>(C, A, Q)</code> is shifted right by 1 bit to align positional weights for the next cycle.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.8</span>Differentiate between data hazard and structural hazard.</div>
+      <span class="badge u3">Unit 3 • 2M</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>Data Hazard</th><th>Structural Hazard</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Root Cause</strong></td><td>An instruction depends on the result of an earlier instruction still in the pipeline (RAW, WAR, WAW).</td><td>Hardware resource contention when two instructions require the same functional unit or memory port in the same cycle.</td></tr>
+          <tr><td><strong>Resolution</strong></td><td>Data forwarding (bypassing), instruction rescheduling, or pipeline stall.</td><td>Duplicating hardware (e.g., separate I-cache &amp; D-cache) or inserting a stall bubble.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.9</span>Explain the purpose of instruction pipelining.</div>
+      <span class="badge u3">Unit 3 • 2M</span>
+    </div>
+    <ul>
+      <li>Instruction pipelining splits instruction processing into sequential stages (IF, ID, EX, MEM, WB) so <strong>multiple instructions overlap</strong> in different stages concurrently.</li>
+      <li>Its primary goal is to maximize <strong>instruction throughput</strong> (instructions completed per unit time) and keep processor functional units continuously utilized.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">A.10</span>Explain the purpose of a hardwired control unit.</div>
+      <span class="badge u3">Unit 3 • 2M</span>
+    </div>
+    <ul>
+      <li>Generates timing and control signals directly using fixed combinational logic gates, decoders, and a step/state counter driven by the Instruction Register (IR), clock, and flags.</li>
+      <li>Its purpose is <strong>high-speed control signal generation</strong> with minimal latency, making it ideal for RISC processors and simple, fixed-format instruction sets.</li>
+    </ul>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION B                                                 -->
+  <!-- ========================================================= -->
+  <div class="section-header" id="sec-b">
+    <h2>Section B — Descriptive Questions</h2>
+    <span class="section-meta">4 Marks Each • 14 Questions (12 Unique)</span>
+  </div>
+
+  <div class="card" data-unit="u1">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.1 &amp; B.3</span>Draw and explain the internal architecture of the 80386 microprocessor.</div>
+      <span class="badge u1">Unit 1 • 4M</span>
+    </div>
+    <div class="note-box">Note: Questions B.1 and B.3 in the question bank are identical.</div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 820 340" width="780">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+        <!-- Outer Chip -->
+        <rect x="10" y="10" width="800" height="320" rx="12" fill="#0d131f" stroke="#2a3954" stroke-width="2"/>
+        <text x="410" y="34" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">INTEL 80386 INTERNAL ARCHITECTURE (3 MAIN SECTIONS)</text>
+
+        <!-- CPU Box -->
+        <rect x="30" y="50" width="350" height="175" rx="8" fill="#131c2e" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="205" y="70" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">1. CENTRAL PROCESSING UNIT (CPU)</text>
+        <rect x="45" y="82" width="150" height="128" rx="6" fill="#0f172a" stroke="#334155"/>
+        <text x="120" y="102" fill="#34d399" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Execution Unit (EU)</text>
+        <text x="120" y="122" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• 8 GP &amp; 8 Special Regs</text>
+        <text x="120" y="140" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• 32-bit ALU</text>
+        <text x="120" y="158" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• 64-bit Barrel Shifter</text>
+        <text x="120" y="176" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Mul/Div Hardware</text>
+        <text x="120" y="194" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Protection Test Unit</text>
+
+        <rect x="215" y="82" width="150" height="128" rx="6" fill="#0f172a" stroke="#334155"/>
+        <text x="290" y="102" fill="#34d399" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Instruction Unit (IU)</text>
+        <text x="290" y="124" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• 16-Byte Code Queue</text>
+        <text x="290" y="144" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Instruction Decoder</text>
+        <text x="290" y="164" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• 3-Decoded Inst. Queue</text>
+        <text x="290" y="184" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Control ROM / Seq</text>
+
+        <!-- MMU Box -->
+        <rect x="420" y="50" width="370" height="175" rx="8" fill="#131c2e" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="605" y="70" fill="#c4b5fd" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">2. MEMORY MANAGEMENT UNIT (MMU)</text>
+        <rect x="435" y="82" width="165" height="128" rx="6" fill="#0f172a" stroke="#334155"/>
+        <text x="517" y="102" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Segmentation Unit</text>
+        <text x="517" y="124" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• 3-Input Address Adder</text>
+        <text x="517" y="144" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Descriptor Registers</text>
+        <text x="517" y="164" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Limit &amp; Attribute PLA</text>
+        <text x="517" y="184" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Logical → Linear Addr</text>
+
+        <rect x="615" y="82" width="160" height="128" rx="6" fill="#0f172a" stroke="#334155"/>
+        <text x="695" y="102" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Paging Unit</text>
+        <text x="695" y="124" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Page Cache (TLB)</text>
+        <text x="695" y="144" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Page Adder &amp; PLA</text>
+        <text x="695" y="164" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• 4 KB Page Translation</text>
+        <text x="695" y="184" fill="#cbd5e1" font-family="sans-serif" font-size="10.5" text-anchor="middle">• Linear → Physical Addr</text>
+
+        <!-- BIU Box -->
+        <rect x="30" y="245" width="760" height="68" rx="8" fill="#131c2e" stroke="#34d399" stroke-width="1.5"/>
+        <text x="410" y="266" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">3. BUS INTERFACE UNIT (BIU)</text>
+        <text x="410" y="286" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">Address Drivers (A2–A31, BE0#–BE3#) • 32-bit Data Transceivers (D0–D31) • Pipeline &amp; Bus Control (ADS#, NA#, BS16#, READY#, HOLD/HLDA)</text>
+        <text x="410" y="303" fill="#94a3b8" font-family="monospace" font-size="10.5" text-anchor="middle">Interfaces 80386 with External Memory, I/O Subsystem &amp; 80387 Coprocessor</text>
+
+        <!-- Arrows -->
+        <line x1="215" y1="145" x2="197" y2="145" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="380" y1="135" x2="418" y2="135" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="600" y1="145" x2="613" y2="145" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="290" y1="245" x2="290" y2="212" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+        <line x1="695" y1="210" x2="695" y2="243" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)"/>
+      </svg>
+      <div class="diagram-caption">Figure B.1: Functional Block Diagram of the Intel 80386 Microprocessor</div>
+    </div>
+    <ul>
+      <li><strong>Central Processing Unit (CPU):</strong> Divided into the <em>Instruction Unit</em> (prefetches up to 16 bytes into the code queue, decodes instructions, and buffers 3 decoded instructions) and the <em>Execution Unit</em> (8 general-purpose + 8 special-purpose registers, 32-bit ALU, 64-bit barrel shifter for single-cycle multi-bit shifts, and fast multiply/divide logic).</li>
+      <li><strong>Memory Management Unit (MMU):</strong> Comprises the <em>Segmentation Unit</em> (converts logical addresses into 32-bit linear addresses while enforcing segment limits and privilege rings) and the <em>Paging Unit</em> (translates 32-bit linear addresses to physical addresses via 4 KB pages and an on-chip TLB/page cache).</li>
+      <li><strong>Bus Interface Unit (BIU):</strong> Manages external 32-bit data transfers (<code>D0–D31</code>), 32-bit physical addressing (<code>A2–A31</code> with byte enables <code>BE0#–BE3#</code>), bus pipelining (<code>NA#</code>), dynamic bus sizing (<code>BS16#</code>), and bus arbitration (<code>HOLD/HLDA</code>).</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u1">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.2 &amp; B.4</span>Explain the register organization of the 80386 microprocessor with a neat diagram.</div>
+      <span class="badge u1">Unit 1 • 4M</span>
+    </div>
+    <div class="note-box">Note: Questions B.2 and B.4 in the question bank are identical.</div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 820 310" width="780">
+        <rect x="10" y="10" width="800" height="290" rx="10" fill="#0d131f" stroke="#2a3954"/>
+        <!-- GP Registers -->
+        <text x="195" y="34" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">GENERAL PURPOSE REGISTERS (32-BIT)</text>
+        <g font-family="monospace" font-size="11" fill="#e2e8f0">
+          <rect x="30" y="45" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="110" y="61" text-anchor="middle">EAX (AX: AH | AL)</text>
+          <rect x="30" y="73" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="110" y="89" text-anchor="middle">EBX (BX: BH | BL)</text>
+          <rect x="30" y="101" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="110" y="117" text-anchor="middle">ECX (CX: CH | CL)</text>
+          <rect x="30" y="129" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="110" y="145" text-anchor="middle">EDX (DX: DH | DL)</text>
+
+          <rect x="205" y="45" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="285" y="61" text-anchor="middle">ESI (16-bit: SI)</text>
+          <rect x="205" y="73" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="285" y="89" text-anchor="middle">EDI (16-bit: DI)</text>
+          <rect x="205" y="101" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="285" y="117" text-anchor="middle">EBP (16-bit: BP)</text>
+          <rect x="205" y="129" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="285" y="145" text-anchor="middle">ESP (16-bit: SP)</text>
+        </g>
+
+        <!-- Segment Registers -->
+        <text x="585" y="34" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SEGMENT REGISTERS (16-BIT)</text>
+        <g font-family="monospace" font-size="11" fill="#e2e8f0">
+          <rect x="425" y="45" width="100" height="24" fill="#131c2e" stroke="#334155"/><text x="475" y="61" text-anchor="middle">CS (Code)</text>
+          <rect x="535" y="45" width="100" height="24" fill="#131c2e" stroke="#334155"/><text x="585" y="61" text-anchor="middle">DS (Data)</text>
+          <rect x="645" y="45" width="115" height="24" fill="#131c2e" stroke="#334155"/><text x="702" y="61" text-anchor="middle">SS (Stack)</text>
+          <rect x="425" y="75" width="100" height="24" fill="#131c2e" stroke="#334155"/><text x="475" y="91" text-anchor="middle">ES (Extra)</text>
+          <rect x="535" y="75" width="100" height="24" fill="#131c2e" stroke="#334155"/><text x="585" y="91" text-anchor="middle">FS (Data 2)</text>
+          <rect x="645" y="75" width="115" height="24" fill="#131c2e" stroke="#334155"/><text x="702" y="91" text-anchor="middle">GS (Data 3)</text>
+        </g>
+
+        <!-- EIP & EFLAGS -->
+        <text x="585" y="122" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">POINTER &amp; FLAGS (32-BIT)</text>
+        <g font-family="monospace" font-size="11" fill="#e2e8f0">
+          <rect x="425" y="132" width="160" height="24" fill="#131c2e" stroke="#334155"/><text x="505" y="148" text-anchor="middle">EIP (16-bit: IP)</text>
+          <rect x="595" y="132" width="165" height="24" fill="#131c2e" stroke="#334155"/><text x="677" y="148" text-anchor="middle">EFLAGS (VM, RF, IOPL)</text>
+        </g>
+
+        <!-- System / Control / Debug -->
+        <text x="410" y="182" fill="#a78bfa" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">SYSTEM ADDRESS, CONTROL, DEBUG &amp; TEST REGISTERS</text>
+        <g font-family="monospace" font-size="11" fill="#e2e8f0">
+          <rect x="30" y="194" width="365" height="36" rx="5" fill="#131c2e" stroke="#334155"/>
+          <text x="212" y="216" text-anchor="middle">System Address: GDTR (48b), IDTR (48b), LDTR (16b), TR (16b)</text>
+
+          <rect x="415" y="194" width="365" height="36" rx="5" fill="#131c2e" stroke="#334155"/>
+          <text x="597" y="216" text-anchor="middle">Control Regs: CR0 (MSW/PE/PG), CR2 (Page Fault), CR3 (PDBR)</text>
+
+          <rect x="30" y="242" width="365" height="36" rx="5" fill="#131c2e" stroke="#334155"/>
+          <text x="212" y="264" text-anchor="middle">Debug Regs: DR0–DR3 (Breakpoints), DR6 (Status), DR7 (Ctrl)</text>
+
+          <rect x="415" y="242" width="365" height="36" rx="5" fill="#131c2e" stroke="#334155"/>
+          <text x="597" y="264" text-anchor="middle">Test Regs: TR6 (TLB Test Command), TR7 (TLB Test Data)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">Figure B.2: Complete Register Organization of the Intel 80386</div>
+    </div>
+    <ul>
+      <li><strong>General-Purpose Registers (8 × 32-bit):</strong> <code>EAX, EBX, ECX, EDX, ESI, EDI, EBP, ESP</code> hold data and pointers; their lower 16 bits (<code>AX–SP</code>) and 8-bit halves (<code>AL/AH–DL/DH</code>) remain independently addressable.</li>
+      <li><strong>Segment Registers (6 × 16-bit):</strong> <code>CS, DS, SS, ES, FS, GS</code> hold segment selectors (Protected Mode) or base paragraphs (Real Mode).</li>
+      <li><strong>Instruction Pointer &amp; Flags:</strong> <code>EIP</code> stores the 32-bit offset of the next instruction; <code>EFLAGS</code> extends 16-bit <code>FLAGS</code> with <code>VM</code> (Virtual 8086 Mode) and <code>RF</code> (Resume Flag).</li>
+      <li><strong>System, Control, Debug &amp; Test Registers:</strong> <code>GDTR/IDTR/LDTR/TR</code> manage descriptor tables and tasks; <code>CR0–CR3</code> control protection (<code>PE</code>), paging (<code>PG</code>), and Page Directory Base (<code>CR3</code>); <code>DR0–DR7</code> provide hardware breakpoints; <code>TR6–TR7</code> test the TLB.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.5</span>Perform signed binary addition using 4-bit 2's complement: (+5) + (-3). Show all steps.</div>
+      <span class="badge u2">Unit 2 • 4M</span>
+    </div>
+    <ol>
+      <li><strong>Represent (+5) in 4-bit binary:</strong> <code>(+5)_10 = 0101_2</code> (MSB = 0, positive).</li>
+      <li><strong>Represent (-3) in 4-bit 2's complement:</strong>
+        <ul>
+          <li>Magnitude <code>(+3)_10 = 0011_2</code></li>
+          <li>1's complement (invert bits) = <code>1100_2</code></li>
+          <li>Add 1: <code>1100_2 + 1 = 1101_2</code> ⇒ <code>(-3)_10 = 1101_2</code></li>
+        </ul>
+      </li>
+      <li><strong>Perform 4-bit binary addition:</strong>
+        <div class="math-box">
+            0 1 0 1   (+5)<br>
+          + 1 1 0 1   (-3)<br>
+          ---------<br>
+          1 0 0 1 0   (Carry-out C4 = 1, Sum = 0010)
+        </div>
+      </li>
+      <li><strong>Verify Carry &amp; Overflow:</strong> Discard the carry-out <code>C4 = 1</code>. Since the operands have opposite signs (<code>0</code> and <code>1</code>), overflow cannot occur (<code>C4 = 1, C3 = 1 ⇒ V = 1 ⊕ 1 = 0</code>). Result = <code>0010_2 = (+2)_10</code>.</li>
+    </ol>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.6</span>Explain the steps involved in binary multiplication using the add-and-shift method with a suitable example.</div>
+      <span class="badge u2">Unit 2 • 4M</span>
+    </div>
+    <p><strong>Procedure (n-bit unsigned operands):</strong> Load Accumulator <code>A = 0</code>, Carry <code>C = 0</code>, Multiplier <code>Q</code>, Multiplicand <code>M</code>, and counter <code>n</code>. For <code>n</code> cycles: if <code>Q_0 = 1</code>, compute <code>(C, A) ← A + M</code>; then shift <code>(C, A, Q)</code> right by 1 bit and decrement <code>n</code>.</p>
+    <p><strong>Example:</strong> Multiply <code>M = 1101_2 (13)</code> by <code>Q = 1011_2 (11)</code> (<code>n = 4</code>):</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cycle</th><th>Action</th><th class="mono">C</th><th class="mono">A (4-bit)</th><th class="mono">Q (4-bit)</th><th class="mono">n</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Init</td><td>Load A=0, Q=1011, M=1101</td><td class="mono">0</td><td class="mono">0000</td><td class="mono">1011</td><td class="mono">4</td></tr>
+          <tr><td>1</td><td>Q0=1 ⇒ A ← A + M (0000+1101)<br>Shift Right (C, A, Q)</td><td class="mono">0<br>0</td><td class="mono">1101<br>0110</td><td class="mono">1011<br>1101</td><td class="mono">4<br>3</td></tr>
+          <tr><td>2</td><td>Q0=1 ⇒ A ← A + M (0110+1101)<br>Shift Right (C, A, Q)</td><td class="mono">1<br>0</td><td class="mono">0011<br>1001</td><td class="mono">1101<br>1110</td><td class="mono">3<br>2</td></tr>
+          <tr><td>3</td><td>Q0=0 ⇒ No Add<br>Shift Right (C, A, Q)</td><td class="mono">0<br>0</td><td class="mono">1001<br>0100</td><td class="mono">1110<br>1111</td><td class="mono">2<br>1</td></tr>
+          <tr><td>4</td><td>Q0=1 ⇒ A ← A + M (0100+1101)<br>Shift Right (C, A, Q)</td><td class="mono">1<br>0</td><td class="mono">0001<br>1000</td><td class="mono">1111<br>1111</td><td class="mono">1<br>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Final Product:</strong> <code>(A, Q) = 1000 1111_2 = 143_10</code> (<code>13 × 11 = 143</code>).</p>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.7</span>Perform binary subtraction using 4-bit 2's complement: (+6) - (+3). Show all steps.</div>
+      <span class="badge u2">Unit 2 • 4M</span>
+    </div>
+    <ol>
+      <li><strong>Convert operands to 4-bit binary:</strong> Minuend <code>(+6)_10 = 0110_2</code>; Subtrahend <code>(+3)_10 = 0011_2</code>.</li>
+      <li><strong>Form 2's complement of subtrahend (+3):</strong>
+        <ul>
+          <li>1's complement of <code>0011_2 = 1100_2</code></li>
+          <li>Add 1: <code>1100_2 + 1 = 1101_2</code> ⇒ <code>(-3)_10 = 1101_2</code></li>
+        </ul>
+      </li>
+      <li><strong>Add (+6) + (-3):</strong>
+        <div class="math-box">
+            0 1 1 0   (+6)<br>
+          + 1 1 0 1   (-3)<br>
+          ---------<br>
+          1 0 0 1 1   (Discard C4 = 1; Result = 0011)
+        </div>
+      </li>
+      <li><strong>Final Result:</strong> <code>0011_2 = (+3)_10</code> (no overflow; matches <code>6 - 3 = 3</code>).</li>
+    </ol>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.8</span>Explain the working of a carry look-ahead adder with a neat diagram.</div>
+      <span class="badge u2">Unit 2 • 4M</span>
+    </div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 800 265" width="760">
+        <rect x="10" y="10" width="780" height="245" rx="10" fill="#0d131f" stroke="#2a3954"/>
+        <!-- B-Cells -->
+        <g font-family="monospace" font-size="11" text-anchor="middle">
+          <text x="140" y="34" fill="#cbd5e1">X3, Y3</text>
+          <rect x="95" y="45" width="90" height="42" rx="6" fill="#131c2e" stroke="#34d399"/><text x="140" y="70" fill="#6ee7b7">B-Cell 3</text>
+
+          <text x="290" y="34" fill="#cbd5e1">X2, Y2</text>
+          <rect x="245" y="45" width="90" height="42" rx="6" fill="#131c2e" stroke="#34d399"/><text x="290" y="70" fill="#6ee7b7">B-Cell 2</text>
+
+          <text x="440" y="34" fill="#cbd5e1">X1, Y1</text>
+          <rect x="395" y="45" width="90" height="42" rx="6" fill="#131c2e" stroke="#34d399"/><text x="440" y="70" fill="#6ee7b7">B-Cell 1</text>
+
+          <text x="590" y="34" fill="#cbd5e1">X0, Y0</text>
+          <rect x="545" y="45" width="90" height="42" rx="6" fill="#131c2e" stroke="#34d399"/><text x="590" y="70" fill="#6ee7b7">B-Cell 0</text>
+
+          <text x="715" y="70" fill="#fbbf24">C0 (Carry-In)</text>
+          <line x1="715" y1="80" x2="715" y2="145" stroke="#fbbf24" stroke-width="1.5"/>
+          <line x1="715" y1="145" x2="660" y2="145" stroke="#fbbf24" stroke-width="1.5"/>
+
+          <!-- CLA Block -->
+          <rect x="80" y="122" width="580" height="58" rx="8" fill="#161d2e" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="370" y="146" fill="#38bdf8" font-size="12" font-weight="bold">CARRY LOOK-AHEAD LOGIC NETWORK (PARALLEL G &amp; P)</text>
+          <text x="370" y="166" fill="#94a3b8" font-size="10.5">Computes C1, C2, C3, C4 simultaneously in 2 gate delays</text>
+
+          <!-- G,P lines down -->
+          <line x1="140" y1="87" x2="140" y2="122" stroke="#94a3b8"/><text x="165" y="108" fill="#94a3b8" font-size="10">G3,P3</text>
+          <line x1="290" y1="87" x2="290" y2="122" stroke="#94a3b8"/><text x="315" y="108" fill="#94a3b8" font-size="10">G2,P2</text>
+          <line x1="440" y1="87" x2="440" y2="122" stroke="#94a3b8"/><text x="465" y="108" fill="#94a3b8" font-size="10">G1,P1</text>
+          <line x1="590" y1="87" x2="590" y2="122" stroke="#94a3b8"/><text x="615" y="108" fill="#94a3b8" font-size="10">G0,P0</text>
+
+          <!-- Outputs -->
+          <line x1="55" y1="150" x2="80" y2="150" stroke="#fbbf24"/><text x="38" y="154" fill="#fbbf24">C4</text>
+          <line x1="140" y1="180" x2="140" y2="215" stroke="#38bdf8"/><text x="140" y="232" fill="#e2e8f0">S3 = P3⊕C3</text>
+          <line x1="290" y1="180" x2="290" y2="215" stroke="#38bdf8"/><text x="290" y="232" fill="#e2e8f0">S2 = P2⊕C2</text>
+          <line x1="440" y1="180" x2="440" y2="215" stroke="#38bdf8"/><text x="440" y="232" fill="#e2e8f0">S1 = P1⊕C1</text>
+          <line x1="590" y1="180" x2="590" y2="215" stroke="#38bdf8"/><text x="590" y="232" fill="#e2e8f0">S0 = P0⊕C0</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">Figure B.8: 4-Bit Carry Look-Ahead Adder (CLA) Block Organization</div>
+    </div>
+    <div class="math-box">
+      G_i = X_i · Y_i &nbsp;&nbsp;|&nbsp;&nbsp; P_i = X_i ⊕ Y_i &nbsp;&nbsp;|&nbsp;&nbsp; S_i = P_i ⊕ C_i<br>
+      C1 = G0 + P0·C0<br>
+      C2 = G1 + P1·G0 + P1·P0·C0<br>
+      C3 = G2 + P2·G1 + P2·P1·G0 + P2·P1·P0·C0<br>
+      C4 = G3 + P3·G2 + P3·P2·G1 + P3·P2·P1·G0 + P3·P2·P1·P0·C0
+    </div>
+    <p>Each bit cell generates <code>G_i</code> and <code>P_i</code> in 1 gate delay; the CLA network computes all carries <code>C1–C4</code> in 2 gate levels simultaneously, eliminating carry-ripple latency.</p>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.9</span>Explain floating-point number representation using sign, exponent and mantissa with a suitable example.</div>
+      <span class="badge u2">Unit 2 • 4M</span>
+    </div>
+    <ul>
+      <li><strong>Sign Bit (S):</strong> <code>0</code> indicates positive (<code>+</code>), <code>1</code> indicates negative (<code>-</code>).</li>
+      <li><strong>Biased Exponent (E):</strong> Stores <code>e_true + Bias</code> as an unsigned integer so negative and positive exponents can be compared directly.</li>
+      <li><strong>Mantissa / Fraction (M):</strong> Holds the fractional digits of a normalized significand (<code>1.M</code> in IEEE-754 single/double precision, where the leading <code>1</code> is implicit).</li>
+    </ul>
+    <div class="math-box">
+      <strong>Example (IEEE-754 32-bit Single Precision: 1 Sign, 8 Exp [Bias=127], 23 Mantissa):</strong><br>
+      Represent -6.5_10:<br>
+      1. Binary magnitude: 6.5_10 = 110.1_2<br>
+      2. Normalize: 110.1_2 = 1.101_2 × 2^2  ⇒  e = +2, fraction M = 101000...0 (23 bits)<br>
+      3. Sign S = 1 (negative)<br>
+      4. Biased Exponent E = 2 + 127 = 129_10 = 10000001_2<br>
+      5. Encoded 32-bit word: 1 | 10000001 | 10100000000000000000000 (0xC0D00000)
+    </div>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.10</span>Explain the basic concept of instruction pipelining with a neat diagram.</div>
+      <span class="badge u3">Unit 3 • 4M</span>
+    </div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 185" width="740">
+        <rect x="10" y="10" width="760" height="165" rx="10" fill="#0d131f" stroke="#2a3954"/>
+        <g font-family="monospace" font-size="11" text-anchor="middle">
+          <text x="65" y="34" fill="#94a3b8">Instruction</text>
+          <text x="165" y="34" fill="#38bdf8">Clk 1</text>
+          <text x="245" y="34" fill="#38bdf8">Clk 2</text>
+          <text x="325" y="34" fill="#38bdf8">Clk 3</text>
+          <text x="405" y="34" fill="#38bdf8">Clk 4</text>
+          <text x="485" y="34" fill="#38bdf8">Clk 5</text>
+          <text x="565" y="34" fill="#38bdf8">Clk 6</text>
+          <text x="645" y="34" fill="#38bdf8">Clk 7</text>
+
+          <!-- I1 -->
+          <text x="65" y="62" fill="#e2e8f0">Inst 1</text>
+          <rect x="130" y="45" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="165" y="61" fill="#7dd3fc">IF</text>
+          <rect x="210" y="45" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="245" y="61" fill="#7dd3fc">ID</text>
+          <rect x="290" y="45" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="325" y="61" fill="#7dd3fc">EX</text>
+          <rect x="370" y="45" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="405" y="61" fill="#7dd3fc">MEM</text>
+          <rect x="450" y="45" width="70" height="24" rx="4" fill="#14532d"/><text x="485" y="61" fill="#6ee7b7">WB</text>
+
+          <!-- I2 -->
+          <text x="65" y="94" fill="#e2e8f0">Inst 2</text>
+          <rect x="210" y="77" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="245" y="93" fill="#7dd3fc">IF</text>
+          <rect x="290" y="77" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="325" y="93" fill="#7dd3fc">ID</text>
+          <rect x="370" y="77" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="405" y="93" fill="#7dd3fc">EX</text>
+          <rect x="450" y="77" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="485" y="93" fill="#7dd3fc">MEM</text>
+          <rect x="530" y="77" width="70" height="24" rx="4" fill="#14532d"/><text x="565" y="93" fill="#6ee7b7">WB</text>
+
+          <!-- I3 -->
+          <text x="65" y="126" fill="#e2e8f0">Inst 3</text>
+          <rect x="290" y="109" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="325" y="125" fill="#7dd3fc">IF</text>
+          <rect x="370" y="109" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="405" y="125" fill="#7dd3fc">ID</text>
+          <rect x="450" y="109" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="485" y="125" fill="#7dd3fc">EX</text>
+          <rect x="530" y="109" width="70" height="24" rx="4" fill="#1e3a5f"/><text x="565" y="125" fill="#7dd3fc">MEM</text>
+          <rect x="610" y="109" width="70" height="24" rx="4" fill="#14532d"/><text x="645" y="125" fill="#6ee7b7">WB</text>
+
+          <text x="410" y="158" fill="#94a3b8" font-size="10">Steady-state throughput = 1 instruction completed per clock cycle (starting Clk 5)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">Figure B.10: 5-Stage Instruction Pipeline Timing Diagram</div>
+    </div>
+    <p>Instruction execution is partitioned into 5 independent stages: <strong>IF</strong> (Fetch), <strong>ID</strong> (Decode/Register Read), <strong>EX</strong> (ALU Execute), <strong>MEM</strong> (Data Memory), and <strong>WB</strong> (Register Write-Back). While individual instruction latency remains 5 cycles, overlapping consecutive instructions increases steady-state throughput up to 1 instruction per cycle.</p>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.11</span>Differentiate between hardwired control and microprogrammed control with any four points.</div>
+      <span class="badge u3">Unit 3 • 4M</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Attribute</th><th>Hardwired Control Unit</th><th>Microprogrammed Control Unit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Implementation</strong></td><td>Fixed combinational logic circuits (gates, flip-flops, decoders).</td><td>Software-like microinstructions stored in Control Memory (ROM/PLA).</td></tr>
+          <tr><td><strong>2. Execution Speed</strong></td><td>Very fast (direct gate propagation).</td><td>Comparatively slower (requires control memory read per micro-step).</td></tr>
+          <tr><td><strong>3. Flexibility</strong></td><td>Rigid; modifying instructions requires hardware/wiring redesign.</td><td>Highly flexible; new instructions added by updating microcode.</td></tr>
+          <tr><td><strong>4. Architecture Fit</strong></td><td>Best suited for RISC processors (small, regular instruction set).</td><td>Best suited for CISC processors (large, complex instruction set).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.12</span>Explain single-bus organization with a neat diagram.</div>
+      <span class="badge u3">Unit 3 • 4M</span>
+    </div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 215" width="740">
+        <rect x="10" y="10" width="760" height="195" rx="10" fill="#0d131f" stroke="#2a3954"/>
+        <!-- Bus -->
+        <rect x="40" y="32" width="700" height="14" rx="4" fill="#38bdf8"/>
+        <text x="390" y="24" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">SINGLE INTERNAL PROCESSOR BUS</text>
+
+        <g font-family="monospace" font-size="11" text-anchor="middle" fill="#e2e8f0">
+          <!-- Units -->
+          <rect x="55" y="75" width="65" height="34" rx="5" fill="#131c2e" stroke="#334155"/><text x="87" y="96">PC</text>
+          <line x1="87" y1="46" x2="87" y2="75" stroke="#94a3b8"/>
+
+          <rect x="145" y="75" width="65" height="34" rx="5" fill="#131c2e" stroke="#334155"/><text x="177" y="96">MAR</text>
+          <line x1="177" y1="46" x2="177" y2="75" stroke="#94a3b8"/>
+
+          <rect x="235" y="75" width="65" height="34" rx="5" fill="#131c2e" stroke="#334155"/><text x="267" y="96">MDR</text>
+          <line x1="267" y1="46" x2="267" y2="75" stroke="#94a3b8"/>
+
+          <rect x="325" y="75" width="65" height="34" rx="5" fill="#131c2e" stroke="#334155"/><text x="357" y="96">IR</text>
+          <line x1="357" y1="46" x2="357" y2="75" stroke="#94a3b8"/>
+
+          <rect x="415" y="75" width="95" height="34" rx="5" fill="#131c2e" stroke="#334155"/><text x="462" y="96">R0 ... Rn</text>
+          <line x1="462" y1="46" x2="462" y2="75" stroke="#94a3b8"/>
+
+          <!-- Y, ALU, Z -->
+          <rect x="545" y="75" width="55" height="30" rx="5" fill="#131c2e" stroke="#fbbf24"/><text x="572" y="94" fill="#fde68a">Y</text>
+          <line x1="572" y1="46" x2="572" y2="75" stroke="#fbbf24"/>
+
+          <polygon points="555,122 655,122 640,154 570,154" fill="#1e293b" stroke="#34d399"/>
+          <text x="605" y="142" fill="#6ee7b7">ALU</text>
+          <line x1="572" y1="105" x2="585" y2="122" stroke="#94a3b8"/>
+          <line x1="635" y1="46" x2="635" y2="122" stroke="#38bdf8"/>
+
+          <rect x="575" y="166" width="60" height="26" rx="5" fill="#131c2e" stroke="#fbbf24"/><text x="605" y="183" fill="#fde68a">Z</text>
+          <line x1="605" y1="154" x2="605" y2="166" stroke="#94a3b8"/>
+          <polyline points="635,179 705,179 705,46" fill="none" stroke="#fbbf24"/>
+        </g>
+      </svg>
+      <div class="diagram-caption">Figure B.12: Single-Bus Processor Datapath Organization</div>
+    </div>
+    <p>All registers (<code>PC, MAR, MDR, IR, R0–Rn</code>) and the ALU share one common internal bus. Since only one data item can be transferred per clock cycle, two-operand ALU operations first latch operand 1 into temporary register <code>Y</code>, then place operand 2 on the bus while routing the ALU result into latch <code>Z</code> before writing back.</p>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.13</span>Explain any two types of pipeline hazards with suitable examples.</div>
+      <span class="badge u3">Unit 3 • 4M</span>
+    </div>
+    <ol>
+      <li><strong>Data Hazard (RAW — Read After Write):</strong> Occurs when an instruction tries to read a source register before a preceding instruction writes its result.
+        <div class="math-box">
+          ADD R1, R2, R3   ; writes R1 in WB stage (Cycle 5)<br>
+          SUB R4, R1, R5   ; reads R1 in ID/EX stage (Cycle 3) → stale value unless forwarded!
+        </div>
+      </li>
+      <li><strong>Control Hazard (Branch Hazard):</strong> Occurs when a branch alters <code>PC</code>, invalidating instructions already fetched sequentially into the pipeline.
+        <div class="math-box">
+          BEQ R1, R2, TARGET ; branch decision resolved in EX stage<br>
+          ADD R5, R6, R7     ; speculatively fetched next → must be flushed if branch taken
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">B.14</span>Explain the execution of a complete instruction in a processor.</div>
+      <span class="badge u3">Unit 3 • 4M</span>
+    </div>
+    <p>Control-step sequence for executing <code>ADD (R3), R1</code> (add memory word addressed by <code>R3</code> to <code>R1</code>) on a single-bus processor:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Step</th><th>Control Signals Activated</th><th>Micro-Operation Performed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">T1</td><td class="mono">PCout, MARin, Read, Select4, Add, Zin</td><td>Send PC to MAR, start instruction read, compute PC + 4 in ALU.</td></tr>
+          <tr><td class="mono">T2</td><td class="mono">Zout, PCin, Yin, WMFC</td><td>Update PC with PC + 4, wait for Memory Function Complete.</td></tr>
+          <tr><td class="mono">T3</td><td class="mono">MDRout, IRin</td><td>Load fetched instruction from MDR into Instruction Register (IR).</td></tr>
+          <tr><td class="mono">T4</td><td class="mono">R3out, MARin, Read</td><td>Place operand address from R3 into MAR and initiate memory read.</td></tr>
+          <tr><td class="mono">T5</td><td class="mono">R1out, Yin, WMFC</td><td>Copy R1 into ALU input latch Y while waiting for memory operand.</td></tr>
+          <tr><td class="mono">T6</td><td class="mono">MDRout, SelectY, Add, Zin</td><td>Add memory data (MDR) + Y in ALU and latch sum into Z.</td></tr>
+          <tr><td class="mono">T7</td><td class="mono">Zout, R1in, End</td><td>Write final sum from Z into R1 and terminate instruction cycle.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECTION C                                                 -->
+  <!-- ========================================================= -->
+  <div class="section-header" id="sec-c">
+    <h2>Section C — Long Answer Questions</h2>
+    <span class="section-meta">6 Marks Each • 11 Questions</span>
+  </div>
+
+  <div class="card" data-unit="u1">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.1</span>Explain the memory segmentation and paging mechanism of the 80386 microprocessor.</div>
+      <span class="badge u1">Unit 1 • 6M</span>
+    </div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 800 220" width="760">
+        <rect x="10" y="10" width="780" height="200" rx="10" fill="#0d131f" stroke="#2a3954"/>
+        <g font-family="monospace" font-size="11" text-anchor="middle">
+          <rect x="25" y="75" width="155" height="65" rx="6" fill="#131c2e" stroke="#38bdf8"/>
+          <text x="102" y="98" fill="#7dd3fc" font-weight="bold">Logical Address</text>
+          <text x="102" y="116" fill="#cbd5e1" font-size="10">16b Selector + 32b Offset</text>
+
+          <line x1="180" y1="107" x2="215" y2="107" stroke="#38bdf8" stroke-width="1.8"/>
+
+          <rect x="215" y="45" width="185" height="125" rx="8" fill="#131c2e" stroke="#a78bfa"/>
+          <text x="307" y="68" fill="#c4b5fd" font-weight="bold">SEGMENTATION UNIT</text>
+          <text x="307" y="88" fill="#cbd5e1" font-size="10">• Indexes GDT / LDT</text>
+          <text x="307" y="106" fill="#cbd5e1" font-size="10">• Limit &amp; Ring Checks</text>
+          <text x="307" y="124" fill="#cbd5e1" font-size="10">• Base32 + Offset32</text>
+          <text x="307" y="148" fill="#fbbf24" font-size="10">→ 32-bit Linear Address</text>
+
+          <line x1="400" y1="107" x2="435" y2="107" stroke="#38bdf8" stroke-width="1.8"/>
+
+          <rect x="435" y="45" width="195" height="125" rx="8" fill="#131c2e" stroke="#34d399"/>
+          <text x="532" y="68" fill="#6ee7b7" font-weight="bold">PAGING UNIT (PG=1)</text>
+          <text x="532" y="88" fill="#cbd5e1" font-size="10">[31:22] Dir Index (10b)</text>
+          <text x="532" y="106" fill="#cbd5e1" font-size="10">[21:12] Page Table (10b)</text>
+          <text x="532" y="124" fill="#cbd5e1" font-size="10">[11:0]  Page Offset (12b)</text>
+          <text x="532" y="148" fill="#fbbf24" font-size="10">Uses CR3 + 32-entry TLB</text>
+
+          <line x1="630" y1="107" x2="660" y2="107" stroke="#38bdf8" stroke-width="1.8"/>
+
+          <rect x="660" y="75" width="115" height="65" rx="6" fill="#131c2e" stroke="#fbbf24"/>
+          <text x="717" y="98" fill="#fde68a" font-weight="bold">Physical Addr</text>
+          <text x="717" y="116" fill="#cbd5e1" font-size="10">32-bit (4 GB)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">Figure C.1: Two-Stage Address Translation in 80386 (Segmentation + Paging)</div>
+    </div>
+    <ul>
+      <li><strong>1. Memory Segmentation:</strong> Organizes programs into logical variable-sized modules (code, data, stack). A 16-bit <em>Segment Selector</em> (13-bit index, TI bit for GDT/LDT, 2-bit RPL) fetches an <strong>8-byte Segment Descriptor</strong> containing a 32-bit Base Address, 20-bit Limit (with Granularity bit <code>G</code> scaling up to 4 GB), and Access Rights. The segmentation unit validates privilege/bounds and adds <code>Segment Base + 32-bit Offset</code> to produce a <strong>32-bit Linear Address</strong>.</li>
+      <li><strong>2. Memory Paging:</strong> When enabled (<code>PG = 1</code> in <code>CR0</code>), paging divides the 4 GB linear space into fixed <strong>4 KB pages</strong> to eliminate external fragmentation and support demand-paged virtual memory:
+        <ul>
+          <li><strong>Bits [31:22] (10 bits):</strong> Index into the 1024-entry <em>Page Directory</em> (base held in <code>CR3</code>).</li>
+          <li><strong>Bits [21:12] (10 bits):</strong> Index into the 1024-entry <em>Page Table</em> to retrieve the 20-bit physical frame address.</li>
+          <li><strong>Bits [11:0] (12 bits):</strong> Byte offset within the 4 KB physical frame.</li>
+          <li>An on-chip <strong>Page Translation Cache (TLB)</strong> caches the 32 most recent page translations for single-cycle hits.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.2</span>Explain the algorithm for multiplication of positive binary numbers using the add-and-shift method with a suitable example.</div>
+      <span class="badge u2">Unit 2 • 6M</span>
+    </div>
+    <div class="math-box">
+      <strong>Algorithm (n-bit Unsigned Multiplication):</strong><br>
+      Step 1: Initialize A ← 0 (n bits), C ← 0 (1 bit), Q ← Multiplier (n bits), M ← Multiplicand (n bits), Count ← n.<br>
+      Step 2: Check LSB of Multiplier (Q_0):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• If Q_0 == 1, compute (C, A) ← A + M.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• If Q_0 == 0, add 0 (no change to C, A).<br>
+      Step 3: Logical Shift Right combined register (C, A, Q) by 1 bit:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Q[i] ← Q[i+1], Q[n-1] ← A[0], A[i] ← A[i+1], A[n-1] ← C, C ← 0.<br>
+      Step 4: Decrement Count ← Count - 1. If Count != 0, repeat from Step 2.<br>
+      Step 5: Stop. The 2n-bit product resides in (A, Q).
+    </div>
+    <p><strong>Worked Example:</strong> <code>M = 1101_2 (13)</code>, <code>Q = 1011_2 (11)</code>, <code>n = 4</code>:</p>
+    <ul>
+      <li><strong>Init:</strong> <code>C=0, A=0000, Q=1011, Count=4</code></li>
+      <li><strong>Pass 1 (Q0=1):</strong> <code>A = 0000 + 1101 = 1101 (C=0)</code> → Shift right: <code>C=0, A=0110, Q=1101 (Count=3)</code></li>
+      <li><strong>Pass 2 (Q0=1):</strong> <code>A = 0110 + 1101 = 0011 (C=1)</code> → Shift right: <code>C=0, A=1001, Q=1110 (Count=2)</code></li>
+      <li><strong>Pass 3 (Q0=0):</strong> No add → Shift right: <code>C=0, A=0100, Q=1111 (Count=1)</code></li>
+      <li><strong>Pass 4 (Q0=1):</strong> <code>A = 0100 + 1101 = 0001 (C=1)</code> → Shift right: <code>C=0, A=1000, Q=1111 (Count=0)</code></li>
+      <li><strong>Output:</strong> <code>(A, Q) = 1000 1111_2 = 128 + 8 + 4 + 2 + 1 = 143_10</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.3</span>Explain the design and working of a carry look-ahead adder with a neat diagram.</div>
+      <span class="badge u2">Unit 2 • 6M</span>
+    </div>
+    <p>Refer to <strong>Figure B.8</strong> above for the 4-bit CLA block layout. Full design &amp; hierarchical architecture:</p>
+    <ul>
+      <li><strong>Boolean Formulation:</strong> At stage <code>i</code>, a carry-out <code>C_(i+1) = X_i Y_i + (X_i ⊕ Y_i) C_i = G_i + P_i C_i</code>, where <code>G_i = X_i · Y_i</code> (Carry Generate) and <code>P_i = X_i ⊕ Y_i</code> (Carry Propagate).</li>
+      <li><strong>Two-Level Carry Expansion:</strong> Substituting recursively eliminates intermediate carry ripple:
+        <ul>
+          <li><code>C1 = G0 + P0·C0</code></li>
+          <li><code>C2 = G1 + P1·G0 + P1·P0·C0</code></li>
+          <li><code>C3 = G2 + P2·G1 + P2·P1·G0 + P2·P1·P0·C0</code></li>
+          <li><code>C4 = G3 + P3·G2 + P3·P2·G1 + P3·P2·P1·G0 + P3·P2·P1·P0·C0</code></li>
+        </ul>
+      </li>
+      <li><strong>Gate-Delay Analysis:</strong> <code>G_i, P_i</code> settle in <code>1Δ</code>; all <code>C_i</code> settle in <code>2Δ</code> (AND-OR); sums <code>S_i = P_i ⊕ C_i</code> settle in <code>1Δ</code> → total 4-bit addition in <strong>4 gate delays</strong> instead of <code>2n + 1 = 9</code> delays.</li>
+      <li><strong>Hierarchical 16/32-Bit Expansion:</strong> Fan-in limits restrict single-level CLA to 4 bits. Wider adders cascade 4-bit CLA modules using <em>Group Generate</em> (<code>G* = G3 + P3G2 + P3P2G1 + P3P2P1G0</code>) and <em>Group Propagate</em> (<code>P* = P3P2P1P0</code>) fed into a second-level CLA generator.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.4</span>Perform signed binary addition and subtraction using 2's complement representation with suitable examples.</div>
+      <span class="badge u2">Unit 2 • 6M</span>
+    </div>
+    <p><strong>Rules:</strong> In <code>n</code>-bit 2's complement, positive numbers start with <code>0</code> and negative numbers are obtained by inverting all bits and adding <code>1</code>. Subtraction <code>A - B</code> is computed as <code>A + (-B)_2</code>. Discard carry-out <code>C_n</code>; overflow occurs iff <code>C_n ⊕ C_(n-1) = 1</code>.</p>
+    <div class="grid-2">
+      <div class="mini-panel">
+        <h4>Case 1: Signed Addition (+11) + (-6) [5-bit]</h4>
+        <div class="math-box">
+          (+11) = 01011_2<br>
+          (+6)  = 00110_2 ⇒ (-6) = 11001 + 1 = 11010_2<br><br>
+            0 1 0 1 1   (+11)<br>
+          + 1 1 0 1 0   (-6)<br>
+          -----------<br>
+          1 0 0 1 0 1   (Drop C5=1; V=1⊕1=0)<br>
+          Result = 00101_2 = +5_10
+        </div>
+      </div>
+      <div class="mini-panel">
+        <h4>Case 2: Signed Subtraction (-7) - (-4) [5-bit]</h4>
+        <div class="math-box">
+          (-7) = 11001_2; (-4) = 11100_2<br>
+          2's comp of (-4) = (+4) = 00100_2<br><br>
+            1 1 0 0 1   (-7)<br>
+          + 0 0 1 0 0   (+4)<br>
+          -----------<br>
+          0 1 1 1 0 1   (C5=0, C4=0 ⇒ V=0)<br>
+          11101_2 → -(00010+1) = -00011_2 = -3_10
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.5</span>Explain signed operand multiplication with a suitable example.</div>
+      <span class="badge u2">Unit 2 • 6M</span>
+    </div>
+    <p><strong>Booth's Multiplication Algorithm</strong> multiplies signed 2's complement numbers uniformly by recoding bit pairs <code>(Q_0, Q_-1)</code> across <code>n</code> cycles using Arithmetic Shift Right (ASHR):</p>
+    <ul>
+      <li><code>(Q_0, Q_-1) = 10</code>: Subtract multiplicand (<code>A ← A - M</code>) — start of a string of <code>1</code>s.</li>
+      <li><code>(Q_0, Q_-1) = 01</code>: Add multiplicand (<code>A ← A + M</code>) — end of a string of <code>1</code>s.</li>
+      <li><code>(Q_0, Q_-1) = 00</code> or <code>11</code>: No arithmetic operation — middle of uniform bits.</li>
+      <li>Always perform <strong>ASHR</strong> on <code>(A, Q, Q_-1)</code> (replicating sign bit <code>A_(n-1)</code>).</li>
+    </ul>
+    <p><strong>Example:</strong> Multiply <code>M = -5 (1011_2)</code> by <code>Q = +3 (0011_2)</code> with <code>n = 4</code> (<code>-M = +5 = 0101_2</code>):</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cycle</th><th class="mono">(Q0, Q-1)</th><th>Operation</th><th class="mono">A</th><th class="mono">Q</th><th class="mono">Q-1</th><th class="mono">Count</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Init</td><td class="mono">—</td><td>Initialize registers</td><td class="mono">0000</td><td class="mono">0011</td><td class="mono">0</td><td class="mono">4</td></tr>
+          <tr><td>1</td><td class="mono">10</td><td>A ← A - M (0000 + 0101)<br>ASHR (A, Q, Q-1)</td><td class="mono">0101<br>0010</td><td class="mono">0011<br>1001</td><td class="mono">0<br>1</td><td class="mono">4<br>3</td></tr>
+          <tr><td>2</td><td class="mono">11</td><td>No arithmetic op<br>ASHR (A, Q, Q-1)</td><td class="mono">0010<br>0001</td><td class="mono">1001<br>0100</td><td class="mono">1<br>1</td><td class="mono">3<br>2</td></tr>
+          <tr><td>3</td><td class="mono">01</td><td>A ← A + M (0001 + 1011)<br>ASHR (A, Q, Q-1)</td><td class="mono">1100<br>1110</td><td class="mono">0100<br>0010</td><td class="mono">1<br>0</td><td class="mono">2<br>1</td></tr>
+          <tr><td>4</td><td class="mono">00</td><td>No arithmetic op<br>ASHR (A, Q, Q-1)</td><td class="mono">1110<br>1111</td><td class="mono">0010<br>0001</td><td class="mono">0<br>0</td><td class="mono">1<br>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Result:</strong> <code>(A, Q) = 1111 0001_2</code> → 2's complement is <code>-0000 1111_2 = -15_10</code> (<code>-5 × 3 = -15</code>).</p>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.6</span>Explain floating-point representation and floating-point arithmetic operations with a suitable example.</div>
+      <span class="badge u2">Unit 2 • 6M</span>
+    </div>
+    <ul>
+      <li><strong>Format:</strong> <code>(-1)^S × (1.M) × 2^(E - Bias)</code> (IEEE-754 Single Precision: 1-bit Sign, 8-bit Exponent with Bias 127, 23-bit Mantissa; Double Precision: 1-bit Sign, 11-bit Exponent with Bias 1023, 52-bit Mantissa).</li>
+      <li><strong>Addition / Subtraction Algorithm:</strong>
+        <ol>
+          <li><em>Exponent Alignment:</em> Shift the mantissa of the smaller-exponent operand right by <code>|E1 - E2|</code> bits and increment its exponent to match the larger exponent.</li>
+          <li><em>Significand Add/Sub:</em> Add or subtract the aligned mantissas based on operand signs.</li>
+          <li><em>Normalization &amp; Rounding:</em> Shift right and increment exponent on mantissa overflow, or shift left and decrement exponent until the leading bit is <code>1</code>; round to mantissa precision.</li>
+        </ol>
+      </li>
+      <li><strong>Multiplication / Division Rules:</strong> Multiply/divide mantissas, add/subtract true exponents (<code>E_res = E1 + E2 - Bias</code> for multiplication; <code>E1 - E2 + Bias</code> for division), set sign <code>S1 ⊕ S2</code>, and normalize.</li>
+    </ul>
+    <div class="math-box">
+      <strong>Example — Floating-Point Addition: A = 1.100_2 × 2^3 (12.0) + B = 1.010_2 × 2^1 (2.5)</strong><br>
+      1. Align exponents (ΔE = 3 - 1 = 2): B becomes 0.0101_2 × 2^3<br>
+      2. Add mantissas: 1.1000_2 + 0.0101_2 = 1.1101_2<br>
+      3. Normalize: Already normalized (leading 1) ⇒ Sum = 1.1101_2 × 2^3 = 1110.1_2 = 14.5_10
+    </div>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.7</span>Explain the organization and working of a hardwired control unit with a neat diagram.</div>
+      <span class="badge u3">Unit 3 • 6M</span>
+    </div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 230" width="740">
+        <rect x="10" y="10" width="760" height="210" rx="10" fill="#0d131f" stroke="#2a3954"/>
+        <g font-family="monospace" font-size="11" text-anchor="middle">
+          <rect x="35" y="30" width="140" height="40" rx="6" fill="#131c2e" stroke="#38bdf8"/><text x="105" y="54" fill="#7dd3fc">Clock &amp; Reset</text>
+          <rect x="35" y="95" width="140" height="46" rx="6" fill="#131c2e" stroke="#34d399"/><text x="105" y="116" fill="#6ee7b7">Step Counter</text><text x="105" y="132" fill="#94a3b8" font-size="9.5">(T1, T2, ..., Tn)</text>
+          <rect x="35" y="162" width="140" height="42" rx="6" fill="#131c2e" stroke="#fbbf24"/><text x="105" y="187" fill="#fde68a">Condition Flags</text>
+
+          <line x1="105" y1="70" x2="105" y2="95" stroke="#38bdf8"/>
+
+          <rect x="235" y="30" width="170" height="40" rx="6" fill="#131c2e" stroke="#a78bfa"/><text x="320" y="54" fill="#c4b5fd">Instruction Reg (IR)</text>
+          <rect x="235" y="95" width="170" height="46" rx="6" fill="#131c2e" stroke="#a78bfa"/><text x="320" y="116" fill="#c4b5fd">Instruction Decoder</text><text x="320" y="132" fill="#94a3b8" font-size="9.5">(INS1 ... INSm)</text>
+          <line x1="320" y1="70" x2="320" y2="95" stroke="#a78bfa"/>
+
+          <!-- Combinational Matrix -->
+          <rect x="465" y="45" width="175" height="145" rx="8" fill="#161d2e" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="552" y="95" fill="#38bdf8" font-weight="bold">COMBINATIONAL</text>
+          <text x="552" y="115" fill="#38bdf8" font-weight="bold">CONTROL LOGIC</text>
+          <text x="552" y="138" fill="#94a3b8" font-size="10">(AND-OR Gate Matrix)</text>
+
+          <line x1="175" y1="118" x2="465" y2="118" stroke="#34d399"/>
+          <line x1="175" y1="180" x2="465" y2="165" stroke="#fbbf24"/>
+          <line x1="405" y1="118" x2="465" y2="95" stroke="#a78bfa"/>
+
+          <!-- Outputs -->
+          <line x1="640" y1="90" x2="735" y2="90" stroke="#38bdf8"/><text x="695" y="82" fill="#e2e8f0" font-size="10">PCin, MARin</text>
+          <line x1="640" y1="120" x2="735" y2="120" stroke="#38bdf8"/><text x="695" y="112" fill="#e2e8f0" font-size="10">Read, Write</text>
+          <line x1="640" y1="150" x2="735" y2="150" stroke="#38bdf8"/><text x="695" y="142" fill="#e2e8f0" font-size="10">ALUop, Zin</text>
+          <polyline points="552,190 552,208 205,208 205,135 175,135" fill="none" stroke="#f87171"/>
+          <text x="380" y="203" fill="#fca5a5" font-size="9.5">End Signal (Resets Step Counter)</text>
+        </g>
+      </svg>
+      <div class="diagram-caption">Figure C.7: Hardwired Control Unit Organization</div>
+    </div>
+    <ul>
+      <li><strong>Instruction Decoder:</strong> Decodes the opcode in <code>IR</code> into mutually exclusive instruction lines (<code>INS_1 ... INS_m</code>).</li>
+      <li><strong>Control Step Counter:</strong> Generates sequential timing pulses (<code>T_1, T_2, ..., T_n</code>) synchronized to the system clock; resets to <code>T_1</code> when <code>End</code> is asserted.</li>
+      <li><strong>Combinational Logic Matrix:</strong> Synthesizes Boolean equations for every control signal, e.g., <code>Zin = T1 + T6·ADD + T5·BR</code>, incorporating status flags (Zero, Carry, Sign) and external signals (<code>WMFC</code>, Interrupts).</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.8</span>Explain microprogrammed control design and microprogram sequencing.</div>
+      <span class="badge u3">Unit 3 • 6M</span>
+    </div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 195" width="740">
+        <rect x="10" y="10" width="760" height="175" rx="10" fill="#0d131f" stroke="#2a3954"/>
+        <g font-family="monospace" font-size="11" text-anchor="middle">
+          <rect x="30" y="35" width="125" height="36" rx="6" fill="#131c2e" stroke="#a78bfa"/><text x="92" y="57" fill="#c4b5fd">IR (Opcode)</text>
+          <rect x="30" y="115" width="125" height="36" rx="6" fill="#131c2e" stroke="#fbbf24"/><text x="92" y="137" fill="#fde68a">Flags / Ext</text>
+
+          <rect x="205" y="45" width="165" height="100" rx="8" fill="#131c2e" stroke="#38bdf8"/>
+          <text x="287" y="82" fill="#7dd3fc" font-weight="bold">Microprogram</text>
+          <text x="287" y="100" fill="#7dd3fc" font-weight="bold">Sequencer &amp; uPC</text>
+          <text x="287" y="122" fill="#94a3b8" font-size="9.5">(uPC+1 / Branch / Map)</text>
+
+          <line x1="155" y1="53" x2="205" y2="75" stroke="#a78bfa"/>
+          <line x1="155" y1="133" x2="205" y2="115" stroke="#fbbf24"/>
+          <line x1="370" y1="95" x2="415" y2="95" stroke="#38bdf8"/>
+
+          <rect x="415" y="45" width="145" height="100" rx="8" fill="#131c2e" stroke="#34d399"/>
+          <text x="487" y="90" fill="#6ee7b7" font-weight="bold">Control Memory</text>
+          <text x="487" y="110" fill="#94a3b8" font-size="10">(ROM / PLA)</text>
+
+          <line x1="560" y1="95" x2="600" y2="95" stroke="#34d399"/>
+
+          <rect x="600" y="45" width="145" height="100" rx="8" fill="#131c2e" stroke="#38bdf8"/>
+          <text x="672" y="75" fill="#e2e8f0" font-weight="bold">Micro-IR (uIR)</text>
+          <text x="672" y="98" fill="#7dd3fc" font-size="10">Control Word</text>
+          <text x="672" y="122" fill="#fbbf24" font-size="10">Next-Addr Field</text>
+          <polyline points="672,145 672,168 287,168 287,145" fill="none" stroke="#fbbf24"/>
+        </g>
+      </svg>
+      <div class="diagram-caption">Figure C.8: Microprogrammed Control Unit &amp; Sequencer</div>
+    </div>
+    <ul>
+      <li><strong>Control Design (Horizontal vs. Vertical):</strong>
+        <ul>
+          <li><em>Horizontal Microprogramming:</em> Dedicated bit per control line (wide microinstructions, high parallelism, zero decoding delay).</li>
+          <li><em>Vertical Microprogramming:</em> Encoded control fields (compact memory footprint, lower parallelism, requires external decoders).</li>
+        </ul>
+      </li>
+      <li><strong>Microprogram Sequencing Mechanisms:</strong>
+        <ol>
+          <li><em>Increment (<code>uPC ← uPC + 1</code>):</em> Default sequential step within a micro-routine.</li>
+          <li><em>Opcode Mapping:</em> Maps the machine instruction opcode in <code>IR</code> to the starting micro-address of its execution routine.</li>
+          <li><em>Conditional Branching:</em> Selects either <code>uPC + 1</code> or the <code>Next-Address</code> field from <code>uIR</code> based on condition flags (Zero, Carry, Sign).</li>
+          <li><em>Micro-Subroutines:</em> Uses a micro-stack/return register to share common routines (e.g., effective address calculation).</li>
+        </ol>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.9</span>Explain instruction pipelining with a neat diagram. Discuss its advantages and limitations.</div>
+      <span class="badge u3">Unit 3 • 6M</span>
+    </div>
+    <p>Refer to <strong>Figure B.10</strong> for the 5-stage pipeline timing diagram. In a <code>k</code>-stage pipeline executing <code>n</code> instructions, total cycles = <code>k + (n - 1)</code>, giving an ideal speedup <code>S = (n·k) / (k + n - 1) → k</code> as <code>n → ∞</code>.</p>
+    <div class="grid-2">
+      <div class="mini-panel">
+        <h4>Advantages</h4>
+        <ul>
+          <li><strong>Higher Throughput:</strong> Completes up to 1 instruction per cycle in steady state.</li>
+          <li><strong>Higher Clock Frequency:</strong> Shorter combinational critical path per stage allows faster clocks.</li>
+          <li><strong>Concurrent Resource Utilization:</strong> Fetch, decode, ALU, and memory operate in parallel.</li>
+        </ul>
+      </div>
+      <div class="mini-panel">
+        <h4>Limitations</h4>
+        <ul>
+          <li><strong>Pipeline Hazards:</strong> Data, structural, and control hazards insert stall bubbles or flushes.</li>
+          <li><strong>Latch Overhead &amp; Skew:</strong> Inter-stage registers add setup/hold latency and power cost.</li>
+          <li><strong>Stage Imbalance &amp; Interrupts:</strong> Clock period is bounded by the slowest stage; precise exceptions are complex.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.10</span>Explain data, structural and control hazards in instruction pipelining with suitable examples.</div>
+      <span class="badge u3">Unit 3 • 6M</span>
+    </div>
+    <ol>
+      <li><strong>Data Hazards (Operand Dependencies):</strong>
+        <ul>
+          <li><em>RAW (Read After Write — True Dependency):</em> <code>ADD R1, R2, R3</code> followed by <code>SUB R4, R1, R5</code>; <code>SUB</code> needs <code>R1</code> before <code>ADD</code> writes back. Mitigated via <strong>forwarding/bypassing</strong> or stalling.</li>
+          <li><em>WAR (Write After Read) &amp; WAW (Write After Write):</em> Occur in out-of-order/superscalar pipelines; mitigated via register renaming.</li>
+        </ul>
+      </li>
+      <li><strong>Structural Hazards (Resource Conflicts):</strong>
+        <ul>
+          <li>Occur when two instructions need the same hardware unit simultaneously—e.g., <code>LW R1, 0(R2)</code> in <code>MEM</code> stage colliding with <code>ADD R3, R4, R5</code> in <code>IF</code> stage on a single-port unified memory. Resolved by separate I-cache and D-cache.</li>
+        </ul>
+      </li>
+      <li><strong>Control Hazards (Branch/Jump Dependencies):</strong>
+        <ul>
+          <li>Occur when <code>BEQ R1, R2, LABEL</code> changes <code>PC</code> in <code>EX</code>, invalidating sequentially fetched instructions behind it. Mitigated via dynamic branch prediction, Branch Target Buffers (BTB), or flushing.</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">C.11</span>Explain single-bus and multiple-bus organization of a processor.</div>
+      <span class="badge u3">Unit 3 • 6M</span>
+    </div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 780 235" width="740">
+        <rect x="10" y="10" width="760" height="215" rx="10" fill="#0d131f" stroke="#2a3954"/>
+        <!-- 3 Buses -->
+        <rect x="70" y="25" width="12" height="185" rx="3" fill="#38bdf8"/><text x="76" y="18" fill="#38bdf8" font-family="monospace" font-size="11" text-anchor="middle">Bus A</text>
+        <rect x="145" y="25" width="12" height="185" rx="3" fill="#34d399"/><text x="151" y="18" fill="#34d399" font-family="monospace" font-size="11" text-anchor="middle">Bus B</text>
+        <rect x="695" y="25" width="12" height="185" rx="3" fill="#fbbf24"/><text x="701" y="18" fill="#fbbf24" font-family="monospace" font-size="11" text-anchor="middle">Bus C</text>
+
+        <g font-family="monospace" font-size="11" text-anchor="middle" fill="#e2e8f0">
+          <rect x="330" y="30" width="180" height="32" rx="5" fill="#131c2e" stroke="#334155"/><text x="420" y="50">PC &amp; Incrementer</text>
+          <line x1="157" y1="46" x2="330" y2="46" stroke="#34d399"/><line x1="510" y1="46" x2="695" y2="46" stroke="#fbbf24"/>
+
+          <rect x="330" y="75" width="180" height="36" rx="5" fill="#131c2e" stroke="#334155"/><text x="420" y="97">Register File</text>
+          <line x1="82" y1="86" x2="330" y2="86" stroke="#38bdf8"/><line x1="157" y1="100" x2="330" y2="100" stroke="#34d399"/><line x1="510" y1="93" x2="695" y2="93" stroke="#fbbf24"/>
+
+          <polygon points="365,126 475,126 458,162 382,162" fill="#1e293b" stroke="#38bdf8"/><text x="420" y="148" fill="#7dd3fc">ALU</text>
+          <line x1="82" y1="135" x2="365" y2="135" stroke="#38bdf8"/><line x1="157" y1="152" x2="375" y2="152" stroke="#34d399"/><line x1="467" y1="144" x2="695" y2="144" stroke="#fbbf24"/>
+
+          <rect x="330" y="176" width="180" height="32" rx="5" fill="#131c2e" stroke="#334155"/><text x="420" y="196">IR / MDR / MAR</text>
+          <line x1="82" y1="192" x2="330" y2="192" stroke="#38bdf8"/><line x1="510" y1="192" x2="695" y2="192" stroke="#fbbf24"/>
+        </g>
+      </svg>
+      <div class="diagram-caption">Figure C.11: Three-Bus Processor Datapath Organization</div>
+    </div>
+    <ul>
+      <li><strong>Single-Bus Organization:</strong> All units share one internal data path. Simple and low-area, but requires extra clock cycles and temporary latches (<code>Y</code> and <code>Z</code>) because only one transfer occurs per cycle.</li>
+      <li><strong>Multiple-Bus Organization (Three-Bus Datapath):</strong> Provides two source buses (<code>Bus A</code>, <code>Bus B</code>) feeding the ALU inputs and one destination bus (<code>Bus C</code>) carrying the ALU output back to registers. An instruction like <code>ADD R4, R5, R6</code> executes in a <strong>single clock cycle</strong> (<code>R4 → Bus A</code>, <code>R5 → Bus B</code>, <code>ALUadd → Bus C → R6</code>), greatly reducing CPI at the cost of extra wiring and multiplexers.</li>
+    </ul>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LECTURE COMPENDIUM (EVERYTHING AVAILABLE IN NOTEBOOK)     -->
+  <!-- ========================================================= -->
+  <div class="section-header" id="notes-compendium">
+    <h2>Complete Lecture Compendium (Additional Topics &amp; Worked Traces)</h2>
+    <span class="section-meta">Full Coverage of All Notebook Sources</span>
+  </div>
+
+  <div class="card" data-unit="u1">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">L.1</span>80386DX vs. 80386SX &amp; 132-Pin Signal Summary</div>
+      <span class="badge extra">Unit 1 • Lecture Notes</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Intel 80386DX</th><th>Intel 80386SX</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>External Address / Data Bus</strong></td><td>32-bit Address Bus &amp; 32-bit Data Bus</td><td>24-bit Address Bus &amp; 16-bit Data Bus</td></tr>
+          <tr><td><strong>Physical Memory / Fetch Width</strong></td><td>4 GB Physical Memory • Fetches 4 bytes/cycle</td><td>16 MB Physical Memory • Fetches 2 bytes/cycle</td></tr>
+          <tr><td><strong>Package</strong></td><td>132-pin Ceramic PGA</td><td>100-pin Flat Quad Pack</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Key 80386DX Pins:</strong> <code>CLK2</code> (2× system clock), <code>A2–A31</code> + <code>BE0#–BE3#</code> (32-bit byte-bank addressing across <strong>4 memory banks</strong>), <code>D0–D31</code> (32-bit data), <code>W/R#</code> (Write/Read), <code>D/C#</code> (Data/Control), <code>M/IO#</code> (Memory/IO), <code>LOCK#</code> (bus lock), <code>ADS#</code> (Address Status), <code>NA#</code> (Next Address pipelining), <code>BS16#</code> (16-bit bus size), <code>READY#</code>, <code>HOLD/HLDA</code> (DMA arbitration), <code>INTR/NMI/RESET</code>, and <code>PEREQ/BUSY#/ERROR#</code> (80387 coprocessor).</li>
+      <li><strong>Quick Self-Check Quiz:</strong>
+        <div>
+          <span class="quiz-opt" onclick="checkQuiz(this, false)">Q1: 80386 accesses 2 banks</span>
+          <span class="quiz-opt" onclick="checkQuiz(this, true)">Q1: 80386 accesses 4 banks (BE0#–BE3#)</span>
+          <span class="quiz-opt" onclick="checkQuiz(this, false)">Q2: 80386DX has 16b data &amp; 32b addr</span>
+          <span class="quiz-opt" onclick="checkQuiz(this, true)">Q2: 80386DX has 32b data &amp; 32b addr</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u1">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">L.2</span>RISC Design Principles &amp; Stored-Program Execution Cycle</div>
+      <span class="badge extra">Unit 1 &amp; 3 • Lecture Notes</span>
+    </div>
+    <ul>
+      <li><strong>RISC Architectural Characteristics:</strong> Fixed-length instructions with 3–5 simple addressing modes; strictly Load/Store memory architecture; large register file for fast context switching; hardwired control executing most instructions in 1 cycle; single-chip VLSI integration yielding higher clock rate, lower CPI, and higher MIPS.</li>
+      <li><strong>Stored-Program Execution Cycle (Von Neumann CPU–RAM–Buses):</strong> To execute <code>LOAD A1→R1</code>, <code>LOAD A2→R2</code>, <code>R1+R2→R3</code>, <code>STORE R3→A3</code>: the Control Unit drives the <em>Address Bus</em> (selecting <code>A1/A2/A3</code>), <em>Control Bus</em> (<code>READ/STORE</code>), and <em>Data Bus</em> to move operands between RAM and CPU Registers while the ALU computes <code>2 + 5 = 7</code>.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-unit="u2">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">L.3</span>Binary Division Algorithms: Restoring &amp; Non-Restoring (11 ÷ 3 Trace)</div>
+      <span class="badge extra">Unit 2 • Lecture Notes</span>
+    </div>
+    <div class="grid-2">
+      <div class="mini-panel">
+        <h4>Restoring Division Steps</h4>
+        <ol>
+          <li>Init <code>A=0, Q=Dividend, M=Divisor, N=bits</code>.</li>
+          <li>Shift Left <code>(A, Q)</code> by 1 bit.</li>
+          <li>Compute <code>A ← A - M</code>.</li>
+          <li>If MSB of <code>A == 1</code>: set <code>Q[0] = 0</code> and <strong>Restore</strong> <code>A ← A + M</code>; else set <code>Q[0] = 1</code>.</li>
+          <li>Decrement <code>N</code>; repeat until <code>N = 0</code>. Quotient in <code>Q</code>, Remainder in <code>A</code>.</li>
+        </ol>
+      </div>
+      <div class="mini-panel">
+        <h4>Non-Restoring Division Steps</h4>
+        <ol>
+          <li>Init <code>A=0, Q=Dividend, M=Divisor, N=bits</code>.</li>
+          <li>If sign bit of <code>A == 1</code>: Shift Left <code>AQ</code>, <code>A ← A + M</code>; else Shift Left <code>AQ</code>, <code>A ← A - M</code>.</li>
+          <li>If sign bit of <code>A == 1</code>: <code>Q[0] = 0</code>; else <code>Q[0] = 1</code>.</li>
+          <li>Decrement <code>N</code>; repeat while <code>N != 0</code>.</li>
+          <li>Final correction: if sign bit of <code>A == 1</code>, <code>A ← A + M</code>.</li>
+        </ol>
+      </div>
+    </div>
+    <p><strong>Worked Non-Restoring Trace:</strong> Divide <code>Q = 11 (1011_2)</code> by <code>M = 3 (00011_2)</code>, <code>-M = 11101_2</code>, <code>N = 4</code>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th class="mono">N</th><th class="mono">A (5-bit)</th><th class="mono">Q (4-bit)</th><th>Operation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">4</td><td class="mono">00000</td><td class="mono">1011</td><td>Initialize (M = 00011, -M = 11101)</td></tr>
+          <tr><td class="mono">3</td><td class="mono">11110</td><td class="mono">0110</td><td>SL AQ (00001 011_) → A = A - M (11110) → MSB=1 ⇒ Q[0]=0</td></tr>
+          <tr><td class="mono">2</td><td class="mono">11111</td><td class="mono">1100</td><td>SL AQ (11100 110_) → A = A + M (11111) → MSB=1 ⇒ Q[0]=0</td></tr>
+          <tr><td class="mono">1</td><td class="mono">00010</td><td class="mono">1001</td><td>SL AQ (11111 100_) → A = A + M (00010) → MSB=0 ⇒ Q[0]=1</td></tr>
+          <tr><td class="mono">0</td><td class="mono">00010</td><td class="mono">0011</td><td>SL AQ (00101 001_) → A = A - M (00010) → MSB=0 ⇒ Q[0]=1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Result:</strong> Quotient <code>Q = 0011_2 = 3_10</code>, Remainder <code>A = 00010_2 = 2_10</code> (<code>11 = 3 × 3 + 2</code>).</p>
+  </div>
+
+  <div class="card" data-unit="u3">
+    <div class="card-top">
+      <div class="q-title"><span class="q-num">L.4</span>Pipelined Datapath Modifications &amp; Superscalar Execution</div>
+      <span class="badge extra">Unit 3 • Lecture Notes</span>
+    </div>
+    <ul>
+      <li><strong>Datapath Modifications for Pipelining:</strong> Separate Instruction Cache &amp; Data Cache (eliminating structural fetch/data collisions), separate <code>IMAR</code> and <code>DMAR</code>, separate <code>MDR/Read</code> and <code>MDR/Write</code>, inter-stage buffers at ALU inputs/outputs, an instruction queue, and a control signal pipeline register.</li>
+      <li><strong>Superscalar Execution:</strong> While scalar pipelining caps throughput at <strong>1 instruction/cycle</strong>, superscalar processors include <strong>multiple execution units</strong> and wide cache paths to fetch, decode, and issue <strong>multiple instructions simultaneously in the same clock cycle</strong> (throughput &gt; 1 instruction/cycle, CPI &lt; 1).</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card');
+  let activeUnit = 'all';
+
+  function applyFilters() {
+    const q = searchInput.value.toLowerCase().trim();
+    cards.forEach(card => {
+      const unit = card.getAttribute('data-unit');
+      const unitMatch = activeUnit === 'all' || unit === 'all' || unit === activeUnit;
+      const textMatch = !q || card.innerText.toLowerCase().includes(q);
+      card.style.display = (unitMatch && textMatch) ? '' : 'none';
+    });
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeUnit = btn.getAttribute('data-unit');
+      applyFilters();
+    });
+  });
+
+  function checkQuiz(el, isCorrect) {
+    el.classList.remove('correct', 'wrong');
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+  }
+</script>
+</body>
+</html>

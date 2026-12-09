@@ -1,0 +1,3515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Practicals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070c; --panel:#0d0d15; --line:#1c1c2a; --text:#d9dbe8; --dim:#7b7f98;
+  --a:#8b5cf6; --b:#22d3ee; --grad:linear-gradient(120deg,#8b5cf6,#22d3ee);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.16),transparent),
+                   radial-gradient(700px 400px at 0% 100%,rgba(34,211,238,.09),transparent);
+  background-attachment:fixed}
+aside{position:fixed;inset:0 auto 0 0;width:270px;padding:28px 18px;border-right:1px solid var(--line);
+  overflow-y:auto;background:rgba(7,7,12,.82);backdrop-filter:blur(10px);z-index:5}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;letter-spacing:.5px;margin-bottom:4px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12px;color:var(--dim);margin-bottom:24px}
+aside a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;color:var(--dim);
+  text-decoration:none;font-size:13.5px;transition:.15s}
+aside a b{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11.5px;color:#4b4f68;min-width:26px}
+aside a:hover{color:#fff;background:#12121c}
+aside a.on{color:#fff;background:linear-gradient(90deg,rgba(139,92,246,.2),transparent);box-shadow:inset 2px 0 0 var(--a)}
+aside a.on b{color:var(--b)}
+main{margin-left:270px;padding:56px clamp(20px,5vw,72px) 120px;max-width:1100px}
+.hero{margin-bottom:70px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-2px;line-height:1.05}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);margin-top:14px;max-width:560px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:4px 11px;border:1px solid var(--line);border-radius:99px;color:var(--dim)}
+section.prac{margin-bottom:90px;padding-top:10px}
+.num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--b);letter-spacing:2px}
+section h2{font-size:30px;letter-spacing:-.8px;margin:4px 0 10px;font-weight:700}
+.aim{color:var(--dim);border-left:2px solid var(--a);padding:2px 0 2px 14px;margin-bottom:18px;font-size:14.5px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.meta .chip{color:var(--text);background:#0e0e17}
+.meta .chip i{font-style:normal;color:var(--a)}
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;color:var(--dim);font:500 13.5px Inter;padding:9px 14px;cursor:pointer;position:relative}
+.tab:hover{color:#fff}
+.tab.on{color:#fff}
+.tab.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--grad);border-radius:2px}
+.pane{display:none}.pane.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+ol.algo{list-style:none;counter-reset:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 22px}
+ol.algo h4{font:600 12px 'JetBrains Mono',monospace;color:var(--b);letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 4px}
+ol.algo li{counter-increment:s;position:relative;padding:7px 0 7px 38px;font-size:14.5px;border-bottom:1px dashed #171724}
+ol.algo li:last-child{border:0}
+ol.algo li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:7px;
+  background:#15152200;border:1px solid #2a2a40;color:var(--a);font:500 11.5px 'JetBrains Mono',monospace;display:grid;place-items:center}
+ol.algo h4 + li{counter-reset:none}
+.reset{counter-reset:s}
+code.i{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:#151522;padding:1px 6px;border-radius:5px;color:#c4b5fd}
+.cb{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.cb-h{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);background:#0a0a11}
+.cb-h span{font:500 12px 'JetBrains Mono',monospace;color:var(--dim)}
+.cb-h span::before{content:"●●● ";letter-spacing:2px;color:#2a2a3e;margin-right:6px}
+.cp{background:none;border:1px solid #26263a;color:var(--dim);border-radius:7px;font:500 11.5px Inter;padding:3px 11px;cursor:pointer;transition:.15s}
+.cp:hover{color:#fff;border-color:var(--a)}
+.cp.ok{color:#86efac;border-color:#86efac}
+pre{padding:16px 18px;overflow-x:auto;font:400 12.8px/1.65 'JetBrains Mono',monospace;color:#cfd2e6;tab-size:4}
+.k{color:#c084fc}.t{color:#22d3ee}.s{color:#86efac}.c{color:#5b6178;font-style:italic}
+.n{color:#fbbf24}.f{color:#7dd3fc}.p{color:#f472b6}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:#22222f;border-radius:8px}
+footer{margin-left:270px;padding:0 clamp(20px,5vw,72px) 50px;color:#3f4259;font:12px 'JetBrains Mono',monospace}
+@media(max-width:860px){
+  aside{position:sticky;inset:auto;width:100%;display:flex;gap:4px;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--line)}
+  .logo,.sub{display:none}
+  aside a{white-space:nowrap;flex:none}
+  aside a span{display:none}
+  main,footer{margin-left:0}
+}
+@media print{aside{display:none}main,footer{margin:0}.pane{display:block!important}.tabs{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<aside id="nav">
+  <div class="logo"><span>&lt;/&gt;</span> DSA.PRACTICALS</div>
+  <div class="sub">Algorithms · Key blocks · Full code</div>
+</aside>
+
+<main>
+<div class="hero">
+  <h1>Data Structures<br><span>Practical Journal</span></h1>
+  <p>Exam-ready algorithms, the function blocks worth writing on paper, and the final C++ code for every practical.</p>
+  <div class="chips"><span class="chip">C++</span><span class="chip">13 programs</span><span class="chip">algorithm → blocks → code</span></div>
+</div>
+
+<!-- ================= P1 ================= -->
+<section class="prac" id="p1" data-nav="01|Array of Structures">
+  <div class="num">PRACTICAL 01</div>
+  <h2>Customer Records using Array of Structures</h2>
+  <p class="aim">Store customer records (ID, name, balance) in an array of structures and perform insert, display, update and delete.</p>
+  <div class="meta"><span class="chip"><i>Insert</i> O(1)</span><span class="chip"><i>Update / Delete</i> O(n)</span><span class="chip"><i>Space</i> O(MAX)</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>Insert</h4>
+      <li>If <code class="i">n ≥ MAX</code>, print "Array is full" and stop.</li>
+      <li>Read id, name and balance into <code class="i">arr[n]</code>.</li>
+      <li>Increase <code class="i">n</code> by 1.</li>
+      <h4 class="reset">Display</h4>
+      <li>If <code class="i">n == 0</code>, print "No records" and stop.</li>
+      <li>For <code class="i">i = 0 … n-1</code> print <code class="i">arr[i]</code>.</li>
+      <h4>Update (by ID)</h4>
+      <li>For each <code class="i">i</code>, if <code class="i">arr[i].id == id</code>, read the new name and balance, store them and stop.</li>
+      <li>If the loop ends with no match, print "ID not found".</li>
+      <h4>Delete (by ID)</h4>
+      <li>Linear search for the ID and store its index in <code class="i">pos</code>. If not found, stop.</li>
+      <li>Shift left: for <code class="i">i = pos … n-2</code>, <code class="i">arr[i] = arr[i+1]</code>.</li>
+      <li>Decrease <code class="i">n</code> by 1.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="structure + insertCustomer()">
+struct Customer {
+    int id;
+    string name;
+    float balance;
+};
+
+void insertCustomer(Customer arr[], int &n) {
+    if (n >= MAX) { cout << "Array is full.\n"; return; }
+    cin >> arr[n].id;
+    cin.ignore();
+    getline(cin, arr[n].name);
+    cin >> arr[n].balance;
+    n++;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="deleteCustomer()">
+void deleteCustomer(Customer arr[], int &n, int id) {
+    int pos = -1;
+    for (int i = 0; i < n; i++)
+        if (arr[i].id == id) { pos = i; break; }
+    if (pos == -1) { cout << "Customer ID not found.\n"; return; }
+    for (int i = pos; i < n - 1; i++)
+        arr[i] = arr[i + 1];          // shift left
+    n--;
+}
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical1.cpp">
+#include <iostream>
+#include <string>
+using namespace std;
+
+const int MAX = 100;
+
+struct Customer {
+    int id;
+    string name;
+    float balance;
+};
+
+void insertCustomer(Customer arr[], int &n) {
+    if (n >= MAX) {
+        cout << "Array is full. Cannot insert.\n";
+        return;
+    }
+    cout << "Enter Customer ID: ";
+    cin >> arr[n].id;
+    cin.ignore();
+    cout << "Enter Customer Name: ";
+    getline(cin, arr[n].name);
+    cout << "Enter Balance: ";
+    cin >> arr[n].balance;
+    n++;
+    cout << "Record inserted.\n";
+}
+
+void displayCustomers(Customer arr[], int n) {
+    if (n == 0) {
+        cout << "No customer records to display.\n";
+        return;
+    }
+    cout << "\n--- Customer Records ---\n";
+    for (int i = 0; i < n; i++) {
+        cout << "ID: " << arr[i].id
+             << " | Name: " << arr[i].name
+             << " | Balance: " << arr[i].balance << "\n";
+    }
+}
+
+void updateCustomer(Customer arr[], int n, int id) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i].id == id) {
+            cin.ignore();
+            cout << "Enter New Name: ";
+            getline(cin, arr[i].name);
+            cout << "Enter New Balance: ";
+            cin >> arr[i].balance;
+            cout << "Record updated.\n";
+            return;
+        }
+    }
+    cout << "Customer ID not found.\n";
+}
+
+void deleteCustomer(Customer arr[], int &n, int id) {
+    int pos = -1;
+    for (int i = 0; i < n; i++) {
+        if (arr[i].id == id) {
+            pos = i;
+            break;
+        }
+    }
+    if (pos == -1) {
+        cout << "Customer ID not found.\n";
+        return;
+    }
+    for (int i = pos; i < n - 1; i++) {
+        arr[i] = arr[i + 1];
+    }
+    n--;
+    cout << "Record deleted.\n";
+}
+
+int main() {
+    Customer arr[MAX];
+    int n = 0, choice, id;
+    do {
+        cout << "\n1. Insert 2. Display 3. Update 4. Delete 5. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+        if (choice == 1) {
+            insertCustomer(arr, n);
+        } else if (choice == 2) {
+            displayCustomers(arr, n);
+        } else if (choice == 3) {
+            cout << "Enter ID to update: ";
+            cin >> id;
+            updateCustomer(arr, n, id);
+        } else if (choice == 4) {
+            cout << "Enter ID to delete: ";
+            cin >> id;
+            deleteCustomer(arr, n, id);
+        }
+    } while (choice != 5);
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P2 ================= -->
+<section class="prac" id="p2" data-nav="02|Sparse Matrix">
+  <div class="num">PRACTICAL 02</div>
+  <h2>Sparse Matrix (Triplet Representation)</h2>
+  <p class="aim">Convert a dense matrix to triplet form (row, col, value) and perform simple transpose, fast transpose, addition and multiplication.</p>
+  <div class="meta"><span class="chip"><i>Simple transpose</i> O(c·t)</span><span class="chip"><i>Fast transpose</i> O(c+t)</span><span class="chip"><i>Row 0</i> = rows, cols, non-zeros</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>Convert to triplet</h4>
+      <li>Set <code class="i">k = 1</code>, <code class="i">nz = 0</code>.</li>
+      <li>Scan the matrix row by row. For every <code class="i">a[i][j] ≠ 0</code>, store <code class="i">b[k] = (i, j, a[i][j])</code>, then <code class="i">k++</code>, <code class="i">nz++</code>.</li>
+      <li>Store the header: <code class="i">b[0] = (r, c, nz)</code>.</li>
+      <h4 class="reset">Simple (sorted) transpose</h4>
+      <li>Header of result = <code class="i">(c, r, nz)</code>. Set <code class="i">l = 1</code>.</li>
+      <li>For each column <code class="i">i = 0 … c-1</code>, scan all triplets <code class="i">j = 1 … nz</code>.</li>
+      <li>If <code class="i">b[j].col == i</code>, copy <code class="i">(b[j].col, b[j].row, b[j].val)</code> to <code class="i">t[l++]</code>.</li>
+      <h4 class="reset">Fast transpose</h4>
+      <li>Count: <code class="i">total[col]++</code> for every triplet (the number of elements in each column).</li>
+      <li>Start positions: <code class="i">index[0] = 1</code>, <code class="i">index[i] = index[i-1] + total[i-1]</code>.</li>
+      <li>For each triplet, <code class="i">loc = index[col]++</code>, then <code class="i">t[loc] = (col, row, val)</code>.</li>
+      <h4 class="reset">Addition</h4>
+      <li>If the dimensions differ, stop. Set <code class="i">i = j = k = 1</code>.</li>
+      <li>While both have elements, compare (row, col). The smaller position is copied. If equal, add the values and store the sum only if it is non-zero.</li>
+      <li>Copy the leftover elements of either matrix. Set <code class="i">result.nz = k-1</code>.</li>
+      <h4 class="reset">Multiplication</h4>
+      <li>If <code class="i">cols(A) ≠ rows(B)</code>, stop. Compute <code class="i">B^T</code> using fast transpose.</li>
+      <li>For each row of A and each row of B^T (a column of B), merge the two lists on column index. Add <code class="i">A.val × BT.val</code> on equal column.</li>
+      <li>If sum ≠ 0, store <code class="i">(rowA, colB, sum)</code>. Skip to the next row/column group.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="convert()">
+void Sparse::convert() {
+    nz = 0; int k = 1;
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < c; j++)
+            if (a[i][j] != 0) {
+                b[k][0] = i; b[k][1] = j; b[k][2] = a[i][j];
+                k++; nz++;
+            }
+    b[0][0] = r; b[0][1] = c; b[0][2] = nz;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="fast_trans()">
+Sparse Sparse::fast_trans() {
+    Sparse t;
+    t.b[0][0] = b[0][1]; t.b[0][1] = b[0][0]; t.b[0][2] = b[0][2];
+    t.nz = b[0][2];
+    if (b[0][2] > 0) {
+        int total_array[MAX] = {0}, index_array[MAX] = {0};
+        for (int i = 1; i <= b[0][2]; i++)
+            total_array[b[i][1]]++;
+        index_array[0] = 1;
+        for (int i = 1; i < b[0][1]; i++)
+            index_array[i] = index_array[i-1] + total_array[i-1];
+        for (int i = 1; i <= b[0][2]; i++) {
+            int loc = index_array[b[i][1]]++;
+            t.b[loc][0] = b[i][1];
+            t.b[loc][1] = b[i][0];
+            t.b[loc][2] = b[i][2];
+        }
+    }
+    return t;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="addn() — merge step">
+if (b[i][0] < S2.b[j][0])        copy A, i++;
+else if (b[i][0] > S2.b[j][0])   copy B, j++;
+else {                            // same row
+    if (b[i][1] < S2.b[j][1])        copy A, i++;
+    else if (b[i][1] > S2.b[j][1])   copy B, j++;
+    else {                            // same position
+        int sum = b[i][2] + S2.b[j][2];
+        if (sum != 0) store (row, col, sum);
+        i++; j++;
+    }
+}
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical2.cpp">
+#include <iostream>
+using namespace std;
+#define MAX 100
+
+class Sparse {
+public:
+    int r = 0, c = 0, nz = 0;
+    int a[MAX][MAX];   // Standard dense matrix
+    int b[MAX][3];     // Sparse matrix in Triplet form (row, col, value)
+
+    void read();
+    void convert();
+    void display();
+    Sparse sTrans();          // Sorted Transpose
+    Sparse fast_trans();      // Fast Transpose
+    Sparse addn(Sparse S2);   // Addition
+    Sparse multiply(Sparse S2); // Multiplication
+};
+
+// --- Read Dense Matrix ---
+void Sparse::read() {
+    cout << "Enter number of rows & columns: ";
+    cin >> r >> c;
+    cout << "Enter values of the Matrix:" << endl;
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            cin >> a[i][j];
+        }
+    }
+}
+
+// --- Convert Dense to Sparse (Triplet) ---
+void Sparse::convert() {
+    nz = 0;
+    int k = 1;
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            if (a[i][j] != 0) {
+                b[k][0] = i;
+                b[k][1] = j;
+                b[k][2] = a[i][j];
+                k++;
+                nz++;
+            }
+        }
+    }
+    // Metadata row
+    b[0][0] = r;
+    b[0][1] = c;
+    b[0][2] = nz;
+}
+
+// --- Display Sparse Matrix ---
+void Sparse::display() {
+    cout << "Row\tCol\tValue\n";
+    cout << "---------------------\n";
+    // Loop must be <= b[0][2] to print all elements including the last one
+    for (int i = 0; i <= b[0][2]; i++) {
+        cout << b[i][0] << "\t" << b[i][1] << "\t" << b[i][2] << endl;
+    }
+    cout << endl;
+}
+
+// --- Sorted Transpose (Simple) ---
+Sparse Sparse::sTrans() {
+    Sparse t;
+    t.b[0][0] = b[0][1];
+    t.b[0][1] = b[0][0];
+    t.b[0][2] = b[0][2];
+    t.nz = b[0][2];
+
+    int l = 1;
+    // Iterate through all possible columns
+    for (int i = 0; i < b[0][1]; i++) {
+        for (int j = 1; j <= b[0][2]; j++) {  // <= to check all elements
+            if (i == b[j][1]) {
+                t.b[l][0] = b[j][1];
+                t.b[l][1] = b[j][0];
+                t.b[l][2] = b[j][2];
+                l++;
+            }
+        }
+    }
+    return t;
+}
+
+// --- Fast Transpose ---
+Sparse Sparse::fast_trans() {
+    Sparse t;
+    t.b[0][0] = b[0][1];
+    t.b[0][1] = b[0][0];
+    t.b[0][2] = b[0][2];
+    t.nz = b[0][2];
+
+    if (b[0][2] > 0) {
+        int total_array[MAX] = {0};  // Count of elements in each column
+        int index_array[MAX] = {0};  // Starting positions
+
+        // 1. Count elements per column
+        for (int i = 1; i <= b[0][2]; i++) {
+            total_array[b[i][1]]++;
+        }
+
+        // 2. Calculate starting positions
+        index_array[0] = 1;
+        for (int i = 1; i < b[0][1]; i++) {
+            index_array[i] = index_array[i - 1] + total_array[i - 1];
+        }
+
+        // 3. Place elements directly into their correct transposed position
+        for (int i = 1; i <= b[0][2]; i++) {
+            int col = b[i][1];
+            int loc = index_array[col]++;
+            t.b[loc][0] = b[i][1];
+            t.b[loc][1] = b[i][0];
+            t.b[loc][2] = b[i][2];
+        }
+    }
+    return t;
+}
+
+// --- Addition ---
+Sparse Sparse::addn(Sparse S2) {
+    Sparse result;
+    if (b[0][0] != S2.b[0][0] || b[0][1] != S2.b[0][1]) {
+        cout << "Matrices dimensions mismatch! Cannot add.\n";
+        return result;
+    }
+    result.b[0][0] = b[0][0];
+    result.b[0][1] = b[0][1];
+
+    int i = 1, j = 1, k = 1;
+    int a_limit = b[0][2];
+    int b_limit = S2.b[0][2];
+
+    while (i <= a_limit && j <= b_limit) {
+        if (b[i][0] < S2.b[j][0]) {          // r1 < r2
+            result.b[k][0] = b[i][0]; result.b[k][1] = b[i][1]; result.b[k][2] = b[i][2];
+            i++; k++;
+        } else if (b[i][0] > S2.b[j][0]) {   // r1 > r2
+            result.b[k][0] = S2.b[j][0]; result.b[k][1] = S2.b[j][1]; result.b[k][2] = S2.b[j][2];
+            j++; k++;
+        } else {                              // r1 == r2
+            if (b[i][1] < S2.b[j][1]) {      // c1 < c2
+                result.b[k][0] = b[i][0]; result.b[k][1] = b[i][1]; result.b[k][2] = b[i][2];
+                i++; k++;
+            } else if (b[i][1] > S2.b[j][1]) { // c1 > c2
+                result.b[k][0] = S2.b[j][0]; result.b[k][1] = S2.b[j][1]; result.b[k][2] = S2.b[j][2];
+                j++; k++;
+            } else {                          // exact position match
+                int sum = b[i][2] + S2.b[j][2];
+                if (sum != 0) {               // Only store if sum isn't zero
+                    result.b[k][0] = b[i][0];
+                    result.b[k][1] = b[i][1];
+                    result.b[k][2] = sum;
+                    k++;
+                }
+                i++; j++;
+            }
+        }
+    }
+    // Add remaining elements
+    while (i <= a_limit) {
+        result.b[k][0] = b[i][0]; result.b[k][1] = b[i][1]; result.b[k][2] = b[i][2];
+        i++; k++;
+    }
+    while (j <= b_limit) {
+        result.b[k][0] = S2.b[j][0]; result.b[k][1] = S2.b[j][1]; result.b[k][2] = S2.b[j][2];
+        j++; k++;
+    }
+    result.b[0][2] = k - 1;  // Update non-zero count
+    result.nz = k - 1;
+    return result;
+}
+
+// --- Multiplication ---
+Sparse Sparse::multiply(Sparse S2) {
+    Sparse result;
+    if (b[0][1] != S2.b[0][0]) {
+        cout << "Multiplication not possible! Cols of M1 must equal Rows of M2.\n";
+        return result;
+    }
+    // Fast transpose S2 to easily traverse its columns as rows
+    Sparse S2_T = S2.fast_trans();
+
+    result.b[0][0] = b[0][0];
+    result.b[0][1] = S2.b[0][1];
+
+    int i = 1, k = 1;
+    while (i <= b[0][2]) {
+        int rowA = b[i][0];
+        int j = 1;
+        while (j <= S2_T.b[0][2]) {
+            int colB = S2_T.b[j][0];
+            int tempA = i, tempB = j;
+            int sum = 0;
+
+            // Multiply row of A with row of S2_T (which is col of S2)
+            while (tempA <= b[0][2] && b[tempA][0] == rowA &&
+                   tempB <= S2_T.b[0][2] && S2_T.b[tempB][0] == colB) {
+                if (b[tempA][1] < S2_T.b[tempB][1]) {
+                    tempA++;
+                } else if (b[tempA][1] > S2_T.b[tempB][1]) {
+                    tempB++;
+                } else {
+                    sum += b[tempA][2] * S2_T.b[tempB][2];
+                    tempA++; tempB++;
+                }
+            }
+            if (sum != 0) {
+                result.b[k][0] = rowA;
+                result.b[k][1] = colB;
+                result.b[k][2] = sum;
+                k++;
+            }
+            while (j <= S2_T.b[0][2] && S2_T.b[j][0] == colB) j++;
+        }
+        while (i <= b[0][2] && b[i][0] == rowA) i++;
+    }
+    result.b[0][2] = k - 1;
+    result.nz = k - 1;
+    return result;
+}
+
+// --- Driver Code ---
+int main() {
+    Sparse s1, s2, result;
+    int choice;
+
+    // --- Mandatory Input Phase ---
+    cout << "========== INITIALIZATION ==========" << endl;
+    cout << "--- Input for Matrix 1 ---" << endl;
+    s1.read();
+    s1.convert();
+
+    cout << "\n--- Input for Matrix 2 ---" << endl;
+    s2.read();
+    s2.convert();
+
+    // --- Mandatory Display Phase ---
+    cout << "\n========== TRIPLET REPRESENTATIONS ==========" << endl;
+    cout << "--- M1 ---" << endl;
+    s1.display();
+    cout << "--- M2 ---" << endl;
+    s2.display();
+
+    // --- Operation Menu ---
+    do {
+        cout << "\n========== SPARSE MATRIX MENU ==========" << endl;
+        cout << "1. Add (M1 + M2)" << endl;
+        cout << "2. Fast Transpose of M1" << endl;
+        cout << "3. Fast Transpose of M2" << endl;
+        cout << "4. Multiply (M1 * M2)" << endl;
+        cout << "5. Sorted Transpose of M1 and M2" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+        cout << "----------------------------------------\n";
+
+        switch (choice) {
+            case 1:
+                cout << "--- Addition (M1 + M2) ---" << endl;
+                result = s1.addn(s2);
+                // Only display if the addition was successful (metadata row > 0)
+                if (result.b[0][0] != 0) {
+                    result.display();
+                }
+                break;
+            case 2:
+                cout << "--- Fast Transpose of M1 ---" << endl;
+                result = s1.fast_trans();
+                result.display();
+                break;
+            case 3:
+                cout << "--- Fast Transpose of M2 ---" << endl;
+                result = s2.fast_trans();
+                result.display();
+                break;
+            case 4:
+                cout << "--- Multiplication (M1 * M2) ---" << endl;
+                result = s1.multiply(s2);
+                // Only display if multiplication was successful
+                if (result.b[0][0] != 0) {
+                    result.display();
+                }
+                break;
+            case 5:
+                cout << "--- Simple Transpose of M1 and M2 ---" << endl;
+                result = s1.sTrans();
+                result.display();
+                result = s2.sTrans();
+                result.display();
+                break;
+            case 6:
+                cout << "Exiting the program. Goodbye!" << endl;
+                break;
+            default:
+                cout << "Invalid choice! Please select a valid option (1-5)." << endl;
+        }
+    } while (choice != 6);
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P3 ================= -->
+<section class="prac" id="p3" data-nav="03|Singly Linked List">
+  <div class="num">PRACTICAL 03</div>
+  <h2>Singly Linked List — Student Records</h2>
+  <p class="aim">Maintain a singly linked list of students (roll no, name, PRN, CGPA) with creation, insertion, deletion, search, sort, reverse and update.</p>
+  <div class="meta"><span class="chip"><i>Insert at beginning</i> O(1)</span><span class="chip"><i>Insert at end / search</i> O(n)</span><span class="chip"><i>Reverse</i> O(n)</span><span class="chip"><i>Sort</i> O(n²)</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>Node</h4>
+      <li>Each node stores <code class="i">id, name, prn, cgpa</code> and a pointer <code class="i">next</code>. <code class="i">head</code> points to the first node (NULL for an empty list).</li>
+      <h4 class="reset">Insert at beginning</h4>
+      <li>Create <code class="i">newnode</code> and read its data.</li>
+      <li><code class="i">newnode→next = head</code>.</li>
+      <li><code class="i">head = newnode</code>.</li>
+      <h4 class="reset">Insert at end</h4>
+      <li>Create <code class="i">newnode</code> with <code class="i">next = NULL</code>.</li>
+      <li>If <code class="i">head == NULL</code>, set <code class="i">head = newnode</code> and stop.</li>
+      <li>Move <code class="i">temp</code> to the last node (<code class="i">temp→next == NULL</code>) and set <code class="i">temp→next = newnode</code>.</li>
+      <h4 class="reset">Insert at position</h4>
+      <li>If <code class="i">pos == 1</code> or the list is empty, insert at the beginning.</li>
+      <li>Move <code class="i">temp</code> forward <code class="i">pos-2</code> times, or stop at the last node.</li>
+      <li><code class="i">newnode→next = temp→next</code>, then <code class="i">temp→next = newnode</code>.</li>
+      <h4 class="reset">Delete at position</h4>
+      <li>If the list is empty, stop. If <code class="i">pos == 1</code>, move <code class="i">head</code> to <code class="i">head→next</code> and delete the old head.</li>
+      <li>Move <code class="i">temp</code> to the node just before <code class="i">pos</code>. If <code class="i">temp</code> or <code class="i">temp→next</code> is NULL, print "out of range".</li>
+      <li><code class="i">del = temp→next</code>, <code class="i">temp→next = del→next</code>, delete <code class="i">del</code>.</li>
+      <h4 class="reset">Reverse</h4>
+      <li><code class="i">back = NULL</code>, <code class="i">curr = head</code>.</li>
+      <li>While <code class="i">curr ≠ NULL</code>: <code class="i">forward = curr→next</code>; <code class="i">curr→next = back</code>; <code class="i">back = curr</code>; <code class="i">curr = forward</code>.</li>
+      <li><code class="i">head = back</code>.</li>
+      <h4 class="reset">Sort (by roll no)</h4>
+      <li>For each node <code class="i">p</code>, compare it with every later node <code class="i">q</code>. If <code class="i">p→id &gt; q→id</code>, swap all the data fields.</li>
+      <h4 class="reset">Search / Update</h4>
+      <li>Traverse from <code class="i">head</code>. Report or overwrite the node whose roll no (or position) matches. If <code class="i">temp</code> becomes NULL, print "not found".</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="node + insert_at_beginning()">
+class node {
+public:
+    int id; string name; int prn; float cgpa;
+    node *next;
+};
+
+void single_linked_list::insert_at_beginning() {
+    node *newnode = new node;
+    cin >> newnode->id >> newnode->name >> newnode->prn >> newnode->cgpa;
+    newnode->next = head;
+    head = newnode;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="insert_at_end()">
+void single_linked_list::insert_at_end() {
+    node *newnode = new node;
+    /* read data */
+    newnode->next = NULL;
+    if (head == NULL) { head = newnode; return; }
+    node *temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newnode;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="delete_at_position()">
+if (pos == 1) {
+    node *temp = head;
+    head = head->next;
+    delete temp;
+    return;
+}
+node *temp = head;
+for (int i = 1; i < pos - 1 && temp != NULL; i++)
+    temp = temp->next;
+if (temp == NULL || temp->next == NULL) { cout << "Out of range"; return; }
+node *nodeToDelete = temp->next;
+temp->next = nodeToDelete->next;
+delete nodeToDelete;
+    </script>
+    <script type="text/plain" class="src" data-label="reverse_list()">
+void single_linked_list::reverse_list() {
+    node *back = NULL, *curr = head, *forward;
+    while (curr != NULL) {
+        forward = curr->next;
+        curr->next = back;
+        back = curr;
+        curr = forward;
+    }
+    head = back;
+}
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical3.cpp">
+//Atharva Shimpi
+//202501040223 - 320 E1
+#include <iostream>
+#include <string>
+using namespace std;
+
+class node {
+public:
+    int id;
+    string name;
+    int prn;
+    float cgpa;
+    node *next;
+};
+
+class single_linked_list {
+    node *head;
+public:
+    single_linked_list() {
+        head = NULL;
+    }
+    void create();
+    void display();
+    void insert_at_beginning();
+    void insert_at_end();
+    void insert_at_position();
+    void search();
+    void delete_at_beginning();
+    void delete_at_end();
+    void delete_at_position();
+    void sort();
+    void update();
+    void insert_after_element();
+    void delete_after_element();
+    void reverse_list();
+};
+
+void single_linked_list::create() {
+    int n;
+    node *temp = NULL;
+    cout << "\nEnter the number of nodes: ";
+    cin >> n;
+    for (int i = 1; i <= n; i++) {
+        node *newnode = new node;
+        cout << "\nEnter the Roll No: ";
+        cin >> newnode->id;
+        cout << "Enter the name: ";
+        cin >> newnode->name;
+        cout << "Enter the PRN: ";
+        cin >> newnode->prn;
+        cout << "Enter the cgpa: ";
+        cin >> newnode->cgpa;
+        newnode->next = NULL;
+        if (head == NULL) {
+            head = newnode;
+            temp = newnode;
+        } else {
+            temp->next = newnode;
+            temp = newnode;
+        }
+    }
+    //error handling
+    if (head != NULL) {
+        temp = head;
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+    }
+}
+
+void single_linked_list::insert_at_beginning() {
+    node *newnode = new node;
+    cout << "\nEnter the Roll No: ";
+    cin >> newnode->id;
+    cout << "\nEnter the name: ";
+    cin >> newnode->name;
+    cout << "\nEnter the PRN: ";
+    cin >> newnode->prn;
+    cout << "\nEnter the cgpa: ";
+    cin >> newnode->cgpa;
+    newnode->next = head;
+    head = newnode;
+    cout << "\nNode inserted in the beginning" << endl;
+}
+
+void single_linked_list::display() {
+    //error handle
+    if (head == NULL) {
+        cout << "\nList is Empty" << endl;
+        return;
+    }
+    node *temp = head;
+    cout << "\n\nRoll No\tName\t\tPRN\t\tCgpa\n";
+    while (temp != NULL) {
+        cout << temp->id << "\t";
+        cout << temp->name << "\t\t";
+        cout << temp->prn << "\t\t";
+        cout << temp->cgpa << endl;
+        temp = temp->next;
+    }
+}
+
+void single_linked_list::insert_at_end() {
+    node *newnode = new node;
+    cout << "\nEnter the Roll No: ";
+    cin >> newnode->id;
+    cout << "\nEnter the name: ";
+    cin >> newnode->name;
+    cout << "\nEnter the PRN: ";
+    cin >> newnode->prn;
+    cout << "\nEnter the cgpa: ";
+    cin >> newnode->cgpa;
+    newnode->next = NULL;
+    if (head == NULL) {
+        head = newnode;
+        return;
+    }
+    node *temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newnode;
+}
+
+void single_linked_list::insert_at_position() {
+    int pos;
+    node *newnode = new node;
+    cout << "\nEnter the Roll No: ";
+    cin >> newnode->id;
+    cout << "\nEnter the name: ";
+    cin >> newnode->name;
+    cout << "\nEnter the PRN: ";
+    cin >> newnode->prn;
+    cout << "\nEnter the cgpa: ";
+    cin >> newnode->cgpa;
+    cout << "\nEnter Position" << endl;
+    cin >> pos;
+    node *temp = head;
+    if (pos == 1 || head == NULL) {
+        newnode->next = head;
+        head = newnode;
+        return;
+    }
+    for (int i = 1; i < pos - 1 && temp->next != NULL; i++) {
+        temp = temp->next;
+    }
+    newnode->next = temp->next;
+    temp->next = newnode;
+}
+
+void single_linked_list::search() {
+    int id;
+    bool found = false;
+    cout << "\nEnter the Roll No to be searched: ";
+    cin >> id;
+    node *temp = head;
+    while (temp != NULL && found == false) {
+        if (temp->id == id) {
+            found = true;
+            cout << "Record Found" << endl;
+            cout << "\n\nRoll No\tName\tPRN\tCgpa\n";
+            cout << temp->id << "\t";
+            cout << temp->name << "\t";
+            cout << temp->prn << "\t";
+            cout << temp->cgpa << endl;
+            break;
+        }
+        temp = temp->next;
+    }
+    if (found == false) {
+        cout << "Record not found" << endl;
+    }
+}
+
+void single_linked_list::delete_at_beginning() {
+    //empty
+    if (head == NULL) {
+        cout << "\nList is already Empty. Nothing to delete.\n";
+        return;
+    }
+    //temp=listptr
+    node *temp = head;
+    //update listptr
+    head = head->next;
+    //delete
+    delete temp;
+    cout << "\nFirst node deleted successfully.\n";
+}
+
+void single_linked_list::delete_at_end() {
+    //empty list
+    if (head == NULL) {
+        cout << "\nList is already Empty. Nothing to delete.\n";
+        return;
+    }
+    //single node list
+    if (head->next == NULL) {
+        delete head;
+        head = NULL;
+        cout << "\nLast node deleted successfully.\n";
+        return;
+    }
+    //normal case. Need to stop at second last node
+    node *temp = head;
+    while (temp->next->next != NULL) {
+        temp = temp->next;
+    }
+    // Delete the last node and set the new last node's next to NULL
+    delete temp->next;
+    temp->next = NULL;
+    cout << "\nLast node deleted successfully.\n";
+}
+
+void single_linked_list::delete_at_position() {
+    if (head == NULL) {
+        cout << "\nList is already Empty. Nothing to delete.\n";
+        return;
+    }
+    int pos;
+    cout << "\nEnter the Position to delete: ";
+    cin >> pos;
+    // error handle for first posn
+    if (pos == 1) {
+        node *temp = head;
+        head = head->next;
+        delete temp;
+        cout << "\nNode at position 1 deleted.\n";
+        return;
+    }
+    node *temp = head;
+    // Traverse to the node just BEFORE the position we want to delete
+    for (int i = 1; i < pos - 1 && temp != NULL; i++) {
+        temp = temp->next;
+    }
+    //error handle
+    if (temp == NULL || temp->next == NULL) {
+        cout << "\nPosition out of range!\n";
+        return;
+    }
+    //temp->next->next
+    node *nodeToDelete = temp->next;
+    temp->next = nodeToDelete->next; // Skip over the deleted node
+    delete nodeToDelete;
+    cout << "\nNode at position " << pos << " deleted.\n";
+}
+
+void single_linked_list::sort()
+{
+    node *p, *q;
+    for (p = head; p != NULL; p = p->next)
+    {
+        for (q = p->next; q != NULL; q = q->next)
+        {
+            if (p->id > q->id)
+            {
+                swap(p->id, q->id);
+                swap(p->name, q->name);
+                swap(p->prn, q->prn);
+                swap(p->cgpa, q->cgpa);
+            }
+        }
+    }
+    cout << "List sorted according to Roll No";
+}
+
+void single_linked_list::update() {
+    // error handle for empty list
+    if (head == NULL) {
+        cout << "\nList is Empty. Nothing to update.\n";
+        return;
+    }
+    int pos;
+    cout << "\nEnter the position of the node you want to update: ";
+    cin >> pos;
+    node *temp = head;
+    //going to the position
+    for (int i = 1; i < pos && temp != NULL; i++) {
+        temp = temp->next;
+    }
+    //error handle
+    if (temp == NULL || pos < 1) {
+        cout << "\nPosition out of range!\n";
+        return;
+    }
+    //update
+    cout << "\nNode found at position " << pos << ". Enter new details:\n";
+    cout << "Enter the new Roll No: ";
+    cin >> temp->id;
+    cout << "Enter the new name: ";
+    cin >> temp->name;
+    cout << "Enter the new PRN: ";
+    cin >> temp->prn;
+    cout << "Enter the new cgpa: ";
+    cin >> temp->cgpa;
+    cout << "\nNode updated successfully!\n";
+}
+
+void single_linked_list::insert_after_element() {
+    if (head == NULL) {
+        cout << "\nList is Empty. Cannot insert after an element.\n";
+        return;
+    }
+    int target_id;
+    cout << "\nEnter the Roll No after which you want to insert: ";
+    cin >> target_id;
+    node *temp = head;
+    // Traverse to find the node with the target id
+    while (temp != NULL && temp->id != target_id) {
+        temp = temp->next;
+    }
+    // If the element was not found
+    if (temp == NULL) {
+        cout << "\nRoll No " << target_id << " not found in the list.\n";
+        return;
+    }
+    // Element found, create new node
+    node *newnode = new node;
+    cout << "\nEnter the new Roll No: ";
+    cin >> newnode->id;
+    cout << "Enter the new name: ";
+    cin >> newnode->name;
+    cout << "Enter the new PRN: ";
+    cin >> newnode->prn;
+    cout << "Enter the new cgpa: ";
+    cin >> newnode->cgpa;
+    // Link the new node into the list
+    newnode->next = temp->next;
+    temp->next = newnode;
+    cout << "\nNode successfully inserted after Roll No " << target_id << ".\n";
+}
+
+void single_linked_list::delete_after_element() {
+    if (head == NULL) {
+        cout << "\nList is Empty. Nothing to delete.\n";
+        return;
+    }
+    int target_id;
+    cout << "\nEnter the Roll No after which you want to delete the node: ";
+    cin >> target_id;
+    node *temp = head;
+    // Traverse to find the node with the target id
+    while (temp != NULL && temp->id != target_id) {
+        temp = temp->next;
+    }
+    // If the target element was not found
+    if (temp == NULL) {
+        cout << "\nRoll No " << target_id << " not found in the list.\n";
+        return;
+    }
+    // Check if there is a node after the target node to delete
+    if (temp->next == NULL) {
+        cout << "\nRoll No " << target_id << " is the last node. There is nothing after it to delete.\n";
+        return;
+    }
+    // Delete the node immediately following temp
+    node *nodeToDelete = temp->next;
+    temp->next = nodeToDelete->next; // Bypass the node being deleted
+    delete nodeToDelete;
+    cout << "\nNode after Roll No " << target_id << " deleted successfully.\n";
+}
+
+void single_linked_list::reverse_list() {
+    node *back = NULL;
+    node *curr = head;
+    node *forward;
+    while (curr != NULL) {
+        forward = curr->next;
+        curr->next = back;
+        back = curr;
+        curr = forward;
+    }
+    head = back;
+    cout << "\nList is Reversed";
+}
+
+int main() {
+    single_linked_list l;
+    int c;
+    do {
+        cout << "\n [ Setup & Viewing ]";
+        cout << "\n 1. Create List";
+        cout << "\n 2. Display List";
+        cout << "\n\n [ Insertion ]";
+        cout << "\n 3. Insert at Beginning";
+        cout << "\n 4. Insert at End";
+        cout << "\n 5. Insert at Position";
+        cout << "\n 6. Insert After an Element";
+        cout << "\n\n [ Deletion ]";
+        cout << "\n 7. Delete at Beginning";
+        cout << "\n 8. Delete at End";
+        cout << "\n 9. Delete at Position";
+        cout << "\n 10. Delete After an Element";
+        cout << "\n\n [ Utilities ]";
+        cout << "\n 11. Search Record";
+        cout << "\n 12. Sort List";
+        cout << "\n 13. Reverse the List";
+        cout << "\n 14. Update Record";
+        cout << "\n\n 15. Exit";
+        cout << "\nEnter your choice (1-15): ";
+        cin >> c;
+
+        switch (c) {
+            // Setup & Viewing
+            case 1: l.create(); break;
+            case 2: l.display(); break;
+
+            // Insertion
+            case 3: l.insert_at_beginning(); break;
+            case 4: l.insert_at_end(); break;
+            case 5: l.insert_at_position(); break;
+            case 6: l.insert_after_element(); break;
+
+            // Deletion
+            case 7: l.delete_at_beginning(); break;
+            case 8: l.delete_at_end(); break;
+            case 9: l.delete_at_position(); break;
+            case 10: l.delete_after_element(); break;
+
+            // Utilities
+            case 11: l.search(); break;
+            case 12: l.sort(); break;
+            case 13: l.reverse_list(); break;
+            case 14: l.update(); break;
+
+            // Exit
+            case 15: cout << "\nExiting the Program...\n"; break;
+            default: cout << "\nInvalid Choice. Please enter a number between 1 and 15.\n"; break;
+        }
+    } while (c != 15);
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P4 ================= -->
+<section class="prac" id="p4" data-nav="04|Doubly Linked List">
+  <div class="num">PRACTICAL 04</div>
+  <h2>Doubly Linked List — Sort &amp; Merge Marks</h2>
+  <p class="aim">Create two doubly linked lists of student marks, sort each one, and merge them into a third sorted list.</p>
+  <div class="meta"><span class="chip"><i>Create</i> O(n) with tail</span><span class="chip"><i>Sort</i> O(n²)</span><span class="chip"><i>Merge</i> O(m+n)</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>Create (with tail pointer)</h4>
+      <li>Create a node with <code class="i">prev = next = NULL</code> and read the marks.</li>
+      <li>If the list is empty, <code class="i">listptr = tail = newnode</code>.</li>
+      <li>Otherwise <code class="i">tail→next = newnode</code>, <code class="i">newnode→prev = tail</code>, <code class="i">tail = newnode</code>.</li>
+      <h4 class="reset">Sort</h4>
+      <li>For each node <code class="i">p</code>, compare with every later node <code class="i">q</code>. If <code class="i">p→marks &gt; q→marks</code>, swap the marks values.</li>
+      <h4 class="reset">Merge (L1 and L2 sorted → L3)</h4>
+      <li>Set <code class="i">p = L1.head</code>, <code class="i">q = L2.head</code> and clear L3.</li>
+      <li>While both <code class="i">p</code> and <code class="i">q</code> exist, copy the smaller marks into a new node and append it to L3. Move that pointer forward.</li>
+      <li>Append all remaining nodes of whichever list is left.</li>
+      <h4 class="reset">Display</h4>
+      <li>Traverse from <code class="i">listptr</code> printing <code class="i">marks &lt;-&gt;</code> until NULL.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="node + create()">
+class Node { public: int marks; Node *prev, *next; };
+
+void List::create() {
+    int n; cin >> n;
+    for (int i = 1; i <= n; i++) {
+        Node *newnode = new Node;
+        cin >> newnode->marks;
+        newnode->prev = newnode->next = NULL;
+        if (listptr == NULL) listptr = tail = newnode;
+        else {
+            tail->next = newnode;
+            newnode->prev = tail;
+            tail = newnode;
+        }
+    }
+}
+    </script>
+    <script type="text/plain" class="src" data-label="merge() — core loop">
+while (p != NULL && q != NULL) {
+    Node *newnode = new Node;
+    newnode->prev = newnode->next = NULL;
+    if (p->marks < q->marks) { newnode->marks = p->marks; p = p->next; }
+    else                     { newnode->marks = q->marks; q = q->next; }
+    /* append newnode at tail of l3 */
+}
+/* then append leftovers of p, then leftovers of q */
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical4.cpp">
+// Name: Atharva Shimpi
+// PRN: 202501040223 - 320
+#include <iostream>
+using namespace std;
+
+class Node
+{
+public:
+    int marks;
+    Node *prev;
+    Node *next;
+};
+
+class List
+{
+public:
+    Node *listptr;
+    Node *tail;
+
+    List()
+    {
+        listptr = NULL;
+        tail = NULL;
+    }
+
+    void create();
+    void display();
+    void sort();
+};
+
+// Global objects for the 3 lists
+List l1, l2, l3;
+
+void List::create()
+{
+    int n;
+    cout << "\nEnter number of students: ";
+    cin >> n;
+
+    for (int i = 1; i <= n; i++)
+    {
+        Node *newnode = new Node;
+        cout << "Enter marks of student " << i << ": ";
+        cin >> newnode->marks;
+        newnode->prev = NULL;
+        newnode->next = NULL;
+
+        if (listptr == NULL)
+        {
+            listptr = newnode;
+            tail = newnode; // First node is also the tail
+        }
+        else
+        {
+            // Instantly add to the end without a while loop
+            tail->next = newnode;
+            newnode->prev = tail;
+            tail = newnode; // Update tail
+        }
+    }
+}
+
+void List::display()
+{
+    if (listptr == NULL)
+    {
+        cout << "List is empty.";
+        return;
+    }
+    Node *temp = listptr;
+    while (temp != NULL)
+    {
+        cout << temp->marks << " <-> ";
+        temp = temp->next;
+    }
+    cout << "NULL";
+}
+
+// Single sort function that works for ANY list object
+void List::sort()
+{
+    if (listptr == NULL)
+    {
+        cout << "\nList is empty.";
+        return;
+    }
+    Node *p = listptr;
+    while (p != NULL)
+    {
+        Node *q = p->next;
+        while (q != NULL)
+        {
+            if (p->marks > q->marks)
+            {
+                // Swapping values
+                int temp = p->marks;
+                p->marks = q->marks;
+                q->marks = temp;
+            }
+            q = q->next;
+        }
+        p = p->next;
+    }
+    cout << "\nList sorted successfully.";
+}
+
+void merge()
+{
+    Node *p = l1.listptr;
+    Node *q = l2.listptr;
+
+    // Clear l3 if it already has data from a previous merge
+    l3.listptr = NULL;
+    l3.tail = NULL;
+
+    while (p != NULL && q != NULL)
+    {
+        Node *newnode = new Node;
+        newnode->prev = NULL;
+        newnode->next = NULL;
+
+        if (p->marks < q->marks)
+        {
+            newnode->marks = p->marks;
+            p = p->next;
+        }
+        else
+        {
+            newnode->marks = q->marks;
+            q = q->next;
+        }
+
+        // Add to l3
+        if (l3.listptr == NULL)
+        {
+            l3.listptr = newnode;
+            l3.tail = newnode;
+        }
+        else
+        {
+            l3.tail->next = newnode;
+            newnode->prev = l3.tail;
+            l3.tail = newnode;
+        }
+    }
+
+    // Append remaining nodes from l1
+    while (p != NULL)
+    {
+        Node *newnode = new Node;
+        newnode->marks = p->marks;
+        newnode->prev = NULL;
+        newnode->next = NULL;
+
+        if (l3.listptr == NULL) { l3.listptr = newnode; l3.tail = newnode; }
+        else { l3.tail->next = newnode; newnode->prev = l3.tail; l3.tail = newnode; }
+
+        p = p->next;
+    }
+
+    // Append remaining nodes from l2
+    while (q != NULL)
+    {
+        Node *newnode = new Node;
+        newnode->marks = q->marks;
+        newnode->prev = NULL;
+        newnode->next = NULL;
+
+        if (l3.listptr == NULL) { l3.listptr = newnode; l3.tail = newnode; }
+        else { l3.tail->next = newnode; newnode->prev = l3.tail; l3.tail = newnode; }
+
+        q = q->next;
+    }
+
+    cout << "\nLists merged successfully.";
+}
+
+int main()
+{
+    int ch;
+
+    while (true)
+    {
+        cout << "\n\n--------------------------";
+        cout << "\n DOUBLY LINKED LIST";
+        cout << "\n--------------------------";
+        cout << "\n1. Create Lists";
+        cout << "\n2. Display Lists";
+        cout << "\n3. Sort List 1";
+        cout << "\n4. Sort List 2";
+        cout << "\n5. Merge Lists & Display";
+        cout << "\n6. Exit"; // Added an exit option
+        cout << "\nEnter Choice: ";
+        cin >> ch;
+
+        switch (ch)
+        {
+            case 1:
+                cout << "\nCREATE LIST 1";
+                l1.create();
+                cout << "\nCREATE LIST 2";
+                l2.create();
+                break;
+
+            case 2:
+                cout << "\nLIST 1:\n";
+                l1.display();
+                cout << "\n\nLIST 2:\n";
+                l2.display();
+                if (l3.listptr != NULL) {
+                    cout << "\n\nMERGED LIST:\n";
+                    l3.display();
+                }
+                break;
+
+            case 3:
+                l1.sort();
+                break;
+
+            case 4:
+                l2.sort();
+                break;
+
+            case 5:
+                merge();
+                cout << "\n\nMERGED LIST RESULT:\n";
+                l3.display();
+                break;
+
+            case 6:
+                cout << "\nExiting program...\n";
+                return 0;
+
+            default:
+                cout << "\nInvalid Choice.";
+        }
+    }
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P5 ================= -->
+<section class="prac" id="p5" data-nav="05|Circular Queue">
+  <div class="num">PRACTICAL 05</div>
+  <h2>Pizza Parlor — Circular Linked Queue</h2>
+  <p class="aim">Accept up to M pizza orders in a circular queue (single <code class="i">rear</code> pointer), serve orders in FIFO order, and display pending orders and status.</p>
+  <div class="meta"><span class="chip"><i>Place</i> O(1)</span><span class="chip"><i>Serve</i> O(1)</span><span class="chip"><i>Front</i> = rear→next</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>Place order</h4>
+      <li>If <code class="i">count == M</code>, print "Parlor is full" and stop.</li>
+      <li>Read customer and pizza name. Create a node with <code class="i">orderCounter</code> as the order number.</li>
+      <li>If <code class="i">rear == NULL</code> (first order): <code class="i">rear = newNode</code>, <code class="i">rear→next = rear</code>.</li>
+      <li>Else: <code class="i">newNode→next = rear→next</code>, <code class="i">rear→next = newNode</code>, <code class="i">rear = newNode</code>.</li>
+      <li><code class="i">count++</code>, <code class="i">orderCounter++</code>.</li>
+      <h4 class="reset">Serve order</h4>
+      <li>If <code class="i">rear == NULL</code>, print "No orders" and stop.</li>
+      <li><code class="i">temp = rear→next</code> (the front). Print its details.</li>
+      <li>If <code class="i">rear == temp</code> (only one node), set <code class="i">rear = NULL</code>. Else <code class="i">rear→next = temp→next</code>.</li>
+      <li>Delete <code class="i">temp</code>, <code class="i">count--</code>.</li>
+      <h4 class="reset">Display</h4>
+      <li>If empty, stop. Start with <code class="i">temp = rear→next</code>.</li>
+      <li>Do: print <code class="i">temp</code>, move <code class="i">temp = temp→next</code>. Repeat while <code class="i">temp ≠ rear→next</code>.</li>
+      <h4 class="reset">Status</h4>
+      <li>Print M, <code class="i">count</code> and <code class="i">M − count</code> (free slots).</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="placeOrder() — insertion">
+if (count == maxOrders) { cout << "Pizza Parlor is Full!"; return; }
+Node *newNode = new Node(orderCounter, customerName, pizzaName);
+if (rear == NULL) {
+    rear = newNode;
+    rear->next = rear;           // points to itself
+} else {
+    newNode->next = rear->next;  // new -> front
+    rear->next = newNode;        // old rear -> new
+    rear = newNode;              // new is the rear
+}
+count++; orderCounter++;
+    </script>
+    <script type="text/plain" class="src" data-label="serveOrder()">
+void serveOrder() {
+    if (rear == NULL) { cout << "No orders to serve."; return; }
+    Node *temp = rear->next;          // front node
+    if (rear == temp) rear = NULL;    // only one order
+    else rear->next = temp->next;     // unlink front
+    delete temp;
+    count--;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="displayOrders()">
+Node *temp = rear->next;
+do {
+    cout << temp->orderNo << temp->customerName << temp->pizzaName;
+    temp = temp->next;
+} while (temp != rear->next);
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical5.cpp">
+// Name: Atharva Shimpi
+// PRN: 202501040223 - 320
+#include <iostream>
+#include <string>
+using namespace std;
+
+//---------------------------------------------------------
+// NODE CLASS
+//---------------------------------------------------------
+class Node
+{
+public:
+    int orderNo;
+    string customerName;
+    string pizzaName;
+    Node *next;
+
+    Node(int no, string cname, string pname)
+    {
+        orderNo = no;
+        customerName = cname;
+        pizzaName = pname;
+        next = NULL;
+    }
+};
+
+//---------------------------------------------------------
+// PIZZA PARLOR CLASS
+//---------------------------------------------------------
+class PizzaParlor
+{
+private:
+    Node *rear;
+    int count;        // number of currently pending orders.
+    int maxOrders;    // Stores the maximum capacity M of the pizza parlor
+    int orderCounter; // Generates unique order numbers.
+
+public:
+    //-----------------------------------------------------
+    // CONSTRUCTOR
+    //-----------------------------------------------------
+    PizzaParlor(int M)
+    {
+        rear = NULL;
+        count = 0;
+        maxOrders = M;
+        orderCounter = 1;
+    }
+
+    //-----------------------------------------------------
+    // PLACE ORDER
+    //-----------------------------------------------------
+    void placeOrder()
+    {
+        if (count == maxOrders)
+        {
+            cout << "\nPizza Parlor is Full!";
+            cout << "\nCannot accept more orders.\n";
+            return;
+        }
+
+        string customerName, pizzaName;
+        cin.ignore();
+        cout << "\nEnter Customer Name: ";
+        getline(cin, customerName);
+        cout << "Enter Pizza Name: ";
+        getline(cin, pizzaName);
+
+        Node *newNode = new Node(orderCounter, customerName, pizzaName);
+
+        if (rear == NULL)
+        {
+            // First order
+            rear = newNode;
+            rear->next = rear;
+        }
+        else
+        {
+            // Insert new node after rear
+            newNode->next = rear->next;
+            rear->next = newNode;
+            // New node becomes rear
+            rear = newNode;
+        }
+
+        count++;
+        cout << "\nOrder Placed Successfully!";
+        cout << "\nOrder Number: " << orderCounter << endl;
+        orderCounter++;
+    }
+
+    //-----------------------------------------------------
+    // SERVE ORDER
+    //-----------------------------------------------------
+    void serveOrder()
+    {
+        if (rear == NULL)
+        {
+            cout << "\nNo orders to serve.\n";
+            return;
+        }
+
+        // Front node is rear->next
+        Node *temp = rear->next;
+
+        cout << "\nServing Order";
+        cout << "\nOrder Number: " << temp->orderNo;
+        cout << "\nCustomer Name: " << temp->customerName;
+        cout << "\nPizza Name: " << temp->pizzaName << endl;
+
+        // Only one order present
+        if (rear == temp)
+        {
+            rear = NULL;
+        }
+        else
+        {
+            // Remove front node
+            rear->next = temp->next;
+        }
+
+        delete temp;
+        count--;
+        cout << "\nOrder Served Successfully!\n";
+    }
+
+    //-----------------------------------------------------
+    // DISPLAY ORDERS
+    //-----------------------------------------------------
+    void displayOrders()
+    {
+        if (rear == NULL)
+        {
+            cout << "\nNo pending orders.\n";
+            return;
+        }
+
+        Node *temp = rear->next;
+
+        cout << "\n------------------------------";
+        cout << "\nPENDING PIZZA ORDERS";
+        cout << "\n------------------------------";
+
+        do
+        {
+            cout << "\nOrder Number: " << temp->orderNo;
+            cout << "\nCustomer Name: " << temp->customerName;
+            cout << "\nPizza Name: " << temp->pizzaName;
+            cout << "\n------------------------------";
+            temp = temp->next;
+        } while (temp != rear->next);
+
+        cout << "\n";
+    }
+
+    //-----------------------------------------------------
+    // DISPLAY STATUS
+    //-----------------------------------------------------
+    void displayStatus()
+    {
+        cout << "\nMaximum Orders: " << maxOrders;
+        cout << "\nPending Orders: " << count;
+        cout << "\nAvailable Slots: " << maxOrders - count << endl;
+    }
+
+    //-----------------------------------------------------
+    // DESTRUCTOR
+    //-----------------------------------------------------
+    ~PizzaParlor()
+    {
+        while (rear != NULL)
+        {
+            Node *temp = rear->next;
+            if (rear == temp)
+            {
+                rear = NULL;
+            }
+            else
+            {
+                rear->next = temp->next;
+            }
+            delete temp;
+        }
+    }
+};
+
+//---------------------------------------------------------
+// MAIN FUNCTION
+//---------------------------------------------------------
+int main()
+{
+    int M, choice;
+
+    cout << "Enter Maximum Number of Orders (M): ";
+    cin >> M;
+
+    PizzaParlor pizza(M);
+
+    do
+    {
+        cout << "\n\n================================";
+        cout << "\nPIZZA PARLOR SYSTEM";
+        cout << "\n================================";
+        cout << "\n1. Place Order";
+        cout << "\n2. Serve Order";
+        cout << "\n3. Display Orders";
+        cout << "\n4. Display Status";
+        cout << "\n5. Exit";
+        cout << "\n================================";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                pizza.placeOrder();
+                break;
+            case 2:
+                pizza.serveOrder();
+                break;
+            case 3:
+                pizza.displayOrders();
+                break;
+            case 4:
+                pizza.displayStatus();
+                break;
+            case 5:
+                cout << "\nThank you for using Pizza Parlor System!";
+                break;
+            default:
+                cout << "\nInvalid Choice!";
+        }
+    } while (choice != 5);
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P6 ================= -->
+<section class="prac" id="p6" data-nav="06|Stack: Expressions">
+  <div class="num">PRACTICAL 06</div>
+  <h2>Stack Applications — Expression Conversion &amp; Evaluation</h2>
+  <p class="aim">Convert infix to postfix, prefix to infix, and evaluate a postfix expression using stacks.</p>
+  <div class="meta"><span class="chip"><i>All three</i> O(n)</span><span class="chip"><i>Precedence</i> ^ &gt; * / % &gt; + -</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>Infix → Postfix</h4>
+      <li>Scan the infix expression left to right.</li>
+      <li><b>Operand</b>: append it to the postfix output.</li>
+      <li><b>'('</b>: push on the stack.</li>
+      <li><b>')'</b>: pop and append operators until '(' is on top, then pop and discard '('.</li>
+      <li><b>Operator</b>: while the stack is not empty, the top is not '(' and <code class="i">prec(top) ≥ prec(ch)</code>, pop and append. Then push <code class="i">ch</code>.</li>
+      <li>At the end, pop all remaining operators to the output.</li>
+      <h4 class="reset">Prefix → Infix</h4>
+      <li>Scan the prefix expression right to left.</li>
+      <li><b>Operand</b>: push it as a string.</li>
+      <li><b>Operator</b>: <code class="i">op1 = pop()</code>, <code class="i">op2 = pop()</code>, push <code class="i">"(" + op1 + ch + op2 + ")"</code>.</li>
+      <li>The single string left on the stack is the infix expression.</li>
+      <h4 class="reset">Postfix evaluation</h4>
+      <li>Scan left to right.</li>
+      <li><b>Operand (digit)</b>: push <code class="i">ch − '0'</code>.</li>
+      <li><b>Operator</b>: <code class="i">op1 = pop()</code>, <code class="i">op2 = pop()</code>, compute <code class="i">op2 (ch) op1</code> and push the result.</li>
+      <li>The final pop is the answer.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="precedence()">
+int precedence(char op) {
+    if (op == '^') return 3;
+    else if (op == '*' || op == '/' || op == '%') return 2;
+    else if (op == '+' || op == '-') return 1;
+    else return 0;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="infixToPostfix() — scan loop">
+for (int j = 0; j < len; j++) {
+    char ch = infix[j];
+    if (isalnum(ch))            postfix[i++] = ch;
+    else if (ch == '(')         s.push(ch);
+    else if (ch == ')') {
+        while (!s.isEmpty() && s.peek() != '(') postfix[i++] = s.pop();
+        if (!s.isEmpty()) s.pop();                 // discard '('
+    }
+    else {
+        while (!s.isEmpty() && s.peek() != '(' &&
+               precedence(s.peek()) >= precedence(ch))
+            postfix[i++] = s.pop();
+        s.push(ch);
+    }
+}
+while (!s.isEmpty()) postfix[i++] = s.pop();
+    </script>
+    <script type="text/plain" class="src" data-label="prefixToInfix() — scan loop">
+for (int i = prefix.length() - 1; i >= 0; i--) {   // right to left
+    char ch = prefix[i];
+    if (isalnum(ch)) s.push(string(1, ch));
+    else {
+        string op1 = s.pop();
+        string op2 = s.pop();
+        s.push("(" + op1 + ch + op2 + ")");
+    }
+}
+    </script>
+    <script type="text/plain" class="src" data-label="Postfix_Evaluation() — core">
+if (ch >= '0' && ch <= '9') s.push(ch - '0');
+else {
+    int op1 = s.pop();
+    int op2 = s.pop();
+    switch (ch) {
+        case '+': result = op2 + op1; break;
+        case '-': result = op2 - op1; break;
+        case '*': result = op2 * op1; break;
+        case '/': result = op2 / op1; break;
+        case '%': result = op2 % op1; break;
+        case '^': result = pow(op2, op1); break;
+    }
+    s.push(result);
+}
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical6.cpp">
+#include <iostream>
+#include <cstring>
+#include <cmath>
+using namespace std;
+
+//char stack (used for infix to postfix)
+class CharStack
+{
+    char arr[100];
+    int top;
+
+public:
+    CharStack()
+    {
+        top = -1;
+    }
+
+    void push(char x)
+    {
+        top = top + 1;
+        arr[top] = x;
+    }
+
+    char pop()
+    {
+        char x = arr[top];
+        top = top - 1;
+        return x;
+    }
+
+    char peek()
+    {
+        if (top == -1)
+            return '\0';
+        return arr[top];
+    }
+
+    bool isEmpty()
+    {
+        if (top == -1)
+            return true;
+        else
+            return false;
+    }
+};
+
+//string stack (for prefix to infix)
+class StringStack
+{
+    string arr[100];
+    int top;
+
+public:
+    StringStack()
+    {
+        top = -1;
+    }
+
+    void push(string x)
+    {
+        top = top + 1;
+        arr[top] = x;
+    }
+
+    string pop()
+    {
+        string x = arr[top];
+        top = top - 1;
+        return x;
+    }
+
+    bool isEmpty()
+    {
+        if (top == -1)
+            return true;
+        else
+            return false;
+    }
+};
+
+//precedence order for operands
+int precedence(char op)
+{
+    if (op == '^')
+        return 3;
+    else if (op == '*' || op == '/' || op == '%')
+        return 2;
+    else if (op == '+' || op == '-')
+        return 1;
+    else
+        return 0;
+}
+
+//infix to postfix
+void infixToPostfix()
+{
+    CharStack s;
+    char infix[100];
+    char postfix[100];
+    int i = 0;
+
+    cout << "\nEnter infix expression: ";
+    cin >> infix;
+
+    int len = strlen(infix);
+
+    for (int j = 0; j < len; j++)
+    {
+        char ch = infix[j];
+
+        //operands
+        if ((ch >= 'a' && ch <= 'z') ||
+            (ch >= 'A' && ch <= 'Z') ||
+            (ch >= '0' && ch <= '9'))
+        {
+            postfix[i] = ch;
+            i++;
+        }
+        //opening brack
+        else if (ch == '(')
+        {
+            s.push(ch);
+        }
+        //closing brack
+        else if (ch == ')')
+        {
+            while (!s.isEmpty() && s.peek() != '(')
+            {
+                postfix[i] = s.pop();
+                i++;
+            }
+            if (!s.isEmpty())
+                s.pop();
+        }
+        //operator
+        else
+        {
+            while (!s.isEmpty() &&
+                   s.peek() != '(' &&
+                   precedence(s.peek()) >= precedence(ch))
+            {
+                postfix[i] = s.pop();
+                i++;
+            }
+            s.push(ch);
+        }
+    }
+
+    //pop remaining
+    while (!s.isEmpty())
+    {
+        postfix[i] = s.pop();
+        i++;
+    }
+
+    postfix[i] = '\0';
+    cout << "Postfix expression: " << postfix << endl;
+}
+
+// prefix to infix
+void prefixToInfix()
+{
+    StringStack s;
+    string prefix;
+
+    cout << "\nEnter prefix expression: ";
+    cin >> prefix;
+
+    // Scan from RIGHT to LEFT
+    for (int i = prefix.length() - 1; i >= 0; i--)
+    {
+        char ch = prefix[i];
+
+        if ((ch >= 'A' && ch <= 'Z') ||
+            (ch >= 'a' && ch <= 'z') ||
+            (ch >= '0' && ch <= '9'))
+        {
+            string temp(1, ch);
+            s.push(temp);
+        }
+        else
+        {
+            string op1 = s.pop();
+            string op2 = s.pop();
+            string temp = "(" + op1 + ch + op2 + ")";
+            s.push(temp);
+        }
+    }
+    cout << "Infix expression: " << s.pop() << endl;
+}
+
+class IntStack
+{
+    int arr[100];
+    int top;
+
+public:
+    IntStack()
+    {
+        top = -1;
+    }
+
+    void push(int x)
+    {
+        top = top + 1;
+        arr[top] = x;
+    }
+
+    int pop()
+    {
+        int x = arr[top];
+        top = top - 1;
+        return x;
+    }
+
+    bool isEmpty()
+    {
+        if (top == -1)
+            return true;
+        else
+            return false;
+    }
+};
+
+void Postfix_Evaluation() {
+    IntStack s;
+    char postfix[100];
+
+    cout << "\nEnter postfix expression: ";
+    cin >> postfix;
+
+    for (int i = 0; postfix[i] != '\0'; i++) {
+        char ch = postfix[i];
+
+        if (ch >= '0' && ch <= '9') {
+            int x = ch - '0';
+            s.push(x);
+        }
+        else {
+            int op1 = s.pop();
+            int op2 = s.pop();
+            int result;
+
+            switch (ch) {
+                case '+':
+                    result = op2 + op1;
+                    break;
+                case '-':
+                    result = op2 - op1;
+                    break;
+                case '*':
+                    result = op2 * op1;
+                    break;
+                case '/':
+                    result = op2 / op1;
+                    break;
+                case '%':
+                    result = op2 % op1;
+                    break;
+                case '^':
+                    result = pow(op2, op1);
+                    break;
+                default:
+                    cout << "\nInvalid choice!";
+                    break;
+            }
+            s.push(result);
+        }
+    }
+    cout << "Final result after evaluation of expression = " << s.pop() << endl;
+}
+
+int main()
+{
+    int choice;
+
+    while (true)
+    {
+        cout << "\n\tEXPRESSION MENU";
+        cout << "\n1. Infix to Postfix";
+        cout << "\n2. Prefix to Infix";
+        cout << "\n3. Postfix Evaluation";
+        cout << "\n4. Exit";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                infixToPostfix();
+                break;
+            case 2:
+                prefixToInfix();
+                break;
+            case 3:
+                Postfix_Evaluation();
+                break;
+            case 4:
+                cout << "\nExiting program...";
+                return 0;
+            default:
+                cout << "\nInvalid choice!";
+        }
+    }
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P7 ================= -->
+<section class="prac" id="p7" data-nav="07|Sudoku (Backtracking)">
+  <div class="num">PRACTICAL 07</div>
+  <h2>4×4 Sudoku Solver — Backtracking</h2>
+  <p class="aim">Fill a 4×4 Sudoku grid (digits 1–4) so that no digit repeats in any row, column or 2×2 sub-grid.</p>
+  <div class="meta"><span class="chip"><i>Worst case</i> O(4^k) for k empty cells</span><span class="chip"><i>Technique</i> recursion + backtracking</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>solve()</h4>
+      <li>Find the first empty cell (value 0) scanning row by row. If none exists, the puzzle is solved: return <code class="i">true</code>.</li>
+      <li>For each number <code class="i">num = 1 … 4</code>, check <code class="i">isSafe(row, col, num)</code>.</li>
+      <li>If safe, place it: <code class="i">board[row][col] = num</code>, then recursively call <code class="i">solve()</code>. If that returns true, return true.</li>
+      <li>Otherwise <b>backtrack</b>: reset <code class="i">board[row][col] = 0</code> and try the next number.</li>
+      <li>If no number fits, return <code class="i">false</code>.</li>
+      <h4 class="reset">isSafe(row, col, num)</h4>
+      <li>Return false if <code class="i">num</code> already exists in the row.</li>
+      <li>Return false if <code class="i">num</code> already exists in the column.</li>
+      <li>Sub-grid start: <code class="i">startRow = row − row%2</code>, <code class="i">startCol = col − col%2</code>. Return false if <code class="i">num</code> exists in this 2×2 block.</li>
+      <li>Otherwise return true.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="isSafe()">
+bool isSafe(int row, int col, int num) {
+    for (int i = 0; i < 4; i++)
+        if (board[row][i] == num) return false;      // row
+    for (int i = 0; i < 4; i++)
+        if (board[i][col] == num) return false;      // column
+    int startRow = row - row % 2;
+    int startCol = col - col % 2;
+    for (int i = 0; i < 2; i++)
+        for (int j = 0; j < 2; j++)
+            if (board[i + startRow][j + startCol] == num)
+                return false;                         // 2x2 box
+    return true;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="solve() — backtracking">
+for (int num = 1; num <= 4; num++) {
+    if (isSafe(row, col, num)) {
+        board[row][col] = num;      // place
+        if (solve()) return true;   // recurse
+        board[row][col] = 0;        // backtrack
+    }
+}
+return false;
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical7.cpp">
+#include <iostream>
+using namespace std;
+
+class Sudoku
+{
+private:
+    int board[4][4]; // 2 x 2 Sudoku (4 values in each box)
+
+    // Checks whether a number can be placed at a position
+    bool isSafe(int row, int col, int num)
+    {
+        // Check row
+        for (int i = 0; i < 4; i++)
+        {
+            if (board[row][i] == num)
+                return false;
+        }
+
+        // Check column
+        for (int i = 0; i < 4; i++)
+        {
+            if (board[i][col] == num)
+                return false;
+        }
+
+        // Check 2x2 subgrid (Crucial for 4x4 Sudoku)
+        int startRow = row - row % 2;
+        int startCol = col - col % 2;
+
+        for (int i = 0; i < 2; i++)
+        {
+            for (int j = 0; j < 2; j++)
+            {
+                if (board[i + startRow][j + startCol] == num)
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Backtracking function
+    bool solve()
+    {
+        int row = -1;
+        int col = -1;
+        bool emptyFound = false;
+
+        // Find an empty cell
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                if (board[i][j] == 0)
+                {
+                    row = i;
+                    col = j;
+                    emptyFound = true;
+                    break;
+                }
+            }
+            if (emptyFound)
+                break;
+        }
+
+        // No empty cell means Sudoku is solved
+        if (!emptyFound)
+            return true;
+
+        // values are 1, 2, 3 & 4 for 2x2 Sudoku
+        for (int num = 1; num <= 4; num++)
+        {
+            if (isSafe(row, col, num))
+            {
+                board[row][col] = num;
+
+                // Recursively solve remaining cells
+                if (solve())
+                    return true;
+
+                // Backtrack
+                board[row][col] = 0;
+            }
+        }
+
+        return false;
+    }
+
+public:
+    // Method to take input from the user
+    void takeInput()
+    {
+        cout << "Enter the elements of the 4x4 Sudoku grid row by row.\n";
+        cout << "Use 0 to represent an empty cell.\n";
+
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                cout << "Row " << i + 1 << ", Column " << j + 1 << ": ";
+                cin >> board[i][j];
+            }
+        }
+    }
+
+    void display()
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                cout << board[i][j] << " ";
+            }
+            cout << endl;
+        }
+    }
+
+    void solveSudoku()
+    {
+        if (solve())
+            cout << "\nSudoku solved successfully!\n";
+        else
+            cout << "\nNo solution exists.\n";
+    }
+};
+
+int main()
+{
+    Sudoku sudoku;
+
+    //frontend
+    sudoku.takeInput();
+
+    cout << "\nOriginal Sudoku:\n";
+    sudoku.display();
+
+    sudoku.solveSudoku();
+
+    cout << "Solved Sudoku:\n";
+    sudoku.display();
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P8 ================= -->
+<section class="prac" id="p8" data-nav="08|Round Robin">
+  <div class="num">PRACTICAL 08</div>
+  <h2>Round Robin CPU Scheduling — Queue</h2>
+  <p class="aim">Simulate Round Robin scheduling with a time quantum using a ready queue. Compute completion, turnaround and waiting time for each process.</p>
+  <div class="meta"><span class="chip"><i>TAT</i> = CT − AT (AT = 0)</span><span class="chip"><i>WT</i> = TAT − BT</span><span class="chip"><i>Quantum</i> = 3</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <li>Set <code class="i">currentTime = 0</code>. Each process has burst time <code class="i">BT</code> and remaining time <code class="i">RT = BT</code>.</li>
+      <li>Push all process indices into the ready queue (all arrive at time 0).</li>
+      <li>While the queue is not empty: pop the front index <code class="i">i</code>.</li>
+      <li><code class="i">executionTime = min(RT[i], quantum)</code>.</li>
+      <li><code class="i">currentTime += executionTime</code>; <code class="i">RT[i] −= executionTime</code>.</li>
+      <li>If <code class="i">RT[i] == 0</code>: <code class="i">CT = currentTime</code>, <code class="i">TAT = CT</code>, <code class="i">WT = TAT − BT</code>.</li>
+      <li>Else push <code class="i">i</code> back to the end of the queue.</li>
+      <li>After the loop, print the table and the averages: <code class="i">avgWT = ΣWT / n</code>, <code class="i">avgTAT = ΣTAT / n</code>.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="roundRobin() — scheduler loop">
+queue<int> readyQueue;
+int currentTime = 0;
+for (int i = 0; i < n; i++) readyQueue.push(i);
+
+while (!readyQueue.empty()) {
+    int i = readyQueue.front();
+    readyQueue.pop();
+
+    int executionTime = (p[i].RT < quantum) ? p[i].RT : quantum;
+    currentTime += executionTime;
+    p[i].RT -= executionTime;
+
+    if (p[i].RT == 0) {
+        p[i].CT  = currentTime;
+        p[i].TAT = p[i].CT;
+        p[i].WT  = p[i].TAT - p[i].BT;
+    } else {
+        readyQueue.push(i);          // not finished: back of the queue
+    }
+}
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical8.cpp">
+#include <iostream>
+#include <queue>
+#include <vector>
+#include <iomanip>
+using namespace std;
+
+class Process {
+public:
+    int processID;
+    int BT;
+    int RT;
+    int CT;
+    int WT;
+    int TAT;
+
+    Process(int id, int burst) {
+        processID = id;
+        BT = burst;
+        RT = burst;
+        CT = 0;
+        WT = 0;
+        TAT = 0;
+    }
+};
+
+void roundRobin(Process p[], int n, int quantum) {
+    queue<int> readyQueue;
+    int currentTime = 0;
+
+    for (int i = 0; i < n; i++) {
+        readyQueue.push(i);
+    }
+
+    while (!readyQueue.empty()) {
+        int i = readyQueue.front();
+        readyQueue.pop();
+
+        int executionTime;
+        if (p[i].RT < quantum) {
+            executionTime = p[i].RT;
+        }
+        else {
+            executionTime = quantum;
+        }
+
+        currentTime += executionTime;
+        p[i].RT -= executionTime;
+
+        if (p[i].RT == 0) {
+            p[i].CT = currentTime;
+            p[i].TAT = p[i].CT;
+            p[i].WT = p[i].TAT - p[i].BT;
+        }
+        else {
+            readyQueue.push(i);
+        }
+    }
+
+    int totalWT = 0, totalTAT = 0;
+
+    cout << "\nPID\tBT\tCT\tTAT\tWT\n";
+
+    for (int i = 0; i < n; i++) {
+        cout << p[i].processID << "\t"
+             << p[i].BT << "\t"
+             << p[i].CT << "\t"
+             << p[i].TAT << "\t"
+             << p[i].WT << endl;
+
+        totalWT += p[i].WT;
+        totalTAT += p[i].TAT;
+    }
+
+    cout << fixed << setprecision(2);
+    cout << "\nAverage Waiting Time = "
+         << (double)totalWT / n;
+    cout << "\nAverage Turnaround Time = "
+         << (double)totalTAT / n << endl;
+}
+
+int main() {
+    Process p[] = {
+        Process(0, 5),
+        Process(2, 5),
+        Process(3, 8),
+        Process(4, 7),
+    };
+
+    int n = sizeof(p) / sizeof(p[0]);
+    int quantum = 3;
+
+    roundRobin(p, n, quantum);
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P9 ================= -->
+<section class="prac" id="p9" data-nav="09|Deque">
+  <div class="num">PRACTICAL 09</div>
+  <h2>Double-Ended Queue (Deque) — Linked Implementation</h2>
+  <p class="aim">Implement a deque with a doubly linked list. Input-restricted: insert only at rear. Output-restricted: delete only at front.</p>
+  <div class="meta"><span class="chip"><i>All four operations</i> O(1)</span><span class="chip"><i>Pointers</i> front, rear</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>Insert at front</h4>
+      <li>Create a node: <code class="i">next = front</code>, <code class="i">prev = NULL</code>.</li>
+      <li>If empty, <code class="i">front = rear = newnode</code>. Else <code class="i">front→prev = newnode</code>, <code class="i">front = newnode</code>.</li>
+      <h4 class="reset">Insert at rear</h4>
+      <li>Create a node: <code class="i">next = NULL</code>, <code class="i">prev = rear</code>.</li>
+      <li>If empty, <code class="i">front = rear = newnode</code>. Else <code class="i">rear→next = newnode</code>, <code class="i">rear = newnode</code>.</li>
+      <h4 class="reset">Delete from front</h4>
+      <li>If empty, print "underflow" and stop. Let <code class="i">cur = front</code>.</li>
+      <li>If <code class="i">front == rear</code>, set both to NULL. Else <code class="i">front = front→next</code>, <code class="i">front→prev = NULL</code>.</li>
+      <li>Delete <code class="i">cur</code>.</li>
+      <h4 class="reset">Delete from rear</h4>
+      <li>If empty, print "underflow" and stop. Let <code class="i">cur = rear</code>.</li>
+      <li>If <code class="i">front == rear</code>, set both to NULL. Else <code class="i">rear = rear→prev</code>, <code class="i">rear→next = NULL</code>.</li>
+      <li>Delete <code class="i">cur</code>.</li>
+      <h4 class="reset">Restricted menus</h4>
+      <li><b>Input restricted</b> allows: insert rear, delete rear, delete front.</li>
+      <li><b>Output restricted</b> allows: insert rear, insert front, delete front.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="insertFront() / insertRear()">
+void insertFront(int customer_no) {
+    Node *newnode = new Node;
+    newnode->customer_no = customer_no;
+    newnode->next = front;
+    newnode->prev = nullptr;
+    if (front == nullptr) front = rear = newnode;
+    else { front->prev = newnode; front = newnode; }
+}
+
+void insertRear(int customer_no) {
+    Node *newnode = new Node;
+    newnode->customer_no = customer_no;
+    newnode->next = nullptr;
+    newnode->prev = rear;
+    if (rear == nullptr) front = rear = newnode;
+    else { rear->next = newnode; rear = newnode; }
+}
+    </script>
+    <script type="text/plain" class="src" data-label="deleteFront() / deleteRear()">
+void deleteFront() {
+    if (front == nullptr) { cout << "Deque is empty."; return; }
+    Node *current = front;
+    if (front == rear) front = rear = nullptr;
+    else { front = front->next; front->prev = nullptr; }
+    delete current;
+}
+
+void deleteRear() {
+    if (rear == nullptr) { cout << "Deque is empty."; return; }
+    Node *current = rear;
+    if (front == rear) front = rear = nullptr;
+    else { rear = rear->prev; rear->next = nullptr; }
+    delete current;
+}
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical9.cpp">
+#include <iostream>
+using namespace std;
+
+// NODE CLASS
+class Node {
+public:
+    int customer_no;
+    Node *next;
+    Node *prev;
+};
+
+// DEQUE CLASS
+class Deque {
+public:
+    Node *front;
+    Node *rear;
+
+    // Constructor
+    Deque() {
+        front = nullptr;
+        rear = nullptr;
+    }
+
+    // Destructor to prevent memory leaks
+    ~Deque() {
+        Node *current = front;
+        while (current != nullptr) {
+            Node *next = current->next;
+            delete current;
+            current = next;
+        }
+    }
+
+    // Check whether deque is empty
+    bool isEmpty() {
+        return front == nullptr;
+    }
+
+    // Insert at front
+    void insertFront(int customer_no) {
+        Node *newnode = new Node;
+        newnode->customer_no = customer_no;
+        newnode->next = front;
+        newnode->prev = nullptr;
+
+        if (front == nullptr) {
+            front = rear = newnode;
+        } else {
+            front->prev = newnode;
+            front = newnode;
+        }
+        cout << "Customer " << customer_no << " inserted at front." << endl;
+    }
+
+    // Insert at rear
+    void insertRear(int customer_no) {
+        Node *newnode = new Node;
+        newnode->customer_no = customer_no;
+        newnode->next = nullptr;
+        newnode->prev = rear;
+
+        if (rear == nullptr) {
+            front = rear = newnode;
+        } else {
+            rear->next = newnode;
+            rear = newnode;
+        }
+        cout << "Customer " << customer_no << " inserted at rear." << endl;
+    }
+
+    // Delete from front
+    void deleteFront() {
+        if (front == nullptr) {
+            cout << "Deque is empty. Nothing to delete." << endl;
+            return;
+        }
+        Node *current = front;
+        if (front == rear) {
+            front = rear = nullptr;
+        } else {
+            front = front->next;
+            front->prev = nullptr;
+        }
+        cout << "Customer " << current->customer_no << " deleted from front." << endl;
+        delete current;
+    }
+
+    // Delete from rear
+    void deleteRear() {
+        if (rear == nullptr) {
+            cout << "Deque is empty. Nothing to delete." << endl;
+            return;
+        }
+        Node *current = rear;
+        if (front == rear) {
+            front = rear = nullptr;
+        } else {
+            rear = rear->prev;
+            rear->next = nullptr;
+        }
+        cout << "Customer " << current->customer_no << " deleted from rear." << endl;
+        delete current;
+    }
+
+    // Display deque
+    void display() {
+        if (front == nullptr) {
+            cout << "Deque is empty." << endl;
+            return;
+        }
+        Node *current = front;
+        cout << "Current Queue: [FRONT] ";
+        while (current != nullptr) {
+            cout << current->customer_no << " ";
+            current = current->next;
+        }
+        cout << "[REAR]" << endl;
+    }
+};
+
+// MAIN FUNCTION
+int main() {
+    Deque dq;
+    int choice;
+    int customer_no;
+
+    do {
+        cout << "\n========== DEQUE MENU ==========" << endl;
+        cout << "1. Input Restricted Deque" << endl;
+        cout << "2. Output Restricted Deque" << endl;
+        cout << "3. Display Deque" << endl;
+        cout << "4. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                int ch;
+                cout << "\n========== Input Restricted Deque ==========" << endl;
+                cout << "1. Input at rear" << endl;
+                cout << "2. Delete at rear" << endl;
+                cout << "3. Delete at front" << endl;
+                cout << "4. Cancel" << endl;
+                cout << "Enter your choice: ";
+                cin >> ch;
+
+                switch (ch) {
+                    case 1:
+                        cout << "Enter customer number: ";
+                        cin >> customer_no;
+                        dq.insertRear(customer_no);
+                        dq.display();
+                        break;
+                    case 2:
+                        dq.deleteRear();
+                        dq.display();
+                        break;
+                    case 3:
+                        dq.deleteFront();
+                        dq.display();
+                        break;
+                    case 4:
+                        break;
+                    default:
+                        cout << "Invalid choice. Menu Terminated." << endl;
+                        break;
+                }
+                break;
+            }
+            case 2: {
+                int c;
+                cout << "\n========== Output Restricted Deque ==========" << endl;
+                cout << "1. Input at rear" << endl;
+                cout << "2. Input at front" << endl;
+                cout << "3. Delete at front" << endl;
+                cout << "4. Cancel" << endl;
+                cout << "Enter your choice: ";
+                cin >> c;
+
+                switch (c) {
+                    case 1:
+                        cout << "Enter customer number: ";
+                        cin >> customer_no;
+                        dq.insertRear(customer_no);
+                        dq.display();
+                        break;
+                    case 2:
+                        cout << "Enter customer number: ";
+                        cin >> customer_no;
+                        dq.insertFront(customer_no);
+                        dq.display();
+                        break;
+                    case 3:
+                        dq.deleteFront();
+                        dq.display();
+                        break;
+                    case 4:
+                        break;
+                    default:
+                        cout << "Invalid choice. Menu Terminated." << endl;
+                        break;
+                }
+                break;
+            }
+            case 3:
+                cout << "\n";
+                dq.display();
+                break;
+            case 4:
+                cout << "Exiting the Program..." << endl;
+                break;
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+                break;
+        }
+    } while (choice != 4);
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P10 ================= -->
+<section class="prac" id="p10" data-nav="10|Sorting &amp; Searching">
+  <div class="num">PRACTICAL 10</div>
+  <h2>Sorting &amp; Searching — Student Database</h2>
+  <p class="aim">Bubble sort by roll no, insertion sort by name, quick sort by SGPA (toppers), linear search by SGPA, binary search by name, and Fibonacci search for a Computer-department student.</p>
+  <div class="meta"><span class="chip"><i>Bubble / Insertion</i> O(n²)</span><span class="chip"><i>Quick</i> O(n log n) avg</span><span class="chip"><i>Linear</i> O(n)</span><span class="chip"><i>Binary / Fibonacci</i> O(log n)</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <h4>a) Bubble sort (roll no, ascending)</h4>
+      <li>For <code class="i">i = 0 … n-2</code>, for <code class="i">j = 0 … n-i-2</code>: if <code class="i">arr[j].rollNo &gt; arr[j+1].rollNo</code>, swap them.</li>
+      <h4 class="reset">b) Insertion sort (name)</h4>
+      <li>For <code class="i">i = 1 … n-1</code>: <code class="i">key = arr[i]</code>, <code class="i">j = i-1</code>.</li>
+      <li>While <code class="i">j ≥ 0</code> and <code class="i">arr[j].name &gt; key.name</code>, shift <code class="i">arr[j]</code> to <code class="i">arr[j+1]</code> and decrement <code class="i">j</code>.</li>
+      <li>Place <code class="i">key</code> at <code class="i">arr[j+1]</code>.</li>
+      <h4 class="reset">c) Quick sort (SGPA, descending)</h4>
+      <li>Pivot = <code class="i">arr[high].sgpa</code>, <code class="i">i = low-1</code>.</li>
+      <li>For <code class="i">j = low … high-1</code>: if <code class="i">arr[j].sgpa ≥ pivot</code>, <code class="i">i++</code> and swap <code class="i">arr[i], arr[j]</code>.</li>
+      <li>Swap <code class="i">arr[i+1], arr[high]</code>. The pivot index is <code class="i">i+1</code>.</li>
+      <li>Recursively sort <code class="i">[low, pi-1]</code> and <code class="i">[pi+1, high]</code>. The first 10 records are the toppers.</li>
+      <h4 class="reset">d) Linear search (SGPA)</h4>
+      <li>Traverse all records. Print every record whose SGPA matches the target (within 0.001). If none, print "not found".</li>
+      <h4 class="reset">e) Binary search (name, non-recursive)</h4>
+      <li>Records must be sorted by name. <code class="i">low = 0</code>, <code class="i">high = n-1</code>.</li>
+      <li>While <code class="i">low ≤ high</code>: <code class="i">mid = low + (high-low)/2</code>. If the name matches, stop. If <code class="i">arr[mid].name &lt; target</code>, <code class="i">low = mid+1</code>. Else <code class="i">high = mid-1</code>.</li>
+      <li>On a match, extend left and right to print duplicate names.</li>
+      <h4 class="reset">f) Fibonacci search (department = Computer)</h4>
+      <li>Sort a copy by department. Find the smallest Fibonacci number <code class="i">fibM ≥ n</code>, with <code class="i">fibMMm1</code> and <code class="i">fibMMm2</code> the two before it. <code class="i">offset = -1</code>.</li>
+      <li>While <code class="i">fibM &gt; 1</code>: <code class="i">i = min(offset + fibMMm2, n-1)</code>.</li>
+      <li>If <code class="i">dept[i] &lt; "Computer"</code>, move down one Fibonacci step and set <code class="i">offset = i</code>. If <code class="i">dept[i] &gt; "Computer"</code>, move down two Fibonacci steps.</li>
+      <li>If equal, scan neighbours with the same department for the student's name and report found / not found.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="bubbleSortRoll()">
+void bubbleSortRoll(Student arr[], int n) {
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - i - 1; j++)
+            if (arr[j].rollNo > arr[j + 1].rollNo)
+                swap(arr[j], arr[j + 1]);
+}
+    </script>
+    <script type="text/plain" class="src" data-label="insertionSortName()">
+void insertionSortName(Student arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        Student key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j].name > key.name) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+    </script>
+    <script type="text/plain" class="src" data-label="partitionSGPA() + quickSortSGPA()">
+int partitionSGPA(Student arr[], int low, int high) {
+    float pivot = arr[high].sgpa;
+    int i = low - 1;
+    for (int j = low; j < high; j++)
+        if (arr[j].sgpa >= pivot) { i++; swap(arr[i], arr[j]); }
+    swap(arr[i + 1], arr[high]);
+    return i + 1;
+}
+void quickSortSGPA(Student arr[], int low, int high) {
+    if (low < high) {
+        int pi = partitionSGPA(arr, low, high);
+        quickSortSGPA(arr, low, pi - 1);
+        quickSortSGPA(arr, pi + 1, high);
+    }
+}
+    </script>
+    <script type="text/plain" class="src" data-label="binarySearchName() — core loop">
+int low = 0, high = n - 1, foundIdx = -1;
+while (low <= high) {
+    int mid = low + (high - low) / 2;
+    if (arr[mid].name == targetName)      { foundIdx = mid; break; }
+    else if (arr[mid].name < targetName)  low = mid + 1;
+    else                                  high = mid - 1;
+}
+    </script>
+    <script type="text/plain" class="src" data-label="fibonacciSearchComputer() — core">
+int fibMMm2 = 0, fibMMm1 = 1, fibM = 1;
+while (fibM < n) { fibMMm2 = fibMMm1; fibMMm1 = fibM; fibM = fibMMm2 + fibMMm1; }
+int offset = -1;
+while (fibM > 1) {
+    int i = min(offset + fibMMm2, n - 1);
+    if (temp[i].dept < targetDept) {            // go right
+        fibM = fibMMm1; fibMMm1 = fibMMm2; fibMMm2 = fibM - fibMMm1; offset = i;
+    } else if (temp[i].dept > targetDept) {     // go left
+        fibM = fibMMm2; fibMMm1 -= fibMMm2; fibMMm2 = fibM - fibMMm1;
+    } else {
+        /* scan neighbours with dept == "Computer" for studentName */
+    }
+}
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical10.cpp">
+#include <iostream>
+#include <string>
+#include <cmath>
+using namespace std;
+
+const int MAX = 50;
+
+struct Student {
+    int rollNo;
+    string name;
+    float sgpa;
+    string dept;
+};
+
+void copyRecords(Student src[], Student dest[], int n) {
+    for (int i = 0; i < n; i++) {
+        dest[i] = src[i];
+    }
+}
+
+void displayStudent(const Student &s) {
+    cout << "Roll: " << s.rollNo
+         << " | Name: " << s.name
+         << " | SGPA: " << s.sgpa
+         << " | Dept: " << s.dept << "\n";
+}
+
+void displayAll(Student arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        displayStudent(arr[i]);
+    }
+}
+
+// a) Bubble Sort by Roll No (Ascending)
+void bubbleSortRoll(Student arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j].rollNo > arr[j + 1].rollNo) {
+                swap(arr[j], arr[j + 1]);
+            }
+        }
+    }
+}
+
+// b) Insertion Sort alphabetically by Name
+void insertionSortName(Student arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        Student key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j].name > key.name) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+// c) Quick Sort by SGPA (Descending so index 0..9 are top scorers)
+int partitionSGPA(Student arr[], int low, int high) {
+    float pivot = arr[high].sgpa;
+    int i = low - 1;
+    for (int j = low; j < high; j++) {
+        if (arr[j].sgpa >= pivot) {
+            i++;
+            swap(arr[i], arr[j]);
+        }
+    }
+    swap(arr[i + 1], arr[high]);
+    return i + 1;
+}
+
+void quickSortSGPA(Student arr[], int low, int high) {
+    if (low < high) {
+        int pi = partitionSGPA(arr, low, high);
+        quickSortSGPA(arr, low, pi - 1);
+        quickSortSGPA(arr, pi + 1, high);
+    }
+}
+
+// d) Linear Search by SGPA (all matching students)
+void linearSearchSGPA(Student arr[], int n, float targetSGPA) {
+    bool found = false;
+    for (int i = 0; i < n; i++) {
+        if (fabs(arr[i].sgpa - targetSGPA) < 0.001f) {
+            displayStudent(arr[i]);
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "No student found with SGPA " << targetSGPA << "\n";
+    }
+}
+
+// e) Binary Search without recursion by Name
+void binarySearchName(Student arr[], int n, string targetName) {
+    int low = 0, high = n - 1, foundIdx = -1;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        if (arr[mid].name == targetName) {
+            foundIdx = mid;
+            break;
+        } else if (arr[mid].name < targetName) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    if (foundIdx == -1) {
+        cout << "Student named \"" << targetName << "\" not found.\n";
+        return;
+    }
+
+    // Check neighbors in case of duplicate names
+    int left = foundIdx;
+    while (left - 1 >= 0 && arr[left - 1].name == targetName) left--;
+    int right = foundIdx;
+    while (right + 1 < n && arr[right + 1].name == targetName) right++;
+
+    for (int i = left; i <= right; i++) {
+        displayStudent(arr[i]);
+    }
+}
+
+// Sort by Dept helper for Fibonacci Search
+void sortByDept(Student arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j].dept > arr[j + 1].dept) {
+                swap(arr[j], arr[j + 1]);
+            }
+        }
+    }
+}
+
+// f) Fibonacci Search to check if a student belongs to Computer department
+bool fibonacciSearchComputer(Student arr[], int n, string studentName) {
+    Student temp[MAX];
+    copyRecords(arr, temp, n);
+    sortByDept(temp, n);
+
+    int fibMMm2 = 0;                  // (m-2)'th Fibonacci
+    int fibMMm1 = 1;                  // (m-1)'th Fibonacci
+    int fibM = fibMMm2 + fibMMm1;     // m'th Fibonacci
+
+    while (fibM < n) {
+        fibMMm2 = fibMMm1;
+        fibMMm1 = fibM;
+        fibM = fibMMm2 + fibMMm1;
+    }
+
+    int offset = -1;
+    string targetDept = "Computer";
+
+    while (fibM > 1) {
+        int i = offset + fibMMm2;
+        if (i >= n) i = n - 1;
+
+        if (temp[i].dept < targetDept) {
+            fibM = fibMMm1;
+            fibMMm1 = fibMMm2;
+            fibMMm2 = fibM - fibMMm1;
+            offset = i;
+        } else if (temp[i].dept > targetDept) {
+            fibM = fibMMm2;
+            fibMMm1 = fibMMm1 - fibMMm2;
+            fibMMm2 = fibM - fibMMm1;
+        } else {
+            // Found a Computer dept record; scan range with dept == "Computer" for studentName
+            int k = i;
+            while (k >= 0 && temp[k].dept == targetDept) {
+                if (temp[k].name == studentName) {
+                    displayStudent(temp[k]);
+                    return true;
+                }
+                k--;
+            }
+            k = i + 1;
+            while (k < n && temp[k].dept == targetDept) {
+                if (temp[k].name == studentName) {
+                    displayStudent(temp[k]);
+                    return true;
+                }
+                k++;
+            }
+            return false;
+        }
+    }
+
+    if (fibMMm1 && offset + 1 < n && temp[offset + 1].dept == targetDept) {
+        if (temp[offset + 1].name == studentName) {
+            displayStudent(temp[offset + 1]);
+            return true;
+        }
+    }
+    return false;
+}
+
+int main() {
+    const int n = 15;
+    Student db[n] = {
+        {108, "Rohan Kulkarni", 8.40f, "Computer"},
+        {102, "Ananya Deshmukh", 9.15f, "IT"},
+        {115, "Vikram Joshi", 7.80f, "ENTC"},
+        {105, "Meera Patil", 9.15f, "Computer"},
+        {111, "Siddharth Nair", 8.65f, "Mechanical"},
+        {101, "Aarav Sharma", 9.40f, "Computer"},
+        {114, "Tanvi Gokhale", 8.10f, "IT"},
+        {107, "Karan Verma", 7.95f, "Civil"},
+        {110, "Priya Pawar", 8.90f, "Computer"},
+        {103, "Nikhil More", 8.40f, "ENTC"},
+        {113, "Sneha Chavan", 9.05f, "Computer"},
+        {106, "Devansh Sawant", 7.60f, "Mechanical"},
+        {112, "Ishita Bhosale", 8.85f, "IT"},
+        {104, "Aditya Shinde", 8.25f, "Computer"},
+        {109, "Pooja Deshpande", 9.25f, "Computer"}
+    };
+
+    Student work[n];
+
+    cout << "\n--- a) Roll Call (Bubble Sort by Roll No) ---\n";
+    copyRecords(db, work, n);
+    bubbleSortRoll(work, n);
+    displayAll(work, n);
+
+    cout << "\n--- b) Alphabetical List (Insertion Sort by Name) ---\n";
+    copyRecords(db, work, n);
+    insertionSortName(work, n);
+    displayAll(work, n);
+
+    cout << "\n--- c) Toppers (Quick Sort by SGPA, Top 10) ---\n";
+    copyRecords(db, work, n);
+    quickSortSGPA(work, 0, n - 1);
+    int topLimit = (n < 10) ? n : 10;
+    for (int i = 0; i < topLimit; i++) {
+        cout << (i + 1) << ". ";
+        displayStudent(work[i]);
+    }
+
+    float searchSgpa;
+    cout << "\nEnter SGPA for Linear Search (e.g., 9.15): ";
+    cin >> searchSgpa;
+    linearSearchSGPA(db, n, searchSgpa);
+
+    string searchName;
+    cin.ignore();
+    cout << "\nEnter exact Name for Binary Search (e.g., Meera Patil): ";
+    getline(cin, searchName);
+    copyRecords(db, work, n);
+    insertionSortName(work, n);
+    binarySearchName(work, n, searchName);
+
+    string compStudent;
+    cout << "\nEnter Student Name to check in Computer Dept via Fibonacci Search (e.g., Meera Patil): ";
+    getline(cin, compStudent);
+    if (!fibonacciSearchComputer(db, n, compStudent)) {
+        cout << compStudent << " is not found in Computer department.\n";
+    }
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P11A ================= -->
+<section class="prac" id="p11a" data-nav="11A|Hash: Linear Probing">
+  <div class="num">PRACTICAL 11 · A</div>
+  <h2>Hashing — Linear Probing (without replacement)</h2>
+  <p class="aim">Store cold-drink flavour keys in a table of size 6 using <code class="i">hash(key) = key mod 6</code>. Resolve collisions by linear probing, without replacement.</p>
+  <div class="meta"><span class="chip"><i>Avg</i> O(1)</span><span class="chip"><i>Worst</i> O(n)</span><span class="chip"><i>Probe</i> (index + 1) mod 6</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <li>Initialise all 6 table slots to <code class="i">-1</code> (empty).</li>
+      <li>For each key, compute <code class="i">index = key % 6</code>.</li>
+      <li>While <code class="i">j &lt; 6</code> and <code class="i">table[index] ≠ -1</code>: <code class="i">index = (index + 1) % 6</code>, <code class="i">j++</code>.</li>
+      <li>If <code class="i">j == 6</code>, the table is full, so print a message. Else store the key at <code class="i">table[index]</code>.</li>
+      <li><b>Without replacement</b>: a key already sitting in a slot is never moved, even if it is not at its home position. The new key always probes onward.</li>
+      <li>Display every slot, printing EMPTY for <code class="i">-1</code>.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="insertion with linear probing">
+int index = key % 6;
+int j = 0;
+while (j < 6 && hashTable[index] != -1) {
+    index = (index + 1) % 6;     // next slot, wrap around
+    j++;
+}
+if (j == 6) cout << "Hash table is full.";
+else        hashTable[index] = key;
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical11a.cpp">
+/*
+Raman has a cold drink corner shop in he wants to store information about different
+flavours of cold drink available in a table using hash function hash (key) = key mod 6 where key
+is the data to be inserted into the Hash table. Write a C++ program to implement hash table for
+collision handling using linear probing without chaining without replacement
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int hashTable[6];
+
+    for (int i = 0; i < 6; i++)
+        hashTable[i] = -1;
+
+    int n, key;
+    cout << "Enter number of keys (maximum 6): ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++) {
+        cout << "Enter flavour key: ";
+        cin >> key;
+
+        int index = key % 6;
+        int j = 0;
+
+        while (j < 6 && hashTable[index] != -1) {
+            index = (index + 1) % 6;
+            j++;
+        }
+
+        if (j == 6)
+            cout << "Hash table is full. Cannot insert "
+                 << key << endl;
+        else
+            hashTable[index] = key;
+    }
+
+    cout << "\nHash Table:\n";
+    for (int i = 0; i < 6; i++) {
+        cout << i << " -> ";
+        if (hashTable[i] == -1)
+            cout << "EMPTY";
+        else
+            cout << hashTable[i];
+        cout << endl;
+    }
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P11B ================= -->
+<section class="prac" id="p11b" data-nav="11B|Hash: Quadratic Probing">
+  <div class="num">PRACTICAL 11 · B</div>
+  <h2>Hashing — Quadratic Probing (without replacement)</h2>
+  <p class="aim">Store 11 mango counts in a table of size 11 using <code class="i">hash(key) = key mod 11</code>. Resolve collisions by quadratic probing, without replacement.</p>
+  <div class="meta"><span class="chip"><i>Data</i> 25 15 10 5 11 19 16 36 42 28 32</span><span class="chip"><i>Probe</i> (h + j²) mod 11</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <li>Initialise all 11 slots to <code class="i">-1</code>.</li>
+      <li>For each key, compute the home index <code class="i">h = key % 11</code> and set <code class="i">j = 0</code>.</li>
+      <li>Compute <code class="i">index = (h + j²) % 11</code>.</li>
+      <li>If <code class="i">table[index] == -1</code>, store the key there and stop.</li>
+      <li>Otherwise <code class="i">j++</code> and repeat from step 3 while <code class="i">j &lt; 11</code>.</li>
+      <li>If <code class="i">j</code> reaches 11, the key could not be placed ("Cannot insert").</li>
+      <li>Display the table.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="insertion with quadratic probing">
+int j = 0;
+while (j < 11) {
+    int index = (key % 11 + j * j) % 11;
+    if (hashTable[index] == -1) {
+        hashTable[index] = key;
+        break;
+    }
+    j++;
+}
+if (j == 11) cout << "Cannot insert " << key;
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical11b.cpp">
+/*
+Lalit has a fresh mango fruit shop and he wants to store information about 11 varieties
+of mangoes available in a table using hash function hash (key) = key mod 11 where key is the
+number of mangoes of each category . write a C++ program to implement hash table for
+collision
+handling using quadratic probing without replacement for the following data.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int hashTable[11];
+
+    for (int i = 0; i < 11; i++)
+        hashTable[i] = -1;
+
+    int data[] = {25, 15, 10, 5, 11, 19, 16, 36, 42, 28, 32};
+
+    for (int i = 0; i < 11; i++) {
+        int key = data[i];
+        int index = key % 11;
+        int j = 0;
+
+        while (j < 11) {
+            index = (key % 11 + j * j) % 11;
+
+            if (hashTable[index] == -1) {
+                hashTable[index] = key;
+                break;
+            }
+            j++;
+        }
+
+        if (j == 11)
+            cout << "Cannot insert " << key << endl;
+    }
+
+    cout << "Hash Table:\n";
+    for (int i = 0; i < 11; i++) {
+        cout << i << " -> ";
+        if (hashTable[i] == -1)
+            cout << "EMPTY";
+        else
+            cout << hashTable[i];
+        cout << endl;
+    }
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+
+<!-- ================= P11C ================= -->
+<section class="prac" id="p11c" data-nav="11C|Hash: Chaining">
+  <div class="num">PRACTICAL 11 · C</div>
+  <h2>Hashing — Separate Chaining</h2>
+  <p class="aim">Store marks of 20 students in a table of size 20 using <code class="i">hash(key) = key mod 20</code>. Colliding keys are kept in a linked list at that slot.</p>
+  <div class="meta"><span class="chip"><i>Insert</i> O(1) avg (O(chain) at tail)</span><span class="chip"><i>Data</i> 33 56 78 12 10 67 89 99 100 23 45 71 39 62 59 90 91 20 75 66</span></div>
+
+  <div class="pane" data-tab="Algorithm">
+    <ol class="algo">
+      <li>Create an array of 20 pointers, all NULL. Each slot is the head of a linked list.</li>
+      <li>For each key compute <code class="i">index = key % 20</code>.</li>
+      <li>Create a new node with <code class="i">data = key</code>, <code class="i">next = NULL</code>.</li>
+      <li>If <code class="i">table[index] == NULL</code>, set <code class="i">table[index] = newNode</code>.</li>
+      <li>Else traverse to the last node of that chain and set <code class="i">last→next = newNode</code>.</li>
+      <li>Display each slot, followed by its chain, ending with NULL.</li>
+    </ol>
+  </div>
+  <div class="pane" data-tab="Key Functions">
+    <script type="text/plain" class="src" data-label="insertion with separate chaining">
+struct Node { int data; Node* next; };
+Node* hashTable[20] = {NULL};
+
+int index = key % 20;
+Node* newNode = new Node;
+newNode->data = key;
+newNode->next = NULL;
+
+if (hashTable[index] == NULL)
+    hashTable[index] = newNode;
+else {
+    Node* temp = hashTable[index];
+    while (temp->next != NULL)
+        temp = temp->next;
+    temp->next = newNode;
+}
+    </script>
+  </div>
+  <div class="pane" data-tab="Full Code">
+    <script type="text/plain" class="src" data-label="practical11c.cpp">
+/*
+Marks out of 100 of 20 students needs to be stored in a table using hash function
+hash (key) = key mod 20 where key is the data to be inserted into the Hash table. Write a C++
+program to implement hash table for collision handling using separate chaining without
+replacement using linked list for the following
+data :- 33,56,78,12,10,67,89,99,100,23,45,71,39,62,59,90,91,20,75,66.
+*/
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+int main() {
+    Node* hashTable[20] = {NULL};
+
+    int data[] = {
+        33, 56, 78, 12, 10, 67, 89, 99, 100, 23,
+        45, 71, 39, 62, 59, 90, 91, 20, 75, 66
+    };
+
+    int n = 20;
+
+    for (int i = 0; i < n; i++) {
+        int key = data[i];
+        int index = key % 20;
+
+        Node* newNode = new Node;
+        newNode->data = key;
+        newNode->next = NULL;
+
+        if (hashTable[index] == NULL) {
+            hashTable[index] = newNode;
+        } else {
+            Node* temp = hashTable[index];
+            while (temp->next != NULL)
+                temp = temp->next;
+            temp->next = newNode;
+        }
+    }
+
+    cout << "Hash Table:\n";
+    for (int i = 0; i < 20; i++) {
+        cout << i << " -> ";
+        Node* temp = hashTable[i];
+        while (temp != NULL) {
+            cout << temp->data << " -> ";
+            temp = temp->next;
+        }
+        cout << "NULL\n";
+    }
+
+    return 0;
+}
+    </script>
+  </div>
+</section>
+</main>
+<footer>// end of file — good luck in the exam ✦</footer>
+
+<script>
+(function(){
+  var KW=/^(?:if|else|for|while|do|switch|case|break|continue|return|class|struct|public|private|new|delete|const|using|namespace|true|false|NULL|nullptr|default|void|include|define)$/;
+  var TY=/^(?:int|char|float|double|bool|string|long|short|unsigned|auto|Node|Student|Customer|Sparse|Process|List|Deque|Sudoku|PizzaParlor|CharStack|StringStack|IntStack|node|single_linked_list|queue|vector|cout|cin|endl)$/;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var RX=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])')|(^[ \t]*#[^\n]*)|([A-Za-z_]\w*)(?=\s*\()|\b(\d+\.?\d*f?)\b|([A-Za-z_]\w*)/gm;
+  function hl(src){
+    var out='',last=0,m;
+    RX.lastIndex=0;
+    while((m=RX.exec(src))){
+      out+=esc(src.slice(last,m.index));
+      var t=m[0],cls=null;
+      if(m[1])cls='c';else if(m[2])cls='s';else if(m[3])cls='p';
+      else if(m[4])cls=KW.test(t)?'k':(TY.test(t)?'t':'f');
+      else if(m[5])cls='n';
+      else if(m[6])cls=KW.test(t)?'k':(TY.test(t)?'t':null);
+      out+=cls?'<span class="'+cls+'">'+esc(t)+'</span>':esc(t);
+      last=m.index+t.length;
+    }
+    return out+esc(src.slice(last));
+  }
+  function dedent(s){
+    s=s.replace(/^\n+/,'').replace(/\s+$/,'');
+    var lines=s.split('\n'),min=1e9;
+    lines.forEach(function(l){if(l.trim()){var k=l.match(/^ */)[0].length;if(k<min)min=k;}});
+    if(min===1e9)min=0;
+    return lines.map(function(l){return l.slice(min);}).join('\n');
+  }
+  // code blocks
+  document.querySelectorAll('script.src').forEach(function(sc){
+    var code=dedent(sc.textContent);
+    var d=document.createElement('div');d.className='cb';
+    d.innerHTML='<div class="cb-h"><span>'+esc(sc.dataset.label||'code')+'</span><button class="cp">Copy</button></div><pre><code>'+hl(code)+'</code></pre>';
+    d.querySelector('.cp').addEventListener('click',function(e){
+      var b=e.target;
+      function done(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1400);}
+      if(navigator.clipboard){navigator.clipboard.writeText(code).then(done,fallback);}else fallback();
+      function fallback(){var t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(_){}
+        document.body.removeChild(t);done();}
+    });
+    sc.replaceWith(d);
+  });
+  // tabs
+  document.querySelectorAll('section.prac').forEach(function(sec){
+    var panes=sec.querySelectorAll(':scope > .pane');
+    var bar=document.createElement('div');bar.className='tabs';
+    panes.forEach(function(p,i){
+      var b=document.createElement('button');b.className='tab';b.textContent=p.dataset.tab;
+      b.onclick=function(){
+        bar.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+        panes.forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');p.classList.add('on');
+      };
+      bar.appendChild(b);
+      if(i===0){b.classList.add('on');p.classList.add('on');}
+    });
+    panes[0].before(bar);
+  });
+  // nav
+  var nav=document.getElementById('nav'),links={};
+  document.querySelectorAll('section.prac').forEach(function(sec){
+    var p=sec.dataset.nav.split('|');
+    var a=document.createElement('a');a.href='#'+sec.id;
+    a.innerHTML='<b>'+p[0]+'</b><span>'+p[1]+'</span>';
+    nav.appendChild(a);links[sec.id]=a;
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('on');});
+        links[e.target.id].classList.add('on');
+      }
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('section.prac').forEach(function(s){io.observe(s);});
+})();
+</script>
+</body>
+</html>
